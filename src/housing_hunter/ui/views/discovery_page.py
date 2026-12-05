@@ -136,7 +136,12 @@ class DiscoveryPage(QWidget):
         self.delete_button.setObjectName("SecondaryButton")
         self.delete_button.setEnabled(False)
         self.delete_button.clicked.connect(self._delete_selected)
+        self.import_button = QPushButton("Tolka inklistrad text som ogranskad annons")
+        self.import_button.setObjectName("SecondaryButton")
+        self.import_button.setEnabled(False)
+        self.import_button.clicked.connect(self._import_selected)
         detail_row.addWidget(self.candidate_text, 1)
+        detail_row.addWidget(self.import_button)
         detail_row.addWidget(self.delete_button)
         review_layout.addLayout(detail_row)
         splitter.addWidget(review_widget)
@@ -190,6 +195,7 @@ class DiscoveryPage(QWidget):
         self.candidate_table.resizeColumnsToContents()
         self.candidate_text.clear()
         self.delete_button.setEnabled(False)
+        self.import_button.setEnabled(False)
 
     def _selected_id(self) -> str | None:
         row = self.candidate_table.currentRow()
@@ -208,6 +214,28 @@ class DiscoveryPage(QWidget):
             (item for item in self.repository.list_recent() if item.id == candidate_id), None
         )
         self.candidate_text.setPlainText(candidate.pasted_text or "") if candidate else None
+        self.import_button.setEnabled(
+            bool(candidate and candidate.pasted_text and candidate.status == "pending_review")
+        )
+
+    def _import_selected(self) -> None:
+        candidate_id = self._selected_id()
+        if candidate_id is None:
+            return
+        result = QMessageBox.question(
+            self,
+            "Skapa ogranskad annons",
+            "Tolka enbart den inklistrade texten lokalt och skapa en ogranskad annons? "
+            "Ingen URL öppnas. Alla saknade eller oklara fakta förblir okända.",
+        )
+        if result != QMessageBox.StandardButton.Yes:
+            return
+        try:
+            self.repository.import_as_listing(candidate_id)
+        except ValueError as exc:
+            QMessageBox.warning(self, "Annonsen kunde inte skapas", str(exc))
+            return
+        self._load_candidates()
 
     def _delete_selected(self) -> None:
         candidate_id = self._selected_id()

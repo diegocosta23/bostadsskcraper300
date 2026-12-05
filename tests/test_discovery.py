@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from housing_hunter.database.engine import create_database_engine
 from housing_hunter.database.models import (
     DiscoveryCandidate,
+    Listing,
     Source,
     SourceAccessMethod,
     SourceStatus,
@@ -123,5 +124,32 @@ def test_deleting_candidate_removes_its_unused_manual_source(tmp_path) -> None:
                 is None
             )
             assert session.scalar(select(Source).where(Source.id == candidate.source_id)) is None
+    finally:
+        engine.dispose()
+
+
+def test_explicit_import_parses_text_without_verifying_unknown_facts(tmp_path) -> None:
+    engine = _engine(tmp_path)
+    try:
+        repository = DiscoveryRepository(engine)
+        candidate = repository.capture(
+            title="Synthetic parser fixture",
+            category="other",
+            classification="other",
+            original_url="",
+            pasted_text=(
+                "DEMO: Solna, 2 rum, 54 m², hyra 10 500 kr/mån, "
+                "förstahandskontrakt tillsvidare, ingen kö."
+            ),
+        )
+        listing_id = repository.import_as_listing(candidate.id)
+        with Session(engine) as session:
+            listing = session.get(Listing, listing_id)
+            assert listing is not None
+            assert listing.base_rent_sek == 10500
+            assert listing.rooms == 2
+            assert listing.match_classification == "unverified"
+            assert listing.total_cost_verified is False
+            assert session.get(DiscoveryCandidate, candidate.id).status == "imported_unverified"
     finally:
         engine.dispose()

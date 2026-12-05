@@ -143,6 +143,9 @@ class DiscoveryCandidate(Base):
     pasted_text: Mapped[str | None] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(40), default="pending_review")
     submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utc_now)
+    imported_listing_id: Mapped[str | None] = mapped_column(
+        ForeignKey("listings.id", ondelete="SET NULL")
+    )
 
 
 class Landlord(TimestampMixin, Base):
@@ -163,6 +166,7 @@ class Listing(TimestampMixin, Base):
     __tablename__ = "listings"
     __table_args__ = (
         Index("ix_listings_status_area", "status", "area"),
+        Index("ix_listings_match_classification", "match_classification"),
         Index("ix_listings_rent", "base_rent_sek"),
         Index("ix_listings_last_verified", "last_verified_at"),
         Index("ix_listings_publication", "publication_date"),
@@ -205,6 +209,10 @@ class Listing(TimestampMixin, Base):
     first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utc_now)
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     is_favorite: Mapped[bool] = mapped_column(Boolean, default=False)
+    match_classification: Mapped[str] = mapped_column(
+        String(16), default="unverified", server_default="unverified", nullable=False
+    )
+    match_score: Mapped[int | None] = mapped_column(Integer)
 
 
 class ListingSource(Base):
@@ -226,6 +234,27 @@ class ListingSource(Base):
     is_primary: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
+class ListingLink(Base):
+    """Possible-duplicate relation; records are linked but never merged."""
+
+    __tablename__ = "listing_links"
+    __table_args__ = (
+        UniqueConstraint("pair_key", name="uq_listing_links_pair"),
+        Index("ix_listing_links_review", "status", "confidence"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_id)
+    listing_id: Mapped[str] = mapped_column(ForeignKey("listings.id", ondelete="CASCADE"))
+    possible_duplicate_id: Mapped[str] = mapped_column(
+        ForeignKey("listings.id", ondelete="CASCADE")
+    )
+    pair_key: Mapped[str] = mapped_column(String(73), nullable=False)
+    confidence: Mapped[float] = mapped_column(Float, nullable=False)
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(String(32), default="needs_review", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utc_now)
+
+
 class ListingObservation(Base):
     __tablename__ = "listing_observations"
     __table_args__ = (
@@ -236,7 +265,7 @@ class ListingObservation(Base):
     listing_source_id: Mapped[str] = mapped_column(
         ForeignKey("listing_sources.id", ondelete="CASCADE")
     )
-    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utc_now)
     field_name: Mapped[str] = mapped_column(String(100), nullable=False)
     old_value: Mapped[str | None] = mapped_column(Text)
     new_value: Mapped[str | None] = mapped_column(Text)

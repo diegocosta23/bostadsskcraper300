@@ -31,6 +31,7 @@ EXPECTED_TABLES = {
     "event_log",
     "landlords",
     "listing_observations",
+    "listing_links",
     "listing_sources",
     "listings",
     "notifications",

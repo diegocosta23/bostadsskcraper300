@@ -108,6 +108,9 @@ class Source(TimestampMixin, Base):
     robots_result: Mapped[str | None] = mapped_column(String(80))
     terms_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     terms_summary: Mapped[str | None] = mapped_column(Text)
+    terms_allow_automation: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default="0", nullable=False
+    )
     min_interval_seconds: Mapped[int] = mapped_column(Integer, default=10_800)
     status: Mapped[SourceStatus] = mapped_column(
         Enum(

@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-This is the Phase 1 architecture proposal, based on `HOUSING_HUNTER_SPEC.md` and the working rules in `AGENTS.md`. The repository inspection found no application code to preserve or integrate. This phase is documentation only; the modules below describe intended boundaries and are not implemented yet.
+This document began as the Phase 1 proposal based on `HOUSING_HUNTER_SPEC.md` and `AGENTS.md`. Phases 2–5 have since implemented the Windows/PySide6 foundation, SQLite database, listing workspace, and policy-gated source transport. The remaining modules below continue to describe later-phase boundaries.
 
 ## Product invariants
 
@@ -66,7 +66,7 @@ UI code calls services and displays results; it does not contain matching rules,
 
 ## Source adapter contract
 
-Each adapter declares its source ID, `access_method`, minimum interval, timeout, supported operation, and policy-review metadata. It returns normalized observations plus evidence references; it does not decide whether the source is approved or whether a listing matches. The source registry and scan service enforce approval before invoking it. `manual` sources accept user-pasted URL/text and never trigger an automated fetch. `forbidden` sources cannot be scheduled. Retry/backoff is bounded and subordinate to the per-source minimum interval. Cache and conditional requests are used only where allowed.
+Phase 5 implements a `SourceAdapter` protocol, SQL-backed `SourceRegistry`, eligibility policy, and bounded HTTP client. A source must be explicitly approved, use an allowed method, have a reviewer and approval timestamp, have a dated terms summary that explicitly permits automation, and have a permissive robots review before an adapter can fetch. Reviewing terms or robots revokes prior approval; a live robots block disables the source. `manual` sources accept user-pasted URL/text and never trigger an automated fetch. `forbidden` sources cannot be scheduled. The HTTP client is restricted to the reviewed origin, follows only same-origin redirects, enforces robots rules, applies per-source minimum intervals, retries only bounded transient failures, and caps response size. It uses a bounded in-memory cache with ETag/Last-Modified revalidation. It does not interpret source terms as legal advice; a public or robots-allowed page alone is not permission to automate.
 
 Initial HTTP stack: HTTPX plus BeautifulSoup or selectolax for permitted static content and official APIs/feeds. Playwright is an optional extra, only for an explicitly approved source whose permitted interface requires JavaScript rendering. A public page is not by itself permission to automate access. Parser fixtures are saved/mocked; tests never contact housing websites.
 

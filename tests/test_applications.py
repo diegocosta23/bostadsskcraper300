@@ -11,8 +11,13 @@ from sqlalchemy.orm import Session
 
 from housing_hunter.applications.crypto import protect, unprotect
 from housing_hunter.applications.repository import ApplicationRepository
+from housing_hunter.config.settings import AppSettings, SettingsStore
 from housing_hunter.database.engine import create_database_engine
 from housing_hunter.database.models import Listing
+from housing_hunter.listings.repository import ListingRepository
+from housing_hunter.ui.main_window import MainWindow
+from housing_hunter.ui.views.applications_page import ApplicationsPage
+from housing_hunter.ui.views.listings_page import ListingsPage
 
 
 def _repository(tmp_path: Path) -> tuple[ApplicationRepository, object, str]:
@@ -78,3 +83,33 @@ def test_windows_dpapi_encrypts_and_decrypts_profile() -> None:
     assert protected.startswith("dpapi:")
     assert "DEMO applicant" not in protected
     assert unprotect(protected) == b'{"name":"DEMO applicant"}'
+
+
+def test_listing_action_creates_and_opens_draft_without_sending(qtbot, tmp_path) -> None:
+    applications, engine, listing_id = _repository(tmp_path)
+    try:
+        window = MainWindow(
+            settings_store=SettingsStore(tmp_path / "settings.json"),
+            settings=AppSettings(),
+            listing_repository=ListingRepository(engine),
+            application_repository=applications,
+        )
+        qtbot.addWidget(window)
+        window.navigation.setCurrentRow(1)
+        listing_page = window.pages.currentWidget()
+        assert isinstance(listing_page, ListingsPage)
+        assert listing_page.on_prepare_application is not None
+
+        listing_page.on_prepare_application(listing_id)
+
+        assert window.navigation.currentRow() == 8
+        application_page = window.pages.currentWidget()
+        assert isinstance(application_page, ApplicationsPage)
+        assert application_page.table.rowCount() == 1
+        assert application_page.table.currentRow() == 0
+        assert "Solna" in application_page.message.toPlainText()
+        saved = applications.list_recent()
+        assert len(saved) == 1
+        assert saved[0].approved_at is None
+    finally:
+        engine.dispose()

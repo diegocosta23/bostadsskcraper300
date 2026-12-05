@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from urllib.parse import urlencode
+
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -43,6 +46,22 @@ CLASSIFICATION_LABELS = {
     "platform": "Plattform",
     "other": "Övrigt",
 }
+SEARCH_PRESETS = (
+    ("Fastighetsägare med lediga bostäder i Solna", "fastighetsägare Solna lediga lägenheter"),
+    (
+        "Förstahandskontrakt utan kö i Sundbyberg",
+        "förstahandskontrakt Sundbyberg utan kö",
+    ),
+    ("Direktuthyrning i Sundbyberg", "direktuthyrning Sundbyberg hyresrätt"),
+)
+
+
+def build_manual_search_url(query: str) -> str:
+    """Build a user-triggered browser search URL without making an app HTTP request."""
+    normalized = query.strip()
+    if not normalized:
+        raise ValueError("Ange sökord först.")
+    return f"https://www.google.com/search?{urlencode({'q': normalized})}"
 
 
 class DiscoveryPage(QWidget):
@@ -62,12 +81,36 @@ class DiscoveryPage(QWidget):
         heading.setObjectName("PageTitle")
         root.addWidget(heading)
         info = QLabel(
-            "Lägg till en källa eller ett tips manuellt. URL:er öppnas inte och inget hämtas "
-            "från nätet. Inklistrad text sparas lokalt för granskning."
+            "Sökningen öppnas bara i din webbläsare när du klickar. Appen läser inte resultaten. "
+            "Välj en sida där och klistra sedan in dess URL eller text nedan; appen hämtar aldrig "
+            "den inklistrade URL:en."
         )
         info.setObjectName("Muted")
         info.setWordWrap(True)
         root.addWidget(info)
+
+        search_row = QHBoxLayout()
+        self.search_preset = QComboBox()
+        self.search_preset.setObjectName("discoverySearchPreset")
+        self.search_preset.addItem("Välj svensk sökning…", "")
+        for label, query in SEARCH_PRESETS:
+            self.search_preset.addItem(label, query)
+        self.search_query_input = QLineEdit()
+        self.search_query_input.setObjectName("discoverySearchQuery")
+        self.search_query_input.setAccessibleName("Sökord för webbläsaren")
+        self.search_query_input.setPlaceholderText("Sökord som öppnas i webbläsaren")
+        self.open_search_button = QPushButton("Öppna webbsökning")
+        self.open_search_button.clicked.connect(self._open_manual_search)
+        self.search_preset.currentIndexChanged.connect(self._select_search_preset)
+        search_row.addWidget(self.search_preset)
+        search_row.addWidget(self.search_query_input, 1)
+        search_row.addWidget(self.open_search_button)
+        root.addLayout(search_row)
+        self.search_status = QLabel(
+            "Webbsökningen är manuell; resultat importeras inte automatiskt."
+        )
+        self.search_status.setObjectName("Muted")
+        root.addWidget(self.search_status)
 
         splitter = QSplitter(Qt.Orientation.Vertical)
         form_widget = QWidget()
@@ -147,6 +190,27 @@ class DiscoveryPage(QWidget):
         splitter.addWidget(review_widget)
         splitter.setSizes([320, 420])
         root.addWidget(splitter, 1)
+
+    def _select_search_preset(self, index: int) -> None:
+        query = self.search_preset.itemData(index)
+        if query:
+            self.search_query_input.setText(str(query))
+
+    def _open_manual_search(self) -> None:
+        try:
+            url = build_manual_search_url(self.search_query_input.text())
+        except ValueError as exc:
+            QMessageBox.information(self, "Sökord saknas", str(exc))
+            return
+        if QDesktopServices.openUrl(QUrl(url)):
+            self.search_status.setText(
+                "Sökningen öppnades i webbläsaren. Granska resultatet där och lägg till "
+                "en källa manuellt."
+            )
+        else:
+            QMessageBox.warning(
+                self, "Webbläsaren kunde inte öppnas", "Öppna sökningen manuellt i din webbläsare."
+            )
 
     def _save_candidate(self) -> None:
         category = self.category_input.currentData()

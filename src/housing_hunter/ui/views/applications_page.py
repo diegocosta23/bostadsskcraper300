@@ -79,7 +79,7 @@ class ApplicationsPage(QWidget):
         root.addWidget(splitter, 1)
         self.refresh()
 
-    def refresh(self) -> None:
+    def refresh(self, select_application: str | None = None) -> None:
         rows = self.repository.list_recent()
         self.table.setRowCount(len(rows))
         for index, row in enumerate(rows):
@@ -94,6 +94,8 @@ class ApplicationsPage(QWidget):
                 if col == 0:
                     cell.setData(Qt.ItemDataRole.UserRole, row.id)
                 self.table.setItem(index, col, cell)
+            if row.id == select_application:
+                self.table.selectRow(index)
         self.table.resizeColumnsToContents()
 
     def _selected_id(self) -> str | None:

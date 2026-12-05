@@ -1,0 +1,1 @@
+"""Local landlord directory services."""

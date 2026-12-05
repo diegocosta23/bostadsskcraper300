@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
 from housing_hunter.applications.repository import ApplicationRepository
 from housing_hunter.config.settings import AppSettings, SettingsStore
 from housing_hunter.discovery.repository import DiscoveryRepository
+from housing_hunter.landlords.repository import LandlordRepository
 from housing_hunter.listings.repository import ListingRepository
 from housing_hunter.network.repository import NetworkRepository
 from housing_hunter.scans.repository import MonitoringRepository
@@ -27,9 +28,11 @@ from housing_hunter.sources.registry import SourceRegistry
 from housing_hunter.ui.views.applications_page import ApplicationsPage
 from housing_hunter.ui.views.dashboard_page import DashboardPage
 from housing_hunter.ui.views.discovery_page import DiscoveryPage
+from housing_hunter.ui.views.landlords_page import LandlordsPage
 from housing_hunter.ui.views.listings_page import ListingsPage
 from housing_hunter.ui.views.monitoring_page import MonitoringPage
 from housing_hunter.ui.views.network_page import NetworkPage
+from housing_hunter.ui.views.opportunities_page import OpportunitiesPage
 from housing_hunter.ui.views.placeholder_page import PlaceholderPage
 from housing_hunter.ui.views.settings_page import SettingsPage
 from housing_hunter.ui.views.sources_page import SourcesPage
@@ -37,10 +40,10 @@ from housing_hunter.ui.views.sources_page import SourcesPage
 NAVIGATION_ITEMS: tuple[tuple[str, str], ...] = (
     ("Översikt", "Aktuell bevakningsstatus och dina viktigaste sökinställningar."),
     ("Alla annonser", "Sök, filtrera och granska sparade annonser."),
-    ("Nya möjligheter", "Nya annonser och källor visas här när de blir tillgängliga."),
+    ("Nya möjligheter", "Granska verifierade, ogranskade och uteslutna annonser samt tips."),
     ("Upptäcktsmotor", "Lägg till manuella källtips för senare granskning."),
     ("Nätverk", "Kontakter, hänvisningar, uppföljningar och off-market-tips."),
-    ("Hyresvärdar", "Hyresvärdsregistret är inte tillgängligt här ännu."),
+    ("Hyresvärdar", "Lokalt register över hyresvärdar och verifierade företagskontakter."),
     ("Kontakter", "Lokalt kontaktregister med uppföljningsdatum."),
     ("Referenser", "Hänvisningar och uppföljningshistorik."),
     ("Ansökningar", "Ansökningsutkast och granskningsflöde är inte tillgängliga ännu."),
@@ -61,6 +64,7 @@ class MainWindow(QMainWindow):
         discovery_repository: DiscoveryRepository | None = None,
         source_registry: SourceRegistry | None = None,
         network_repository: NetworkRepository | None = None,
+        landlord_repository: LandlordRepository | None = None,
         application_repository: ApplicationRepository | None = None,
         monitoring_repository: MonitoringRepository | None = None,
         scan_scheduler: ScanScheduler | None = None,
@@ -73,6 +77,7 @@ class MainWindow(QMainWindow):
         self.discovery_repository = discovery_repository
         self.source_registry = source_registry
         self.network_repository = network_repository
+        self.landlord_repository = landlord_repository
         self.application_repository = application_repository
         self.monitoring_repository = monitoring_repository
         self.scan_scheduler = scan_scheduler
@@ -147,13 +152,31 @@ class MainWindow(QMainWindow):
             if label == "Översikt":
                 self.dashboard_page = DashboardPage(self.settings)
                 self.pages.addWidget(self.dashboard_page)
+            elif (
+                label == "Nya möjligheter"
+                and self.listing_repository is not None
+                and self.network_repository is not None
+            ):
+                self.pages.addWidget(
+                    OpportunitiesPage(self.listing_repository, self.network_repository)
+                )
             elif label == "Alla annonser" and self.listing_repository is not None:
-                self.listings_page = ListingsPage(self.listing_repository)
+                self.listings_page = ListingsPage(
+                    self.listing_repository,
+                    settings=self.settings,
+                    on_prepare_application=(
+                        self._prepare_application
+                        if self.application_repository is not None
+                        else None
+                    ),
+                )
                 self.pages.addWidget(self.listings_page)
             elif label == "Upptäcktsmotor" and self.discovery_repository is not None:
                 self.pages.addWidget(DiscoveryPage(self.discovery_repository))
             elif label == "Källor" and self.source_registry is not None:
                 self.pages.addWidget(SourcesPage(self.source_registry))
+            elif label == "Hyresvärdar" and self.landlord_repository is not None:
+                self.pages.addWidget(LandlordsPage(self.landlord_repository))
             elif label == "Ansökningar" and self.application_repository is not None:
                 self.pages.addWidget(ApplicationsPage(self.application_repository))
             elif (
@@ -188,3 +211,19 @@ class MainWindow(QMainWindow):
         self.settings = settings
         if self.dashboard_page is not None:
             self.dashboard_page.set_settings(settings)
+
+    def _prepare_application(self, listing_id: str) -> None:
+        """Create a draft from a selected listing and open it for user review."""
+        if self.application_repository is None:
+            return
+        try:
+            application_id = self.application_repository.create_draft(listing_id)
+        except ValueError as exc:
+            from PySide6.QtWidgets import QMessageBox
+
+            QMessageBox.warning(self, "Utkastet kunde inte skapas", str(exc))
+            return
+        application_page = self.pages.widget(8)
+        if isinstance(application_page, ApplicationsPage):
+            application_page.refresh(select_application=application_id)
+        self.navigation.setCurrentRow(8)

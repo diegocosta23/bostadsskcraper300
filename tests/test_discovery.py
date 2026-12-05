@@ -20,6 +20,7 @@ from housing_hunter.database.models import (
 )
 from housing_hunter.discovery.repository import DiscoveryRepository
 from housing_hunter.sources.registry import SourceRegistry
+from housing_hunter.ui.views.discovery_page import build_manual_search_url
 
 
 def _engine(tmp_path: Path):
@@ -101,6 +102,19 @@ def test_candidate_rejects_non_http_urls_and_empty_input(tmp_path) -> None:
         assert repository.list_recent() == []
     finally:
         engine.dispose()
+
+
+def test_manual_web_search_url_is_encoded_and_requires_user_query() -> None:
+    from urllib.parse import parse_qs, urlsplit
+
+    query = 'fastighetsägare Solna "lediga lägenheter"'
+    url = build_manual_search_url(query)
+    parsed = urlsplit(url)
+    assert parsed.scheme == "https"
+    assert parsed.netloc == "www.google.com"
+    assert parse_qs(parsed.query) == {"q": [query]}
+    with pytest.raises(ValueError, match="sökord"):
+        build_manual_search_url("  ")
 
 
 def test_deleting_candidate_removes_its_unused_manual_source(tmp_path) -> None:

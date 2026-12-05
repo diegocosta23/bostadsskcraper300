@@ -93,13 +93,14 @@ class ListingTableModel(QAbstractTableModel):
         self,
         repository: ListingRepository,
         *,
+        query: ListingQuery | None = None,
         page_size: int = 200,
         thread_pool: QThreadPool | None = None,
         parent: QObject | None = None,
     ) -> None:
         super().__init__(parent)
         self.repository = repository
-        self.query = ListingQuery(page_size=page_size)
+        self.query = query or ListingQuery(page_size=page_size)
         self.thread_pool = thread_pool or QThreadPool.globalInstance()
         self._rows: list[ListingRecord] = []
         self._total = 0
@@ -157,6 +158,7 @@ class ListingTableModel(QAbstractTableModel):
             search_text=self.query.search_text,
             area=self.query.area,
             status=self.query.status,
+            match_classification=self.query.match_classification,
             page=0,
             page_size=self.query.page_size,
             sort_column=column,
@@ -170,6 +172,7 @@ class ListingTableModel(QAbstractTableModel):
             search_text=search_text,
             area=area,
             status=status,
+            match_classification=self.query.match_classification,
             page=0,
             page_size=self.query.page_size,
             sort_column=self.query.sort_column,
@@ -184,6 +187,7 @@ class ListingTableModel(QAbstractTableModel):
             search_text=self.query.search_text,
             area=self.query.area,
             status=self.query.status,
+            match_classification=self.query.match_classification,
             page=page,
             page_size=self.query.page_size,
             sort_column=self.query.sort_column,

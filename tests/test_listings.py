@@ -6,6 +6,7 @@ import csv
 import time
 from pathlib import Path
 
+import pytest
 from alembic import command
 from alembic.config import Config
 from openpyxl import load_workbook
@@ -112,6 +113,13 @@ def test_repository_filters_paginates_sorts_and_updates_favorite(tmp_path) -> No
         assert repository.set_favorite(ids[0], True)
         assert repository.fetch_detail(ids[0]).is_favorite  # type: ignore[union-attr]
         assert not repository.set_favorite("not-a-listing", True)
+        verified, verified_count = repository.fetch_page(
+            ListingQuery(match_classification="unverified", page_size=50)
+        )
+        assert verified_count == 31
+        assert all(record.match_classification == "unverified" for record in verified)
+        with pytest.raises(ValueError, match="classification"):
+            repository.fetch_page(ListingQuery(match_classification="unknown"))
     finally:
         engine.dispose()
 

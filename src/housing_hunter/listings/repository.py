@@ -21,6 +21,7 @@ class ListingQuery:
     search_text: str = ""
     area: str = ""
     status: str | None = None
+    match_classification: str | None = None
     page: int = 0
     page_size: int = 200
     sort_column: int = 0
@@ -48,6 +49,8 @@ class ListingRecord:
     queue_requirement: str | None
     application_procedure: str | None
     status: str
+    match_classification: str
+    match_score: int | None
     original_url: str | None
     last_verified_at: datetime | None
     is_favorite: bool
@@ -71,6 +74,10 @@ class ListingRepository:
         filters: list[Any] = []
         if query.status:
             filters.append(Listing.status == ListingStatus(query.status))
+        if query.match_classification:
+            if query.match_classification not in {"verified", "unverified", "excluded"}:
+                raise ValueError("Invalid match classification.")
+            filters.append(Listing.match_classification == query.match_classification)
         if query.area.strip():
             filters.append(Listing.area.ilike(f"%{query.area.strip()}%"))
         search = query.search_text.strip()
@@ -157,6 +164,8 @@ class ListingRepository:
                 Listing.queue_requirement,
                 Listing.application_procedure,
                 Listing.status,
+                Listing.match_classification,
+                Listing.match_score,
                 url_expression.label("original_url"),
                 Listing.last_verified_at,
                 Listing.is_favorite,
@@ -227,6 +236,8 @@ class ListingRepository:
                 Listing.queue_requirement,
                 Listing.application_procedure,
                 Listing.status,
+                Listing.match_classification,
+                Listing.match_score,
                 url_expression.label("original_url"),
                 Listing.last_verified_at,
                 Listing.is_favorite,
@@ -261,6 +272,8 @@ class ListingRepository:
             queue_requirement=row["queue_requirement"],
             application_procedure=row["application_procedure"],
             status=status.value if isinstance(status, ListingStatus) else str(status),
+            match_classification=str(row["match_classification"]),
+            match_score=row["match_score"],
             original_url=row["original_url"],
             last_verified_at=row["last_verified_at"],
             is_favorite=bool(row["is_favorite"]),

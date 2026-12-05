@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable
 from pathlib import Path
 
 from PySide6.QtCore import QObject, QPoint, QRunnable, Qt, QThreadPool, QTimer, QUrl, Signal
@@ -24,10 +25,13 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from housing_hunter.config.settings import AppSettings
 from housing_hunter.database.models import ListingStatus
 from housing_hunter.listings.export import export_csv, export_excel
 from housing_hunter.listings.repository import ListingQuery, ListingRecord, ListingRepository
+from housing_hunter.listings.review import ListingReviewRecord, ListingReviewService
 from housing_hunter.listings.table_model import STATUS_LABELS, ListingTableModel
+from housing_hunter.ui.views.listing_review_dialog import ListingReviewDialog
 
 logger = logging.getLogger(__name__)
 
@@ -69,7 +73,12 @@ class _ListingExportWorker(QRunnable):
 class ListingDetailsDialog(QDialog):
     """Read-only details and source provenance for one listing."""
 
-    def __init__(self, record: ListingRecord, parent: QWidget | None = None) -> None:
+    def __init__(
+        self,
+        record: ListingRecord,
+        review: ListingReviewRecord | None = None,
+        parent: QWidget | None = None,
+    ) -> None:
         super().__init__(parent)
         self.setWindowTitle("Annonsdetaljer")
         self.setMinimumWidth(520)
@@ -108,6 +117,43 @@ class ListingDetailsDialog(QDialog):
             field.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             form.addRow(label, field)
         layout.addLayout(form)
+        if review is not None:
+            explanation = QLabel(
+                f"Match: {review.match_classification} · "
+                f"poäng: {review.match_score if review.match_score is not None else 'ej beräknad'}"
+            )
+            explanation.setObjectName("PageTitle")
+            layout.addWidget(explanation)
+            if review.factor_points:
+                score_rows = QFormLayout()
+                labels = {
+                    "queue_free": "Köfrihet",
+                    "rent_vs_budget": "Hyra mot budget",
+                    "availability": "Tillgänglighet",
+                    "direct_contact": "Direktkontakt",
+                    "application_procedure": "Ansökningsväg",
+                    "publication_date": "Publiceringsdatum",
+                    "landlord_quality": "Hyresvärdsunderlag",
+                    "data_quality": "Datakvalitet",
+                }
+                for key, points in review.factor_points.items():
+                    score_rows.addRow(
+                        labels.get(key, key),
+                        QLabel(f"{points} p · {review.score_reasons.get(key, '')}"),
+                    )
+                layout.addLayout(score_rows)
+            if review.criteria:
+                evidence = QLabel("Kriteriegranskning och evidens")
+                evidence.setObjectName("SectionTitle")
+                layout.addWidget(evidence)
+                for key, decision in review.criteria.items():
+                    line = QLabel(
+                        f"{key}: {decision.result} · {decision.reason}"
+                        + (f" · Evidens: {decision.evidence}" if decision.evidence else "")
+                    )
+                    line.setWordWrap(True)
+                    line.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+                    layout.addWidget(line)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         buttons.rejected.connect(self.reject)
         buttons.accepted.connect(self.accept)
@@ -117,9 +163,19 @@ class ListingDetailsDialog(QDialog):
 class ListingsPage(QWidget):
     """Paged listing table with search, status filter, details, favorites and exports."""
 
-    def __init__(self, repository: ListingRepository, parent: QWidget | None = None) -> None:
+    def __init__(
+        self,
+        repository: ListingRepository,
+        *,
+        settings: AppSettings | None = None,
+        on_prepare_application: Callable[[str], None] | None = None,
+        parent: QWidget | None = None,
+    ) -> None:
         super().__init__(parent)
         self.repository = repository
+        self.settings = settings or AppSettings()
+        self.review_service = ListingReviewService(repository.engine)
+        self.on_prepare_application = on_prepare_application
         self.thread_pool = QThreadPool.globalInstance()
         self._export_workers: set[_ListingExportWorker] = set()
         self.model = ListingTableModel(repository, parent=self)
@@ -167,6 +223,11 @@ class ListingsPage(QWidget):
         self.export_excel_button.clicked.connect(self._export_excel)
         actions.addWidget(self.export_csv_button)
         actions.addWidget(self.export_excel_button)
+        self.review_button = QPushButton("Granska markerad annons")
+        self.review_button.setObjectName("reviewListing")
+        self.review_button.setEnabled(False)
+        self.review_button.clicked.connect(self._review_selected)
+        actions.addWidget(self.review_button)
         actions.addStretch(1)
         self.result_label = QLabel("Hämtar annonser…")
         self.result_label.setObjectName("Muted")
@@ -180,6 +241,7 @@ class ListingsPage(QWidget):
         self.table.setAlternatingRowColors(True)
         self.table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QTableView.SelectionMode.SingleSelection)
+        self.table.selectionModel().selectionChanged.connect(self._update_review_button)
         self.table.setWordWrap(False)
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._context_menu)
@@ -243,7 +305,7 @@ class ListingsPage(QWidget):
             return
         detail = self.repository.fetch_detail(record.id)
         if detail is not None:
-            ListingDetailsDialog(detail, self).exec()
+            ListingDetailsDialog(detail, self.review_service.get(detail.id), self).exec()
 
     def _context_menu(self, position: QPoint) -> None:
         index = self.table.indexAt(position)
@@ -262,8 +324,10 @@ class ListingsPage(QWidget):
         )
         menu.addSeparator()
         prepare_action = menu.addAction("Förbered ansökan")
-        prepare_action.setEnabled(False)
-        prepare_action.setToolTip("Ansökningsflödet kommer i en senare fas.")
+        prepare_action.setEnabled(self.on_prepare_application is not None)
+        if self.on_prepare_application is None:
+            prepare_action.setToolTip("Ansökningsflödet är inte anslutet.")
+        review_action = menu.addAction("Granska annons och evidens")
         chosen = menu.exec(self.table.viewport().mapToGlobal(position))
         if chosen == details_action:
             self._show_selected_details()
@@ -272,6 +336,27 @@ class ListingsPage(QWidget):
         elif chosen == favorite_action:
             if self.repository.set_favorite(record.id, not record.is_favorite):
                 self.model.reload()
+        elif chosen == prepare_action and self.on_prepare_application is not None:
+            self.on_prepare_application(record.id)
+        elif chosen == review_action:
+            self._review_record(record)
+
+    def _update_review_button(self, *_args: object) -> None:
+        self.review_button.setEnabled(self._selected_record() is not None)
+
+    def _review_selected(self) -> None:
+        record = self._selected_record()
+        if record is not None:
+            self._review_record(record)
+
+    def _review_record(self, record: ListingRecord) -> None:
+        review = self.review_service.get(record.id)
+        if review is None:
+            return
+        dialog = ListingReviewDialog(self.review_service, review, self.settings, self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self.model.reload()
+            self.result_label.setText("Annonsgranskningen sparades.")
 
     def _export_csv(self) -> None:
         self._export("csv")

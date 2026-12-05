@@ -13,8 +13,15 @@ Utvecklingsstart från projektet: installera Python 3.12 och `uv`, kör `uv sync
 3. Välj en kandidat och välj **Tolka inklistrad text som ogranskad annons**. Granska sedan annonsens uppgifter och evidens i **Alla annonser**.
 4. Okända fakta fortsätter att vara okända. Bas-hyra bevisar inte total månadskostnad; inkomst-, anställnings- och kreditvillkor diskvalificerar inte automatiskt.
 5. Under **Nätverk** hanterar du kontakter, hänvisningar, uppföljningar och separata off-market-tips. Meddelandemallar är utkast.
-6. Under **Ansökningar** skapar du och redigerar ett svenskt utkast. Godkännande gäller endast den exakta mottagaren och texten som visas. Godkännandeknappen skickar inget.
-7. **Händelselogg** visar faktiska körningsresultat och notiser. En källpost utan installerad källspecifik adapter ger ingen annonsträff.
+6. Under **Hyresvärdar** lägger du till organisationer manuellt. Ange kontaktkällan där du verifierade företagsuppgifterna; webbplatsen hämtas inte automatiskt.
+7. Från en annons kan du välja **Förbered ansökan** för att skapa ett utkast med sparade annonsuppgifter. Under **Ansökningar** granskar och redigerar du det. Godkännande gäller endast den exakta mottagaren och texten som visas. Godkännandeknappen skickar inget.
+8. **Händelselogg** visar faktiska körningsresultat och notiser. En källpost utan installerad källspecifik adapter ger ingen annonsträff.
+
+## Granska möjligheter
+
+Under **Nya möjligheter** hålls verifierade, ogranskade och uteslutna annonser i separata flikar. Klassificeringen bygger på sparade kriteriebevis. Saknad information är ogranskad, aldrig automatiskt godkänd. Off-market-tips visas på en egen flik och räknas inte som offentliga annonser. Dubbelklicka på en annons för detaljer, sparade källhänvisningar, kriteriebedömningar och en förklaring av varje poängfaktor.
+
+Markera en annons under **Alla annonser** och välj **Granska markerad annons**. Fyll i fakta från annonsen och välj Okänt, Godkänt eller Underkänt för varje kriterium. Godkänt och Underkänt kräver en kort evidensnotering eller käll-URL. Kontrollera särskilt total månadskostnad inklusive obligatoriska avgifter. Saknad eller overifierad kostnad kan aldrig godkännas mot budget. Anställnings-, inkomst- och kreditkrav sparas för din bedömning men avgör inte matchklassificeringen.
 
 ## Källor och integritet
 

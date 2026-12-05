@@ -15,6 +15,7 @@ from housing_hunter.database.bootstrap import initialize_user_database
 from housing_hunter.database.engine import create_database_engine
 from housing_hunter.database.paths import AppPaths
 from housing_hunter.discovery.repository import DiscoveryRepository
+from housing_hunter.landlords.repository import LandlordRepository
 from housing_hunter.listings.repository import ListingRepository
 from housing_hunter.network.repository import NetworkRepository
 from housing_hunter.scans.repository import MonitoringRepository
@@ -58,6 +59,7 @@ def main(argv: list[str] | None = None) -> int:
         discovery_repository=DiscoveryRepository(engine),
         source_registry=source_registry,
         network_repository=NetworkRepository(engine),
+        landlord_repository=LandlordRepository(engine),
         application_repository=ApplicationRepository(engine),
         monitoring_repository=MonitoringRepository(engine),
         scan_scheduler=scan_scheduler,

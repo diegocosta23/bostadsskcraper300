@@ -10,7 +10,7 @@ Defaults below follow `AGENTS.md` unless explicitly marked for confirmation. Rep
 | 4 | What is the stale-listing period? | Seven days without re-seeing the ad -> Unverified, configurable, as specified. | Phase 7 |
 | 5 | May a hard-filter setting be relaxed automatically to find near matches? | No; never relax automatically. Show near misses and let the user change Settings. | Phase 7 |
 | 6 | Which sources should be activated first? | None by default. Start with manual imports. Promote a source only after source-specific terms/robots/API review and explicit user approval. | Phase 6 |
-| 7 | Which search provider may the discovery engine use? | No provider until one with permitted API/feed access is selected. Discovery can initially be manual URL/query entry. | Phase 6 |
+| 7 | Which search provider may the discovery engine use? | Keep third-party search API disabled. Search providers require an account/API key and terms acceptance; the currently reviewed Brave API terms prohibit storing or building a database of search results. The app provides manual browser search and user-selected URL/text capture without reading API results. | Before any API integration |
 | 8 | Should Playwright be installed in the normal build? | No; optional extra only when a permitted and approved source needs JS rendering. | Phase 5 |
 | 9 | What exact form should contact evidence take? | Store a source URL and verification timestamp; keep copied snippets short and limited to public business information. | Phase 6/8 |
 | 10 | How long should logs, raw payload references, contacts, and old listings be retained? | Keep minimal normalized evidence; configurable retention, with no raw HTML by default. Retain source records needed for provenance until user deletion/retention policy says otherwise. | Phase 2/8 |
@@ -21,7 +21,7 @@ Defaults below follow `AGENTS.md` unless explicitly marked for confirmation. Rep
 | 15 | Is Excel export required in MVP? | Yes, alongside CSV, using openpyxl as specified. | Phase 4 |
 | 16 | Should the app expose full published addresses and phone/email? | Yes when source/user supplies them; preserve provenance and apply contact/privacy minimization. | Phase 4 |
 | 17 | What legal review is needed before source activation? | At minimum, record current terms and robots result/date, permitted API/feed or written permission, rate policy, and data usage; seek qualified advice for ambiguity. | Phase 6 |
-| 18 | Is Git expected for phase commits? | Yes per `AGENTS.md`, but Git is not currently available in this environment. Install/configure it before implementation phases if commits are required. | Before Phase 2 |
+| 18 | Is Git expected for phase commits? | Yes. Git is installed and phase commits are synchronized to the linked GitHub repository. | Ongoing |
 
 ## Decisions with consent/security impact
 

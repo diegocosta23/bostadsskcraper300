@@ -1,7 +1,17 @@
 """Offscreen tests for the navigation shell and editable settings view."""
 
+from pathlib import Path
+
+from alembic import command
+from alembic.config import Config
+
 from housing_hunter.config.settings import AppSettings, SettingsStore
+from housing_hunter.database.engine import create_database_engine
+from housing_hunter.discovery.repository import DiscoveryRepository
+from housing_hunter.sources.registry import SourceRegistry
 from housing_hunter.ui.main_window import NAVIGATION_ITEMS, MainWindow
+from housing_hunter.ui.views.discovery_page import DiscoveryPage
+from housing_hunter.ui.views.sources_page import SourcesPage
 
 
 def test_main_window_has_twelve_pages_and_switches_views(qtbot, tmp_path) -> None:
@@ -69,3 +79,43 @@ def test_score_weights_must_sum_to_one_hundred(qtbot, tmp_path) -> None:
 
     assert not store.path.exists()
     assert "summera till 100" in window.settings_page.feedback_label.text()
+
+
+def test_discovery_and_source_registry_pages_use_real_empty_database(qtbot, tmp_path) -> None:
+    database_path = tmp_path / "app.sqlite3"
+    project_root = Path(__file__).resolve().parents[1]
+    config = Config(str(project_root / "alembic.ini"))
+    config.set_main_option("sqlalchemy.url", f"sqlite:///{database_path.as_posix()}")
+    config.attributes["database_path"] = database_path
+    config.attributes["backup_dir"] = tmp_path / "backups"
+    command.upgrade(config, "head")
+    engine = create_database_engine(database_path)
+    try:
+        window = MainWindow(
+            settings_store=SettingsStore(tmp_path / "settings.json"),
+            settings=AppSettings(),
+            discovery_repository=DiscoveryRepository(engine),
+            source_registry=SourceRegistry(engine),
+        )
+        qtbot.addWidget(window)
+        window.navigation.setCurrentRow(3)
+        assert isinstance(window.pages.currentWidget(), DiscoveryPage)
+        window.navigation.setCurrentRow(9)
+        source_page = window.pages.currentWidget()
+        assert isinstance(source_page, SourcesPage)
+        assert source_page.table.rowCount() == 0
+        window.navigation.setCurrentRow(3)
+        discovery_page = window.pages.currentWidget()
+        assert isinstance(discovery_page, DiscoveryPage)
+        discovery_page.title_input.setText("User-supplied test source")
+        discovery_page.url_input.setText("https://user.example.test/vacancies")
+        discovery_page.category_input.setCurrentIndex(
+            discovery_page.category_input.findData("private_landlord")
+        )
+        discovery_page.classification_input.setCurrentIndex(
+            discovery_page.classification_input.findData("landlord")
+        )
+        discovery_page.save_button.click()
+        assert discovery_page.candidate_table.rowCount() == 1
+    finally:
+        engine.dispose()

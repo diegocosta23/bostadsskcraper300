@@ -26,7 +26,8 @@ The MVP consists of Phases 1–7 and 10 (with discovery and source support limit
 - **Phase 3 — complete:** PySide6 application shell, 12 Swedish navigation destinations, dark blue theme, honest empty states, overview, editable search/ranking settings, and offscreen UI tests are implemented and verified.
 - **Phase 4 — complete:** async database-backed listing table, fourteen columns, server-side search/filter/sort/pagination, details and provenance, favorites, and CSV/Excel export. Test data is generated only in disposable databases and labelled `DEMO`. Verification evidence and limitations are in `docs/PHASE4_IMPLEMENTATION.md`.
 - **Phase 5 — complete:** explicit source registry review and approval, guarded adapter interface, same-origin HTTP transport, robots enforcement, per-source rate limiting, bounded retry/backoff, response-size limits, and bounded cache with validators. No live sources are configured. Verification evidence and limits are in `docs/PHASE5_IMPLEMENTATION.md`.
-- Later phases remain unstarted and require approval at each phase boundary.
+- **Phase 6 — complete:** manual-only source discovery inbox, user-provided URL/text capture, candidate classification, original URL provenance, local deletion, and a source registry review view. No search provider or real source is configured. See `docs/PHASE6_IMPLEMENTATION.md`.
+- Phases 7–12 are in progress under the user's instruction to continue without phase approval pauses.
 
 ## Cross-phase acceptance rules
 

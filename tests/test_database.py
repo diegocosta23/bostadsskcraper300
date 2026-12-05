@@ -27,6 +27,7 @@ EXPECTED_TABLES = {
     "applications",
     "contacts",
     "criterion_evaluations",
+    "discovery_candidates",
     "event_log",
     "landlords",
     "listing_observations",

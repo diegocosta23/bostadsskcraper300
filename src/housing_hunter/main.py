@@ -13,7 +13,9 @@ from housing_hunter.config.settings import SettingsStore
 from housing_hunter.database.bootstrap import initialize_user_database
 from housing_hunter.database.engine import create_database_engine
 from housing_hunter.database.paths import AppPaths
+from housing_hunter.discovery.repository import DiscoveryRepository
 from housing_hunter.listings.repository import ListingRepository
+from housing_hunter.sources.registry import SourceRegistry
 from housing_hunter.ui.main_window import MainWindow
 from housing_hunter.ui.theme import dark_blue_stylesheet
 
@@ -44,6 +46,8 @@ def main(argv: list[str] | None = None) -> int:
         settings_store=settings_store,
         settings=settings,
         listing_repository=ListingRepository(engine),
+        discovery_repository=DiscoveryRepository(engine),
+        source_registry=SourceRegistry(engine),
     )
     window.show()
     try:

@@ -20,7 +20,7 @@ Start the desktop application:
 uv run housing-hunter
 ```
 
-User data is stored outside the install directory under `%APPDATA%/HousingHunter`. Pass `--data-dir <path>` to use an isolated data directory. The current desktop app includes navigation, overview, editable settings, and a paged listing workspace with search, area/status filters, favorites, source links, and CSV/Excel export. A policy-gated source-access framework is implemented for approved APIs, feeds, and permitted HTML, but no real source is enabled and there is no scan UI yet. Production starts with an empty listing database; tests use mocked HTTP responses and explicitly labelled DEMO fixtures.
+User data is stored outside the install directory under `%APPDATA%/HousingHunter`. Pass `--data-dir <path>` to use an isolated data directory. The current desktop app includes navigation, overview, editable settings, a paged listing workspace, and a manual source-discovery inbox. A policy-gated source-access framework exists for approved APIs, feeds, and permitted HTML, but no real source or search provider is enabled. Discovery accepts user-provided URLs/text and never fetches a submitted URL. Production starts with an empty listing database; tests use mocked HTTP responses and explicitly labelled DEMO fixtures.
 
 ## Project documents
 

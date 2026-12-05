@@ -127,6 +127,24 @@ class Source(TimestampMixin, Base):
     approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class DiscoveryCandidate(Base):
+    """User-submitted source discovery item, pending review and never auto-fetched."""
+
+    __tablename__ = "discovery_candidates"
+    __table_args__ = (Index("ix_discovery_candidates_submitted", "submitted_at"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_id)
+    source_id: Mapped[str | None] = mapped_column(ForeignKey("sources.id", ondelete="SET NULL"))
+    title: Mapped[str | None] = mapped_column(String(250))
+    category: Mapped[str] = mapped_column(String(80), nullable=False)
+    classification: Mapped[str] = mapped_column(String(40), nullable=False)
+    confidence: Mapped[float | None] = mapped_column(Float)
+    original_url: Mapped[str | None] = mapped_column(String(2048))
+    pasted_text: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(40), default="pending_review")
+    submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utc_now)
+
+
 class Landlord(TimestampMixin, Base):
     __tablename__ = "landlords"
     __table_args__ = (Index("ix_landlords_name", "name"),)

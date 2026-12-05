@@ -9,7 +9,7 @@ One main PySide6 `QMainWindow` with a persistent left navigation rail, central s
 | Översikt | Dashboard | Search health cards, last/next scan, summary counts, newest verified opportunities, latest real events |
 | Alla annonser | Listing workspace | Verified / Unverified / Excluded / Off-market tabs, table, filters, details panel, provenance |
 | Nya möjligheter | New records | Newly discovered listings and landlords, dedup/link review, notification state |
-| Upptäcktsmotor | Source discovery | Search/manual candidate input, source classification, public business contact, confidence, original URL, approval review |
+| Upptäcktsmotor | Source discovery | Manual-only URL/text candidate input, user classification, optional confidence, original URL, candidate review and deletion |
 | Nätverk | Network overview | Referral pipeline and upcoming follow-ups |
 | Hyresvärdar | Landlord directory | Organization profile, public contact provenance, related sources and listings |
 | Kontakter | Contact manager | Personal/business data distinction, category, relationship state, notes, last/next contact, delete action |

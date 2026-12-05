@@ -17,13 +17,15 @@ from PySide6.QtWidgets import (
 )
 
 from housing_hunter.config.settings import AppSettings, SettingsStore
+from housing_hunter.listings.repository import ListingRepository
 from housing_hunter.ui.views.dashboard_page import DashboardPage
+from housing_hunter.ui.views.listings_page import ListingsPage
 from housing_hunter.ui.views.placeholder_page import PlaceholderPage
 from housing_hunter.ui.views.settings_page import SettingsPage
 
 NAVIGATION_ITEMS: tuple[tuple[str, str], ...] = (
     ("Översikt", "Aktuell bevakningsstatus och dina viktigaste sökinställningar."),
-    ("Alla annonser", "Annonsregister och annonsdetaljer är inte tillgängliga ännu."),
+    ("Alla annonser", "Sök, filtrera och granska sparade annonser."),
     ("Nya möjligheter", "Nya annonser och källor visas här när de blir tillgängliga."),
     ("Upptäcktsmotor", "Källor läggs till efter granskning och ditt godkännande."),
     ("Nätverk", "Kontakter och tips är inte tillgängliga här ännu."),
@@ -44,11 +46,14 @@ class MainWindow(QMainWindow):
         self,
         settings_store: SettingsStore,
         settings: AppSettings,
+        listing_repository: ListingRepository | None = None,
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
         self.settings_store = settings_store
         self.settings = settings
+        self.listing_repository = listing_repository
+        self.listings_page: ListingsPage | None = None
         self.setObjectName("HousingHunterMainWindow")
         self.setWindowTitle("Housing Hunter")
         self.setMinimumSize(980, 650)
@@ -119,6 +124,9 @@ class MainWindow(QMainWindow):
             if label == "Översikt":
                 self.dashboard_page = DashboardPage(self.settings)
                 self.pages.addWidget(self.dashboard_page)
+            elif label == "Alla annonser" and self.listing_repository is not None:
+                self.listings_page = ListingsPage(self.listing_repository)
+                self.pages.addWidget(self.listings_page)
             elif label == "Inställningar":
                 self.settings_page = SettingsPage(
                     settings_store=self.settings_store,

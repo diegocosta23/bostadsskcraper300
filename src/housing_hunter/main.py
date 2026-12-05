@@ -11,7 +11,9 @@ from PySide6.QtWidgets import QApplication
 
 from housing_hunter.config.settings import SettingsStore
 from housing_hunter.database.bootstrap import initialize_user_database
+from housing_hunter.database.engine import create_database_engine
 from housing_hunter.database.paths import AppPaths
+from housing_hunter.listings.repository import ListingRepository
 from housing_hunter.ui.main_window import MainWindow
 from housing_hunter.ui.theme import dark_blue_stylesheet
 
@@ -32,14 +34,22 @@ def main(argv: list[str] | None = None) -> int:
     settings_store.save(settings)
     database_path = initialize_user_database(paths)
     logging.info("Housing Hunter local database is ready: %s", database_path)
+    engine = create_database_engine(database_path)
 
     application = QApplication([sys.argv[0]])
     application.setApplicationName("Housing Hunter")
     application.setStyle("Fusion")
     application.setStyleSheet(dark_blue_stylesheet())
-    window = MainWindow(settings_store=settings_store, settings=settings)
+    window = MainWindow(
+        settings_store=settings_store,
+        settings=settings,
+        listing_repository=ListingRepository(engine),
+    )
     window.show()
-    return application.exec()
+    try:
+        return application.exec()
+    finally:
+        engine.dispose()
 
 
 if __name__ == "__main__":

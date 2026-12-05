@@ -24,6 +24,7 @@ The MVP consists of Phases 1–7 and 10 (with discovery and source support limit
 - **Phase 1 — complete:** architecture, data model, UI structure, source registry proposal, risk register, open questions, and repository inspection are documented under `docs/`.
 - **Phase 2 — complete:** project configuration, settings persistence, SQLite models, initial Alembic migration, pre-migration backup, and tests are implemented and verified.
 - **Phase 3 — complete:** PySide6 application shell, 12 Swedish navigation destinations, dark blue theme, honest empty states, overview, editable search/ranking settings, and offscreen UI tests are implemented and verified.
+- **Phase 4 — complete:** async database-backed listing table, fourteen columns, server-side search/filter/sort/pagination, details and provenance, favorites, and CSV/Excel export. Test data is generated only in disposable databases and labelled `DEMO`. Verification evidence and limitations are in `docs/PHASE4_IMPLEMENTATION.md`.
 - Later phases remain unstarted and require approval at each phase boundary.
 
 ## Cross-phase acceptance rules

@@ -1,6 +1,6 @@
 # Housing Hunter Phased Plan
 
-This plan follows the product specification and `AGENTS.md`. Work proceeds one phase at a time. At each phase boundary: run that phase's relevant tests, run Ruff and mypy, fix failures, review changed files, update docs, report completion and limitations, and stop for user approval before the next phase. Create a Git commit only after verification; Git was unavailable during Phase 1 inspection.
+This plan follows the product specification and `AGENTS.md`. At each phase boundary: run that phase's relevant tests, run Ruff and mypy, fix failures, review changed files, update docs, report completion and limitations, and create a Git commit only after verification. The user has authorized continuous progression across remaining phases without approval stops.
 
 The MVP consists of Phases 1–7 and 10 (with discovery and source support limited to permitted, approved sources), plus minimal Swedish draft messages. Later phases expand network workflows and distribution polish. No demo records may enter production paths; any performance fixture data must be labelled `DEMO`.
 
@@ -32,7 +32,7 @@ The MVP consists of Phases 1–7 and 10 (with discovery and source support limit
 - **Phase 9 — complete:** Swedish application drafts, Windows DPAPI profile protection, and exact-recipient/message approval gate. Full verification: 50 tests passed; Ruff, mypy, lock check, and build passed. See `docs/PHASE9_IMPLEMENTATION.md`.
 - **Phase 10 — complete:** app-lifetime timer, startup catch-up, run/event persistence, deduplicated adapter-gap notifications, and monitoring UI. Full verification: 53 tests passed; Ruff, mypy, lock check, and build passed. No source-specific adapters are active. See `docs/PHASE10_IMPLEMENTATION.md`.
 - **Phase 11 — complete:** privacy/security review, imported-candidate deletion cleanup, and pytest upgrade from vulnerable 8.4.2 to 9.2.0. Full verification: 54 tests passed; Ruff, mypy, lock check, package build, and `pip-audit` passed with no known dependency vulnerabilities. See `docs/SECURITY_REVIEW.md` for limits and remaining privacy decisions.
-- **Phase 12 — implementation in progress:** Windows packaging and user documentation.
+- **Phase 12 — complete:** PyInstaller one-folder build, per-user-capable Inno Setup installer, Swedish user guide, and packaging/build instructions. Packaged startup/migration and install/uninstall/data-retention smoke tests passed on the current Windows environment; a clean Windows 10/11 VM was not available. See `docs/PACKAGING.md`.
 
 ## Cross-phase acceptance rules
 

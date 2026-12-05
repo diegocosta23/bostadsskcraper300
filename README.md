@@ -24,4 +24,8 @@ User data is stored outside the install directory under `%APPDATA%/HousingHunter
 
 ## Project documents
 
-See `docs/PLAN.md` for phase gates and `docs/ARCHITECTURE.md` for module boundaries. Source candidates remain unverified and disabled until reviewed and approved.
+See `docs/USER_GUIDE.md` for end-user instructions, `docs/PLAN.md` for phase status, and `docs/ARCHITECTURE.md` for module boundaries. Source candidates remain unverified and disabled until reviewed and approved.
+
+## Windows package
+
+On Windows with Python 3.12 and `uv`, run `powershell -ExecutionPolicy Bypass -File packaging\build_windows.ps1`. This creates a PyInstaller one-folder app under `dist\HousingHunter` and, when Inno Setup 6 is installed, a per-user-capable installer under `dist\installer`. See `docs/PACKAGING.md` for build limits and verification details.

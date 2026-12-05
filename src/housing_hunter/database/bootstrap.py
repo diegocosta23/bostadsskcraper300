@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from alembic import command
@@ -12,7 +13,11 @@ from housing_hunter.database.paths import AppPaths
 
 def upgrade_database(database_path: Path, backup_dir: Path | None = None) -> None:
     """Upgrade a local database to the latest Alembic revision."""
-    project_root = Path(__file__).resolve().parents[3]
+    project_root = (
+        Path(sys.__dict__["_MEIPASS"])
+        if getattr(sys, "frozen", False)
+        else Path(__file__).resolve().parents[3]
+    )
     config = Config(str(project_root / "alembic.ini"))
     config.set_main_option("sqlalchemy.url", f"sqlite:///{database_path.resolve().as_posix()}")
     config.attributes["database_path"] = database_path.resolve()

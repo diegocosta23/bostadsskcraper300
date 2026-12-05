@@ -18,12 +18,20 @@ from housing_hunter.database.models import (
     Listing,
     ListingObservation,
     ListingSource,
-    Notification,
     ScoreExplanation,
     VerificationHistory,
 )
+from housing_hunter.notifications.service import record_notification
 
-HARD_CRITERIA = ("location", "budget", "rooms", "contract", "duration", "queue")
+HARD_CRITERIA = (
+    "location",
+    "budget",
+    "rooms",
+    "contract",
+    "duration",
+    "allocation_method",
+    "queue",
+)
 SCORE_CRITERIA = (
     "availability",
     "direct_contact",
@@ -32,6 +40,20 @@ SCORE_CRITERIA = (
 )
 REVIEW_CRITERIA = HARD_CRITERIA + SCORE_CRITERIA
 RULESET_VERSION = "manual-review-v1"
+ACCEPTED_ALLOCATION_METHODS = frozenset(
+    {
+        "direct_application",
+        "expression_of_interest",
+        "first_come_first_served",
+        "lottery",
+        "landlord_selection",
+    }
+)
+ALLOCATION_METHOD_CHOICES = ACCEPTED_ALLOCATION_METHODS | {
+    "queue_points",
+    "queue_time",
+    "other",
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,6 +76,7 @@ class ListingReviewRecord:
     living_area_sqm: float | None
     contract_type: str | None
     duration_type: str | None
+    allocation_method: str | None
     availability_date: date | None
     publication_date: date | None
     phone: str | None
@@ -123,6 +146,7 @@ class ListingReviewService:
                 living_area_sqm=listing.living_area_sqm,
                 contract_type=listing.contract_type,
                 duration_type=listing.duration_type,
+                allocation_method=listing.allocation_method,
                 availability_date=listing.availability_date,
                 publication_date=listing.publication_date,
                 phone=listing.phone,
@@ -159,6 +183,7 @@ class ListingReviewService:
             "living_area_sqm",
             "contract_type",
             "duration_type",
+            "allocation_method",
             "availability_date",
             "publication_date",
             "phone",
@@ -221,6 +246,25 @@ class ListingReviewService:
                         )
                     )
                 setattr(listing, field, normalized)
+                if (
+                    field == "availability_date"
+                    and previous is not None
+                    and normalized is not None
+                    and previous != normalized
+                ):
+                    record_notification(
+                        session,
+                        preferences=settings.notification_preferences,
+                        preference_key="availability_changes",
+                        notification_type="availability_changed",
+                        object_type="listing",
+                        object_id=listing_id,
+                        dedupe_key=(f"availability-change:{listing_id}:{previous}:{normalized}"),
+                        settings_snapshot={
+                            "previous": str(previous),
+                            "current": str(normalized),
+                        },
+                    )
             listing.match_classification = classification
             listing.match_score = score
             listing.last_verified_at = at
@@ -271,21 +315,15 @@ class ListingReviewService:
                 )
             )
             if classification == "verified" and previous_classification != "verified":
-                dedupe_key = f"new-apartment:{listing_id}"
-                if (
-                    session.scalar(
-                        select(Notification.id).where(Notification.dedupe_key == dedupe_key)
-                    )
-                    is None
-                ):
-                    session.add(
-                        Notification(
-                            notification_type="new_apartment",
-                            object_type="listing",
-                            object_id=listing_id,
-                            dedupe_key=dedupe_key,
-                        )
-                    )
+                record_notification(
+                    session,
+                    preferences=settings.notification_preferences,
+                    preference_key="new_apartments",
+                    notification_type="new_apartment",
+                    object_type="listing",
+                    object_id=listing_id,
+                    dedupe_key=f"new-apartment:{listing_id}",
+                )
         return classification, score
 
     @staticmethod
@@ -294,6 +332,7 @@ class ListingReviewService:
             "area",
             "contract_type",
             "duration_type",
+            "allocation_method",
             "phone",
             "organizational_email",
             "queue_requirement",
@@ -306,10 +345,14 @@ class ListingReviewService:
                 raise ValueError(f"{field} must be text.")
         for field in ("base_rent_sek", "total_cost_sek"):
             value = facts[field]
-            if value is not None and (not isinstance(value, int) or value <= 0):
+            if value is not None and (
+                not isinstance(value, int) or isinstance(value, bool) or value <= 0
+            ):
                 raise ValueError(f"{field} must be a positive whole number.")
         charges = facts["mandatory_charges_sek"]
-        if charges is not None and (not isinstance(charges, int) or charges < 0):
+        if charges is not None and (
+            not isinstance(charges, int) or isinstance(charges, bool) or charges < 0
+        ):
             raise ValueError("mandatory_charges_sek must be a non-negative whole number.")
         if facts["total_cost_verified"] and facts["total_cost_sek"] is None:
             raise ValueError("A verified total monthly cost is required for the budget criterion.")
@@ -325,12 +368,23 @@ class ListingReviewService:
             raise ValueError(
                 "Verified total cost must equal base rent plus known mandatory charges."
             )
+        if (
+            facts["total_cost_verified"]
+            and isinstance(base_rent, int)
+            and isinstance(total_cost, int)
+            and total_cost < base_rent
+        ):
+            raise ValueError("Verified total monthly cost cannot be lower than base rent.")
         if facts["rooms"] is not None and (
-            not isinstance(facts["rooms"], int) or facts["rooms"] < 1
+            not isinstance(facts["rooms"], int)
+            or isinstance(facts["rooms"], bool)
+            or facts["rooms"] < 1
         ):
             raise ValueError("rooms must be a positive whole number.")
         area = facts["living_area_sqm"]
-        if area is not None and (not isinstance(area, (float, int)) or area <= 0):
+        if area is not None and (
+            not isinstance(area, (float, int)) or isinstance(area, bool) or area <= 0
+        ):
             raise ValueError("living_area_sqm must be positive.")
         if not isinstance(facts["total_cost_verified"], bool):
             raise ValueError("total_cost_verified must be a boolean.")
@@ -339,6 +393,9 @@ class ListingReviewService:
             not isinstance(email, str) or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email)
         ):
             raise ValueError("Ange en giltig e-postadress för företaget.")
+        allocation = facts["allocation_method"]
+        if allocation is not None and allocation not in ALLOCATION_METHOD_CHOICES:
+            raise ValueError("Välj en känd ansökningsmetod eller lämna den okänd.")
         for field in ("availability_date", "publication_date"):
             if facts[field] is not None and not isinstance(facts[field], date):
                 raise ValueError(f"{field} must be a date.")
@@ -395,6 +452,18 @@ class ListingReviewService:
             "queue",
             "Kökravet saknas eller matchar inte sökkravet.",
         )
+        allocation_method = facts["allocation_method"]
+        require(
+            isinstance(allocation_method, str)
+            and allocation_method in ACCEPTED_ALLOCATION_METHODS
+            and queue == "not_required",
+            "allocation_method",
+            "Välj en verifierad tillåten metod utan köpoäng eller kötidskrav.",
+        )
+        if decisions["allocation_method"].result == EvaluationResult.FAIL.value and (
+            allocation_method is None or allocation_method in ACCEPTED_ALLOCATION_METHODS
+        ):
+            raise ValueError("Underkänd metod måste vara känd och inte vara en tillåten metod.")
         availability = facts["availability_date"]
         require(
             isinstance(availability, date),

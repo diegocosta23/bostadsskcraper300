@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -13,7 +14,7 @@ from housing_hunter.applications.crypto import protect, unprotect
 from housing_hunter.applications.repository import ApplicationRepository
 from housing_hunter.config.settings import AppSettings, SettingsStore
 from housing_hunter.database.engine import create_database_engine
-from housing_hunter.database.models import Listing
+from housing_hunter.database.models import Listing, ListingStatus
 from housing_hunter.listings.repository import ListingRepository
 from housing_hunter.ui.main_window import MainWindow
 from housing_hunter.ui.views.applications_page import ApplicationsPage
@@ -43,6 +44,8 @@ def test_submission_gate_binds_exact_recipient_and_message(tmp_path) -> None:
         application_id = repo.create_draft(listing_id)
         draft = repo.list_recent()[0].draft_text
         assert "Solna" in draft and "2 rum" in draft
+        with Session(engine) as session:
+            assert session.get(Listing, listing_id).status == ListingStatus.APPLICATION_PREPARED
         with pytest.raises(ValueError, match="blocked"):
             repo.mark_submitted(application_id, recipient="owner@example.test", message=draft)
         repo.update_draft(application_id, recipient="owner@example.test", message=draft + "\nTack")
@@ -71,8 +74,19 @@ def test_submission_gate_binds_exact_recipient_and_message(tmp_path) -> None:
                 application_id, recipient="owner@example.test", message=final_text + "!"
             )
         assert repo.mark_submitted(
-            application_id, recipient="owner@example.test", message=final_text
+            application_id,
+            recipient="owner@example.test",
+            message=final_text,
+            follow_up_at=datetime.now(UTC) + timedelta(days=3),
         )
+        with Session(engine) as session:
+            assert session.get(Listing, listing_id).status == ListingStatus.APPLIED
+        assert repo.update_follow_up(
+            application_id, follow_up_at=datetime.now(UTC) + timedelta(days=4)
+        )
+        assert repo.list_recent()[0].status.value == "submitted"
+        with pytest.raises(ValueError, match="redigeras som utkast"):
+            repo.update_draft(application_id, recipient="owner@example.test", message=final_text)
         assert repo.delete(application_id)
     finally:
         engine.dispose()

@@ -13,7 +13,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
 from housing_hunter.applications.crypto import protect
-from housing_hunter.database.models import Application, ApplicationStatus, Listing
+from housing_hunter.database.models import Application, ApplicationStatus, Listing, ListingStatus
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,6 +24,7 @@ class ApplicationRow:
     draft_text: str
     recipient: str | None
     approved_at: datetime | None
+    follow_up_at: datetime | None
 
 
 def build_swedish_draft(listing: Listing) -> str:
@@ -60,12 +61,17 @@ class ApplicationRepository:
         self.engine = engine
 
     def create_draft(
-        self, listing_id: str, *, applicant_profile: dict[str, str] | None = None
+        self,
+        listing_id: str,
+        *,
+        applicant_profile: dict[str, str] | None = None,
+        follow_up_at: datetime | None = None,
     ) -> str:
         with Session(self.engine) as session, session.begin():
             listing = session.get(Listing, listing_id)
             if listing is None:
                 raise ValueError("Annonsen finns inte.")
+            listing.status = ListingStatus.APPLICATION_PREPARED
             profile_ciphertext = None
             if applicant_profile:
                 serialized = json.dumps(
@@ -83,6 +89,7 @@ class ApplicationRepository:
                 },
                 draft_text=build_swedish_draft(listing),
                 applicant_profile_ciphertext=profile_ciphertext,
+                follow_up_at=follow_up_at,
             )
             session.add(row)
             session.flush()
@@ -101,6 +108,7 @@ class ApplicationRepository:
                     row.draft_text or "",
                     row.approved_recipient,
                     row.approved_at,
+                    row.follow_up_at,
                 )
                 for row in rows
             ]
@@ -118,21 +126,56 @@ class ApplicationRepository:
             row = session.get(Application, application_id)
             if row is None:
                 return False
+            listing_id = row.listing_id
             session.delete(row)
+            session.flush()
+            listing = session.get(Listing, listing_id)
+            active_draft = session.scalar(
+                select(Application.id).where(
+                    Application.listing_id == listing_id,
+                    Application.status.in_(
+                        (
+                            ApplicationStatus.DRAFT,
+                            ApplicationStatus.REVIEW,
+                            ApplicationStatus.APPROVED,
+                        )
+                    ),
+                )
+            )
+            if (
+                listing is not None
+                and not active_draft
+                and listing.status == ListingStatus.APPLICATION_PREPARED
+            ):
+                listing.status = (
+                    ListingStatus.ACTIVE
+                    if listing.match_classification == "verified"
+                    else ListingStatus.UNVERIFIED
+                )
             return True
 
-    def update_draft(self, application_id: str, *, recipient: str, message: str) -> bool:
+    def update_draft(
+        self,
+        application_id: str,
+        *,
+        recipient: str,
+        message: str,
+        follow_up_at: datetime | None = None,
+    ) -> bool:
         if not recipient.strip() or not message.strip():
             raise ValueError("Mottagare och meddelandetext måste fyllas i.")
         with Session(self.engine) as session, session.begin():
             row = session.get(Application, application_id)
             if row is None:
                 return False
+            if row.status == ApplicationStatus.SUBMITTED:
+                raise ValueError("En inskickad ansökan kan inte redigeras som utkast.")
             row.approved_recipient = None
             row.approved_message_sha256 = None
             row.approved_at = None
             row.status = ApplicationStatus.REVIEW
             row.draft_text = message
+            row.follow_up_at = follow_up_at
             row.procedure_snapshot = {
                 **(row.procedure_snapshot or {}),
                 "review_recipient": recipient,
@@ -150,6 +193,8 @@ class ApplicationRepository:
             row = session.get(Application, application_id)
             if row is None:
                 return False
+            if row.status == ApplicationStatus.SUBMITTED:
+                raise ValueError("En inskickad ansökan kan inte godkännas på nytt.")
             if row.draft_text != message:
                 raise ValueError("Texten skiljer sig från sparat utkast.")
             row.approved_recipient = recipient
@@ -160,6 +205,17 @@ class ApplicationRepository:
                 **(row.procedure_snapshot or {}),
                 "review_recipient": recipient,
             }
+            return True
+
+    def update_follow_up(self, application_id: str, *, follow_up_at: datetime | None) -> bool:
+        """Change only the reminder date while preserving submitted and approval state."""
+        with Session(self.engine) as session, session.begin():
+            row = session.get(Application, application_id)
+            if row is None:
+                return False
+            if row.status != ApplicationStatus.SUBMITTED:
+                raise ValueError("Uppföljningsdatum kan ändras här efter att ansökan skickats.")
+            row.follow_up_at = follow_up_at
             return True
 
     def is_exactly_approved(self, application_id: str, *, recipient: str, message: str) -> bool:
@@ -175,7 +231,14 @@ class ApplicationRepository:
                 and hmac.compare_digest(row.approved_message_sha256, expected)
             )
 
-    def mark_submitted(self, application_id: str, *, recipient: str, message: str) -> bool:
+    def mark_submitted(
+        self,
+        application_id: str,
+        *,
+        recipient: str,
+        message: str,
+        follow_up_at: datetime | None = None,
+    ) -> bool:
         """Record an externally sent application only when exact approval still matches."""
         with Session(self.engine) as session, session.begin():
             row = session.get(Application, application_id)
@@ -195,4 +258,8 @@ class ApplicationRepository:
                 )
             row.status = ApplicationStatus.SUBMITTED
             row.submitted_at = datetime.now(UTC)
+            row.follow_up_at = follow_up_at
+            listing = session.get(Listing, row.listing_id)
+            if listing is not None:
+                listing.status = ListingStatus.APPLIED
             return True

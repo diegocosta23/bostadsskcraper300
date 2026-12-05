@@ -23,6 +23,16 @@ from PySide6.QtWidgets import (
 
 from housing_hunter.config.settings import AppSettings, SettingsStore
 
+NOTIFICATION_LABELS = {
+    "new_apartments": "Nya verifierade bostäder",
+    "new_landlords": "Nya hyresvärdar",
+    "off_market": "Nya off-market-tips",
+    "referrals": "Nya hänvisningar",
+    "application_followups": "Uppföljning av inskickade ansökningar",
+    "availability_changes": "Ändrad tillgänglighet",
+    "failed_scans": "Misslyckade bevakningskörningar",
+}
+
 
 def _choice(items: tuple[tuple[str, str], ...], selected: str) -> QComboBox:
     combo = QComboBox()
@@ -184,6 +194,15 @@ class SettingsPage(QWidget):
         timezone.setObjectName("settingsTimezone")
         monitoring_form.addRow("Tidszon", timezone)
         contents_layout.addWidget(monitoring_panel)
+
+        notifications_panel, notifications_form = self._section("Notiser")
+        self.notification_inputs: dict[str, QCheckBox] = {}
+        for key, label in NOTIFICATION_LABELS.items():
+            checkbox = QCheckBox(label)
+            checkbox.setObjectName(f"notification_{key}")
+            self.notification_inputs[key] = checkbox
+            notifications_form.addRow(checkbox)
+        contents_layout.addWidget(notifications_panel)
         contents_layout.addStretch(1)
 
         scroll.setWidget(contents)
@@ -241,6 +260,8 @@ class SettingsPage(QWidget):
         self.stale_after_input.setValue(settings.stale_after_days)
         for key, weight in self.weight_inputs.items():
             weight.setValue(settings.score_weights[key])
+        for key, checkbox in self.notification_inputs.items():
+            checkbox.setChecked(settings.notification_preferences[key])
 
     def reset_to_defaults(self) -> None:
         """Reset the controls to product defaults without saving automatically."""
@@ -266,6 +287,9 @@ class SettingsPage(QWidget):
                 scan_interval_hours=self.scan_interval_input.value(),
                 stale_after_days=self.stale_after_input.value(),
                 score_weights={key: weight.value() for key, weight in self.weight_inputs.items()},
+                notification_preferences={
+                    key: checkbox.isChecked() for key, checkbox in self.notification_inputs.items()
+                },
             )
             self.settings_store.save(updated)
         except (OSError, ValueError) as exc:

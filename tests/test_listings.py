@@ -113,6 +113,10 @@ def test_repository_filters_paginates_sorts_and_updates_favorite(tmp_path) -> No
         assert repository.set_favorite(ids[0], True)
         assert repository.fetch_detail(ids[0]).is_favorite  # type: ignore[union-attr]
         assert not repository.set_favorite("not-a-listing", True)
+        assert repository.set_status(ids[0], ListingStatus.ARCHIVED)
+        assert repository.fetch_detail(ids[0]).status == "archived"  # type: ignore[union-attr]
+        with pytest.raises(ValueError, match="status"):
+            repository.set_status(ids[0], "invalid")
         verified, verified_count = repository.fetch_page(
             ListingQuery(match_classification="unverified", page_size=50)
         )

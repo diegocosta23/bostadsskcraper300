@@ -10,7 +10,9 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
+from housing_hunter.config.settings import AppSettings
 from housing_hunter.database.models import Landlord, Listing
+from housing_hunter.notifications.service import record_notification
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,8 +43,9 @@ class LandlordRepository:
         "notes",
     }
 
-    def __init__(self, engine: Engine) -> None:
+    def __init__(self, engine: Engine, settings: AppSettings | None = None) -> None:
         self.engine = engine
+        self.notification_preferences = (settings or AppSettings()).notification_preferences
 
     def landlords(self, search: str = "") -> list[LandlordRecord]:
         """List organizations, optionally filtered by name, email, phone, or URL."""
@@ -140,6 +143,15 @@ class LandlordRepository:
             row = Landlord(**normalized)
             session.add(row)
             session.flush()
+            record_notification(
+                session,
+                preferences=self.notification_preferences,
+                preference_key="new_landlords",
+                notification_type="new_landlord",
+                object_type="landlord",
+                object_id=row.id,
+                dedupe_key=f"new-landlord:{row.id}",
+            )
             return row.id
 
     def update(self, landlord_id: str, **changes: object) -> bool:

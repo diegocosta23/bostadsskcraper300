@@ -50,7 +50,8 @@ def main(argv: list[str] | None = None) -> int:
     application.setStyleSheet(dark_blue_stylesheet())
     source_registry = SourceRegistry(engine)
     scan_scheduler = ScanScheduler(
-        ScanCoordinator(engine, source_registry), interval_hours=settings.scan_interval_hours
+        ScanCoordinator(engine, source_registry, settings),
+        interval_hours=settings.scan_interval_hours,
     )
     window = MainWindow(
         settings_store=settings_store,
@@ -58,8 +59,8 @@ def main(argv: list[str] | None = None) -> int:
         listing_repository=ListingRepository(engine),
         discovery_repository=DiscoveryRepository(engine),
         source_registry=source_registry,
-        network_repository=NetworkRepository(engine),
-        landlord_repository=LandlordRepository(engine),
+        network_repository=NetworkRepository(engine, settings),
+        landlord_repository=LandlordRepository(engine, settings),
         application_repository=ApplicationRepository(engine),
         monitoring_repository=MonitoringRepository(engine),
         scan_scheduler=scan_scheduler,

@@ -187,6 +187,7 @@ class Listing(TimestampMixin, Base):
     living_area_sqm: Mapped[float | None] = mapped_column(Float)
     contract_type: Mapped[str | None] = mapped_column(String(80))
     duration_type: Mapped[str | None] = mapped_column(String(80))
+    allocation_method: Mapped[str | None] = mapped_column(String(80))
     availability_date: Mapped[date | None] = mapped_column(Date)
     publication_date: Mapped[date | None] = mapped_column(Date)
     phone: Mapped[str | None] = mapped_column(String(64))
@@ -387,7 +388,10 @@ class ReferralEvent(Base):
 
 class Application(TimestampMixin, Base):
     __tablename__ = "applications"
-    __table_args__ = (Index("ix_applications_listing_status", "listing_id", "status"),)
+    __table_args__ = (
+        Index("ix_applications_listing_status", "listing_id", "status"),
+        Index("ix_applications_follow_up", "follow_up_at"),
+    )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_id)
     listing_id: Mapped[str] = mapped_column(ForeignKey("listings.id", ondelete="CASCADE"))
@@ -408,6 +412,7 @@ class Application(TimestampMixin, Base):
     approved_message_sha256: Mapped[str | None] = mapped_column(String(64))
     approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    follow_up_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class SearchHistory(Base):

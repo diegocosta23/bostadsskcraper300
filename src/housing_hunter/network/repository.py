@@ -9,12 +9,14 @@ from sqlalchemy import select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
+from housing_hunter.config.settings import AppSettings
 from housing_hunter.database.models import (
     Contact,
     OffMarketOpportunity,
     Referral,
     ReferralEvent,
 )
+from housing_hunter.notifications.service import record_notification
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,8 +57,9 @@ class ReferralRow:
 class NetworkRepository:
     """CRUD boundary for local network data and privacy deletion."""
 
-    def __init__(self, engine: Engine) -> None:
+    def __init__(self, engine: Engine, settings: AppSettings | None = None) -> None:
         self.engine = engine
+        self.notification_preferences = (settings or AppSettings()).notification_preferences
 
     def contacts(self) -> list[ContactRow]:
         with Session(self.engine) as session:
@@ -109,6 +112,15 @@ class NetworkRepository:
             )
             session.add(row)
             session.flush()
+            record_notification(
+                session,
+                preferences=self.notification_preferences,
+                preference_key="off_market",
+                notification_type="possible_off_market",
+                object_type="opportunity",
+                object_id=row.id,
+                dedupe_key=f"off-market-tip:{row.id}",
+            )
             return row.id
 
     def delete_contact(self, contact_id: str) -> bool:
@@ -209,6 +221,15 @@ class NetworkRepository:
             )
             session.add(row)
             session.flush()
+            record_notification(
+                session,
+                preferences=self.notification_preferences,
+                preference_key="referrals",
+                notification_type="relevant_referral",
+                object_type="referral",
+                object_id=row.id,
+                dedupe_key=f"referral:{row.id}",
+            )
             return row.id
 
     def delete_opportunity(self, opportunity_id: str) -> bool:

@@ -38,6 +38,9 @@ The MVP consists of Phases 1–7 and 10 (with discovery and source support limit
 - **Phase 15 — complete:** listing context action creates an application draft, opens the application editor, and selects the draft for review. It does not send or approve it. See `docs/PHASE15_IMPLEMENTATION.md`.
 - **Phase 16 — complete:** Upptäcktsmotor has Swedish user-triggered browser-search presets; Housing Hunter neither fetches nor persists third-party search results. The Brave Search API was not integrated because its current terms prohibit storing/caching Search Results, conflicting with candidate storage. See `docs/PHASE16_IMPLEMENTATION.md`.
 - **Phase 17 — complete:** Users can edit listing facts and explicitly review each hard criterion and score factor with evidence. Verified, Unverified, and Excluded classifications derive from tri-state hard-criterion results; budget approval requires a verified total cost. Details show persisted score explanations and evidence. See `docs/PHASE17_IMPLEMENTATION.md`.
+- **Phase 18 — complete:** Notification categories are configurable; new landlords, off-market tips, referrals, verified apartments, availability changes, failed scans, and due follow-ups create deduplicated local inbox notifications. Submitted applications support a Stockholm-time follow-up date. See `docs/PHASE18_IMPLEMENTATION.md`.
+- **Phase 19 — complete:** Listing review now records an explicit allocation method. Only direct application, queue-free expression of interest, first come first served, lottery, or individual landlord selection can pass; queue-points and queue-time methods are rejected. See `docs/PHASE19_IMPLEMENTATION.md`.
+- **Phase 20 — complete:** All nine listing workflow statuses can be changed through the listing context menu. Preparing a draft and marking an approved application as manually sent update the listing status coherently. See `docs/PHASE20_IMPLEMENTATION.md`.
 
 ## Cross-phase acceptance rules
 

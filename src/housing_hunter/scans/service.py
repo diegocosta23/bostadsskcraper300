@@ -9,16 +9,22 @@ from sqlalchemy import select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
-from housing_hunter.database.models import EventLog, Notification, ScanRun, ScanSourceResult
+from housing_hunter.config.settings import AppSettings
+from housing_hunter.database.models import EventLog, ScanRun, ScanSourceResult
+from housing_hunter.notifications.service import NotificationService, record_notification
 from housing_hunter.sources.registry import SourceRegistry
 
 
 class ScanCoordinator:
     """Record scan outcomes while respecting the approved-source registry."""
 
-    def __init__(self, engine: Engine, registry: SourceRegistry) -> None:
+    def __init__(
+        self, engine: Engine, registry: SourceRegistry, settings: AppSettings | None = None
+    ) -> None:
         self.engine = engine
         self.registry = registry
+        self.settings = settings or AppSettings()
+        self.notifications = NotificationService(engine)
 
     def last_finished_at(self) -> datetime | None:
         with Session(self.engine) as session:
@@ -33,6 +39,7 @@ class ScanCoordinator:
         """Run registered adapter hooks or mark each source unavailable honestly."""
         started = datetime.now(UTC)
         run_id = str(uuid4())
+        self.notifications.create_due_application_followups(self.settings, now=started)
         sources = self.registry.approved_sources()
         failures = len(sources)  # No source-specific adapters are shipped/configured yet.
         status = "no_sources" if not sources else "completed_with_adapter_gaps"
@@ -67,22 +74,27 @@ class ScanCoordinator:
                         ),
                     )
                 )
-                dedupe_key = f"adapter-unavailable:{source.id}"
-                if (
-                    session.scalar(
-                        select(Notification.id).where(Notification.dedupe_key == dedupe_key)
-                    )
-                    is None
-                ):
-                    session.add(
-                        Notification(
-                            notification_type="source_adapter_unavailable",
-                            object_type="source",
-                            object_id=source.id,
-                            dedupe_key=dedupe_key,
-                            settings_snapshot={"source_name": source.name},
-                        )
-                    )
+                record_notification(
+                    session,
+                    preferences=self.settings.notification_preferences,
+                    preference_key="failed_scans",
+                    notification_type="source_adapter_unavailable",
+                    object_type="source",
+                    object_id=source.id,
+                    dedupe_key=f"adapter-unavailable:{source.id}",
+                    settings_snapshot={"source_name": source.name},
+                )
+            if failures:
+                record_notification(
+                    session,
+                    preferences=self.settings.notification_preferences,
+                    preference_key="failed_scans",
+                    notification_type="failed_scan",
+                    object_type="scan_run",
+                    object_id=run_id,
+                    dedupe_key=f"failed-scan:{run_id}",
+                    settings_snapshot={"sources": len(sources), "failures": failures},
+                )
             session.add(
                 EventLog(
                     id=str(uuid4()),

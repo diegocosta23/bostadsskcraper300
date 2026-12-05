@@ -86,7 +86,14 @@ def test_missing_adapter_is_reported_and_notifications_are_deduplicated(tmp_path
                 ).status
                 == "adapter_unavailable"
             )
-            assert len(session.scalars(select(Notification)).all()) == 1
+            notifications = session.scalars(select(Notification)).all()
+            assert (
+                sum(
+                    item.notification_type == "source_adapter_unavailable" for item in notifications
+                )
+                == 1
+            )
+            assert sum(item.notification_type == "failed_scan" for item in notifications) == 2
             assert (
                 len(
                     session.scalars(

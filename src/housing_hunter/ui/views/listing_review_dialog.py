@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 from housing_hunter.config.settings import AppSettings
 from housing_hunter.database.models import EvaluationResult
 from housing_hunter.listings.review import (
+    ALLOCATION_METHOD_CHOICES,
     HARD_CRITERIA,
     REVIEW_CRITERIA,
     CriterionDecision,
@@ -47,6 +48,7 @@ FACT_LABELS = {
     "employment_requirement": "Anställningskrav (visas endast)",
     "income_requirement": "Inkomstkrav (visas endast)",
     "credit_requirement": "Kreditkrav (visas endast)",
+    "allocation_method": "Ansöknings-/tilldelningsmetod",
 }
 CRITERION_LABELS = {
     "location": "Område matchar",
@@ -54,6 +56,7 @@ CRITERION_LABELS = {
     "rooms": "Rätt antal rum",
     "contract": "Förstahandskontrakt",
     "duration": "Tillsvidareavtal",
+    "allocation_method": "Tillåten tilldelningsmetod",
     "queue": "Ingen kötid eller köpoäng krävs",
     "availability": "Tillgänglig nu eller snart (poäng)",
     "direct_contact": "Direkt företagskontakt (poäng)",
@@ -147,6 +150,8 @@ class ListingReviewDialog(QDialog):
             "organizational_email": self.record.organizational_email,
         }
         for field, label in FACT_LABELS.items():
+            if field == "allocation_method":
+                continue
             editor: QLineEdit | QPlainTextEdit
             if field == "application_procedure":
                 editor = QPlainTextEdit(self.record.application_procedure or "")
@@ -179,6 +184,22 @@ class ListingReviewDialog(QDialog):
         )
         form.addRow("Uthyrningsform", self.contract_choice)
         form.addRow("Avtalstid", self.duration_choice)
+        allocation_labels = {
+            "direct_application": "Direkt ansökan",
+            "expression_of_interest": "Intresseanmälan utan köpoäng",
+            "first_come_first_served": "Först till kvarn",
+            "lottery": "Lotteri",
+            "landlord_selection": "Hyresvärden väljer individuellt",
+            "queue_points": "Köpoäng krävs",
+            "queue_time": "Kötid krävs",
+            "other": "Annan / inte tillåten metod",
+        }
+        allocation_items = (("Okänt", None),) + tuple(
+            (allocation_labels[key], key) for key in sorted(ALLOCATION_METHOD_CHOICES)
+        )
+        self.allocation_choice = _choice(allocation_items, self.record.allocation_method)
+        self.allocation_choice.setObjectName("review_allocationMethod")
+        form.addRow(FACT_LABELS["allocation_method"], self.allocation_choice)
         form.addRow("Kökrav", self.queue_choice)
 
         scroll = QScrollArea()
@@ -267,6 +288,7 @@ class ListingReviewDialog(QDialog):
             "living_area_sqm": size,
             "contract_type": self.contract_choice.currentData(),
             "duration_type": self.duration_choice.currentData(),
+            "allocation_method": self.allocation_choice.currentData(),
             "availability_date": optional_date("availability_date"),
             "publication_date": optional_date("publication_date"),
             "phone": raw("phone") or None,

@@ -17,6 +17,17 @@ from PySide6.QtWidgets import (
 from housing_hunter.scans.repository import MonitoringRepository
 from housing_hunter.scans.scheduler import ScanScheduler
 
+NOTIFICATION_LABELS = {
+    "new_apartment": "Ny verifierad bostad",
+    "new_landlord": "Ny hyresvärd",
+    "possible_off_market": "Nytt off-market-tips",
+    "relevant_referral": "Ny hänvisning",
+    "application_follow_up": "Ansökan att följa upp",
+    "availability_changed": "Tillgänglighet ändrad",
+    "failed_scan": "Bevakningskörning misslyckades",
+    "source_adapter_unavailable": "Källa saknar adapter",
+}
+
 
 class MonitoringPage(QWidget):
     def __init__(
@@ -114,7 +125,7 @@ class MonitoringPage(QWidget):
             [
                 (
                     row.created_at.strftime("%Y-%m-%d %H:%M:%S"),
-                    row.notification_type,
+                    NOTIFICATION_LABELS.get(row.notification_type, row.notification_type),
                     row.object_type,
                     row.object_id,
                     "Ja" if row.is_read else "Nej",

@@ -2,9 +2,15 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from datetime import UTC, date, datetime, time
+from typing import cast
+from zoneinfo import ZoneInfo
+
+from PySide6.QtCore import QDate, Qt
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
+    QDateEdit,
     QFormLayout,
     QHBoxLayout,
     QLabel,
@@ -20,12 +26,20 @@ from PySide6.QtWidgets import (
 )
 
 from housing_hunter.applications.repository import ApplicationRepository
+from housing_hunter.database.models import ApplicationStatus
 
 
 class ApplicationsPage(QWidget):
-    def __init__(self, repository: ApplicationRepository, parent: QWidget | None = None) -> None:
+    def __init__(
+        self,
+        repository: ApplicationRepository,
+        *,
+        timezone: str = "Europe/Stockholm",
+        parent: QWidget | None = None,
+    ) -> None:
         super().__init__(parent)
         self.repository = repository
+        self.timezone = timezone
         root = QVBoxLayout(self)
         title = QLabel("Ansökningar")
         title.setObjectName("PageTitle")
@@ -37,8 +51,10 @@ class ApplicationsPage(QWidget):
         note.setWordWrap(True)
         root.addWidget(note)
         splitter = QSplitter(Qt.Orientation.Vertical)
-        self.table = QTableWidget(0, 4)
-        self.table.setHorizontalHeaderLabels(("Status", "Annons", "Mottagare", "Godkänd"))
+        self.table = QTableWidget(0, 5)
+        self.table.setHorizontalHeaderLabels(
+            ("Status", "Annons", "Mottagare", "Godkänd", "Följ upp")
+        )
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QTableWidget.SelectionMode.SingleSelection)
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
@@ -54,6 +70,19 @@ class ApplicationsPage(QWidget):
         self.recipient = QLineEdit()
         self.recipient.setPlaceholderText("Mottagaradress från annonsen")
         form.addRow("Mottagare", self.recipient)
+        follow_up_row = QWidget()
+        follow_up_layout = QHBoxLayout(follow_up_row)
+        follow_up_layout.setContentsMargins(0, 0, 0, 0)
+        self.follow_up_enabled = QCheckBox("Påminn mig")
+        self.follow_up_date = QDateEdit(QDate.currentDate())
+        self.follow_up_date.setCalendarPopup(True)
+        self.follow_up_date.setDisplayFormat("yyyy-MM-dd")
+        self.follow_up_date.setEnabled(False)
+        self.follow_up_enabled.toggled.connect(self.follow_up_date.setEnabled)
+        follow_up_layout.addWidget(self.follow_up_enabled)
+        follow_up_layout.addWidget(self.follow_up_date)
+        follow_up_layout.addStretch(1)
+        form.addRow("Uppföljningsdatum", follow_up_row)
         layout.addLayout(form)
         self.message = QPlainTextEdit()
         self.message.setPlaceholderText("Svenskt ansökningsutkast")
@@ -69,6 +98,10 @@ class ApplicationsPage(QWidget):
         self.approve_button = QPushButton("Godkänn exakt mottagare och text")
         self.approve_button.clicked.connect(self._approve)
         actions.addWidget(self.approve_button)
+        self.submitted_button = QPushButton("Markera som skickad")
+        self.submitted_button.setObjectName("SecondaryButton")
+        self.submitted_button.clicked.connect(self._mark_submitted)
+        actions.addWidget(self.submitted_button)
         self.delete_button = QPushButton("Radera utkast")
         self.delete_button.setObjectName("SecondaryButton")
         self.delete_button.clicked.connect(self._delete)
@@ -88,6 +121,7 @@ class ApplicationsPage(QWidget):
                 row.listing_id,
                 row.recipient or "",
                 "Ja" if row.approved_at else "Nej",
+                row.follow_up_at.date().isoformat() if row.follow_up_at else "",
             )
             for col, value in enumerate(values):
                 cell = QTableWidgetItem(value)
@@ -109,6 +143,18 @@ class ApplicationsPage(QWidget):
         if row:
             self.message.setPlainText(row.draft_text)
             self.recipient.setText(row.recipient or "")
+            self.follow_up_enabled.setChecked(row.follow_up_at is not None)
+            if row.follow_up_at is not None:
+                self.follow_up_date.setDate(
+                    QDate.fromString(row.follow_up_at.date().isoformat(), "yyyy-MM-dd")
+                )
+
+    def _follow_up_datetime(self) -> datetime | None:
+        if not self.follow_up_enabled.isChecked():
+            return None
+        local_date = cast(date, self.follow_up_date.date().toPython())
+        local_value = datetime.combine(local_date, time(9), ZoneInfo(self.timezone))
+        return local_value.astimezone(UTC)
 
     def _create(self) -> None:
         listing_id = self.listing_choice.currentData()
@@ -116,22 +162,55 @@ class ApplicationsPage(QWidget):
             QMessageBox.information(self, "Inga annonser", "Skapa eller importera en annons först.")
             return
         try:
-            self.repository.create_draft(str(listing_id))
+            application_id = self.repository.create_draft(
+                str(listing_id), follow_up_at=self._follow_up_datetime()
+            )
         except ValueError as exc:
             QMessageBox.warning(self, "Utkastet kunde inte skapas", str(exc))
-        self.refresh()
+            return
+        self.refresh(select_application=application_id)
 
     def _save(self) -> None:
         identity = self._selected_id()
         if not identity:
             return
         try:
-            self.repository.update_draft(
-                identity, recipient=self.recipient.text(), message=self.message.toPlainText()
-            )
+            row = next(item for item in self.repository.list_recent() if item.id == identity)
+            if row.status == ApplicationStatus.SUBMITTED:
+                self.repository.update_follow_up(identity, follow_up_at=self._follow_up_datetime())
+            else:
+                self.repository.update_draft(
+                    identity,
+                    recipient=self.recipient.text(),
+                    message=self.message.toPlainText(),
+                    follow_up_at=self._follow_up_datetime(),
+                )
         except ValueError as exc:
             QMessageBox.warning(self, "Utkastet kunde inte sparas", str(exc))
-        self.refresh()
+        self.refresh(select_application=identity)
+
+    def _mark_submitted(self) -> None:
+        identity = self._selected_id()
+        if not identity:
+            return
+        answer = QMessageBox.question(
+            self,
+            "Markera ansökan som skickad",
+            "Har du själv skickat den exakt godkända texten till den godkända mottagaren? "
+            "Detta skickar inget från Housing Hunter.",
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        try:
+            self.repository.mark_submitted(
+                identity,
+                recipient=self.recipient.text(),
+                message=self.message.toPlainText(),
+                follow_up_at=self._follow_up_datetime(),
+            )
+        except ValueError as exc:
+            QMessageBox.warning(self, "Ansökan kunde inte uppdateras", str(exc))
+        self.refresh(select_application=identity)
 
     def _approve(self) -> None:
         identity = self._selected_id()
@@ -154,7 +233,7 @@ class ApplicationsPage(QWidget):
             )
         except ValueError as exc:
             QMessageBox.warning(self, "Godkännande kunde inte registreras", str(exc))
-        self.refresh()
+        self.refresh(select_application=identity)
 
     def _delete(self) -> None:
         identity = self._selected_id()

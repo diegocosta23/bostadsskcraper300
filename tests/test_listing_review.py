@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -65,6 +65,7 @@ def _database(tmp_path: Path):
             living_area_sqm=54.5,
             contract_type="first_hand",
             duration_type="indefinite",
+            allocation_method="direct_application",
             availability_date=date.today(),
             publication_date=date.today(),
             phone="08-123456",
@@ -111,6 +112,7 @@ def test_review_persists_manual_evidence_classification_and_score(tmp_path) -> N
             "living_area_sqm": record.living_area_sqm,
             "contract_type": record.contract_type,
             "duration_type": record.duration_type,
+            "allocation_method": record.allocation_method,
             "availability_date": record.availability_date,
             "publication_date": record.publication_date,
             "phone": record.phone,
@@ -121,6 +123,7 @@ def test_review_persists_manual_evidence_classification_and_score(tmp_path) -> N
             "income_requirement": record.income_requirement,
             "credit_requirement": record.credit_requirement,
         }
+        facts["availability_date"] = date.today() + timedelta(days=1)
         classification, score = service.save(
             listing_id,
             facts=facts,
@@ -149,9 +152,18 @@ def test_review_persists_manual_evidence_classification_and_score(tmp_path) -> N
             assert explanation.factor_points["queue_free"] == 25
             assert (
                 session.scalar(
-                    select(Notification).where(Notification.object_id == listing_id)
+                    select(Notification).where(
+                        Notification.object_id == listing_id,
+                        Notification.notification_type == "new_apartment",
+                    )
                 ).notification_type
                 == "new_apartment"
+            )
+            assert session.scalar(
+                select(Notification).where(
+                    Notification.object_id == listing_id,
+                    Notification.notification_type == "availability_changed",
+                )
             )
             assert session.scalar(select(EventLog).where(EventLog.event_type == "listing_reviewed"))
             assert session.scalar(
@@ -182,6 +194,7 @@ def test_any_failed_hard_filter_excludes_and_unknown_never_passes(tmp_path) -> N
                 "living_area_sqm",
                 "contract_type",
                 "duration_type",
+                "allocation_method",
                 "availability_date",
                 "publication_date",
                 "phone",
@@ -232,6 +245,7 @@ def test_review_requires_evidence_for_pass_and_verified_total_cost(tmp_path) -> 
                 "living_area_sqm",
                 "contract_type",
                 "duration_type",
+                "allocation_method",
                 "availability_date",
                 "publication_date",
                 "phone",
@@ -247,6 +261,11 @@ def test_review_requires_evidence_for_pass_and_verified_total_cost(tmp_path) -> 
         decisions["location"] = CriterionDecision("pass", "  ")
         with pytest.raises(ValueError, match="Evidence is required"):
             service.save(listing_id, facts=facts, decisions=decisions, settings=AppSettings())
+        decisions = _decisions()
+        facts["allocation_method"] = "queue_points"
+        with pytest.raises(ValueError, match="tillåten metod utan köpoäng"):
+            service.save(listing_id, facts=facts, decisions=decisions, settings=AppSettings())
+        facts["allocation_method"] = "direct_application"
         facts["total_cost_verified"] = False
         facts["total_cost_sek"] = None
         with pytest.raises(ValueError, match="Budget kan bara godkännas"):

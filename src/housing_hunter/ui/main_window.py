@@ -46,7 +46,7 @@ NAVIGATION_ITEMS: tuple[tuple[str, str], ...] = (
     ("Hyresvärdar", "Lokalt register över hyresvärdar och verifierade företagskontakter."),
     ("Kontakter", "Lokalt kontaktregister med uppföljningsdatum."),
     ("Referenser", "Hänvisningar och uppföljningshistorik."),
-    ("Ansökningar", "Ansökningsutkast och granskningsflöde är inte tillgängliga ännu."),
+    ("Ansökningar", "Granska utkast, godkänn exakt innehåll och planera uppföljning."),
     ("Källor", "Granska källornas åtkomstmetod, villkor och robots-status."),
     ("Händelselogg", "Här visas verkliga händelser från bevakningen."),
     ("Inställningar", "Ändra sökområde, krav och bevakningsintervall."),
@@ -178,7 +178,9 @@ class MainWindow(QMainWindow):
             elif label == "Hyresvärdar" and self.landlord_repository is not None:
                 self.pages.addWidget(LandlordsPage(self.landlord_repository))
             elif label == "Ansökningar" and self.application_repository is not None:
-                self.pages.addWidget(ApplicationsPage(self.application_repository))
+                self.pages.addWidget(
+                    ApplicationsPage(self.application_repository, timezone=self.settings.timezone)
+                )
             elif (
                 label == "Händelselogg"
                 and self.monitoring_repository is not None
@@ -209,6 +211,15 @@ class MainWindow(QMainWindow):
 
     def _on_settings_saved(self, settings: AppSettings) -> None:
         self.settings = settings
+        if self.scan_scheduler is not None:
+            self.scan_scheduler.coordinator.settings = settings
+            self.scan_scheduler.update_interval_hours(settings.scan_interval_hours)
+        if self.listings_page is not None:
+            self.listings_page.settings = settings
+        if self.landlord_repository is not None:
+            self.landlord_repository.notification_preferences = settings.notification_preferences
+        if self.network_repository is not None:
+            self.network_repository.notification_preferences = settings.notification_preferences
         if self.dashboard_page is not None:
             self.dashboard_page.set_settings(settings)
 

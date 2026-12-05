@@ -47,6 +47,13 @@ class ScanScheduler(QObject):
         if self.coordinator.should_catch_up(interval_hours=max(1, self.interval_ms // 3_600_000)):
             self.request_scan("startup_catchup")
 
+    def update_interval_hours(self, interval_hours: int) -> None:
+        """Apply a persisted interval change without starting another scan."""
+        if not 1 <= interval_hours <= 168:
+            raise ValueError("interval_hours must be between 1 and 168")
+        self.interval_ms = interval_hours * 60 * 60 * 1000
+        self.timer.setInterval(self.interval_ms)
+
     def request_scan(self, trigger: str = "manual") -> bool:
         with self._lock:
             if self._future is not None and not self._future.done():

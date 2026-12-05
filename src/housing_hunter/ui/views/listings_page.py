@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
     QFileDialog,
     QFormLayout,
     QHBoxLayout,
+    QInputDialog,
     QLabel,
     QLineEdit,
     QMenu,
@@ -322,6 +323,7 @@ class ListingsPage(QWidget):
         favorite_action = menu.addAction(
             "Ta bort favorit" if record.is_favorite else "Lägg till favorit"
         )
+        status_action = menu.addAction("Ändra arbetsstatus")
         menu.addSeparator()
         prepare_action = menu.addAction("Förbered ansökan")
         prepare_action.setEnabled(self.on_prepare_application is not None)
@@ -335,6 +337,16 @@ class ListingsPage(QWidget):
             QDesktopServices.openUrl(QUrl(record.original_url))
         elif chosen == favorite_action:
             if self.repository.set_favorite(record.id, not record.is_favorite):
+                self.model.reload()
+        elif chosen == status_action:
+            labels = list(STATUS_LABELS.values())
+            current_label = STATUS_LABELS.get(record.status, record.status)
+            choice, accepted = QInputDialog.getItem(
+                self, "Ändra arbetsstatus", "Status:", labels, labels.index(current_label), False
+            )
+            if accepted:
+                status = next(key for key, label in STATUS_LABELS.items() if label == choice)
+                self.repository.set_status(record.id, status)
                 self.model.reload()
         elif chosen == prepare_action and self.on_prepare_application is not None:
             self.on_prepare_application(record.id)

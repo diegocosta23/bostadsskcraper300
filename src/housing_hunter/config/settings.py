@@ -20,6 +20,16 @@ DEFAULT_SCORE_WEIGHTS: dict[str, int] = {
     "room_fit": 5,
 }
 
+DEFAULT_NOTIFICATION_PREFERENCES: dict[str, bool] = {
+    "new_apartments": True,
+    "new_landlords": True,
+    "off_market": True,
+    "referrals": True,
+    "application_followups": True,
+    "availability_changes": True,
+    "failed_scans": True,
+}
+
 
 @dataclass(frozen=True, slots=True)
 class AppSettings:
@@ -38,6 +48,9 @@ class AppSettings:
     timezone: str = "Europe/Stockholm"
     default_sort: str = "rent_ascending"
     score_weights: dict[str, int] = field(default_factory=lambda: DEFAULT_SCORE_WEIGHTS.copy())
+    notification_preferences: dict[str, bool] = field(
+        default_factory=lambda: DEFAULT_NOTIFICATION_PREFERENCES.copy()
+    )
 
     def __post_init__(self) -> None:
         if (
@@ -60,6 +73,10 @@ class AppSettings:
             raise ValueError("Score weights must be non-negative integers.")
         if sum(self.score_weights.values()) != 100:
             raise ValueError("Score weights must sum to 100.")
+        if set(self.notification_preferences) != set(DEFAULT_NOTIFICATION_PREFERENCES):
+            raise ValueError("Notification preferences must contain all supported categories.")
+        if any(not isinstance(value, bool) for value in self.notification_preferences.values()):
+            raise ValueError("Notification preferences must be boolean values.")
 
     @classmethod
     def from_mapping(cls, values: dict[str, Any]) -> Self:

@@ -212,6 +212,19 @@ class ListingRepository:
             )
             return True
 
+    def set_status(self, listing_id: str, status: ListingStatus | str) -> bool:
+        """Set the application workflow status independently from match classification."""
+        try:
+            normalized = status if isinstance(status, ListingStatus) else ListingStatus(status)
+        except ValueError as exc:
+            raise ValueError("Ogiltig arbetsstatus för annonsen.") from exc
+        with Session(self.engine) as session, session.begin():
+            listing = session.get(Listing, listing_id)
+            if listing is None:
+                return False
+            listing.status = normalized
+            return True
+
     def fetch_detail(self, listing_id: str) -> ListingRecord | None:
         """Return one detached listing row for the details dialog."""
         query = ListingQuery(search_text="", page=0, page_size=1)

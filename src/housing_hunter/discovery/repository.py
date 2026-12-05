@@ -164,6 +164,8 @@ class DiscoveryRepository:
                 listing = session.get(Listing, imported_listing_id)
                 if listing is not None:
                     session.delete(listing)
+            # Apply FK cascades before deciding whether the source is still referenced.
+            session.flush()
             if source_id is not None:
                 source = session.get(Source, source_id)
                 if source is not None and source.status == SourceStatus.DISCOVERED:

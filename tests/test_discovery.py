@@ -153,3 +153,25 @@ def test_explicit_import_parses_text_without_verifying_unknown_facts(tmp_path) -
             assert session.get(DiscoveryCandidate, candidate.id).status == "imported_unverified"
     finally:
         engine.dispose()
+
+
+def test_deleting_imported_candidate_removes_listing_and_unused_source(tmp_path) -> None:
+    engine = _engine(tmp_path)
+    try:
+        repository = DiscoveryRepository(engine)
+        candidate = repository.capture(
+            title="DEMO disposable candidate",
+            category="other",
+            classification="other",
+            original_url="",
+            pasted_text="DEMO: 2 rum i Solna, hyra 10 000 kr.",
+        )
+        listing_id = repository.import_as_listing(candidate.id)
+        source_id = repository.list_recent()[0].source_id
+        assert source_id is not None
+        assert repository.delete(candidate.id)
+        with Session(engine) as session:
+            assert session.get(Listing, listing_id) is None
+            assert session.get(Source, source_id) is None
+    finally:
+        engine.dispose()

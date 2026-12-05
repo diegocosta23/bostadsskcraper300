@@ -1,561 +1,1 @@
-version = 1
-revision = 5
-requires-python = "==3.12.*"
-
-[[package]]
-name = "alembic"
-version = "1.20.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "mako" },
-    { name = "sqlalchemy" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/93/1c/00909e0fbebad2121d916fdcab044cae988146680e9ee4387ba25fef8747/alembic-1.20.1.tar.gz", hash = "sha256:83490def1f723413db5096591f7609ac52544805be93849170088ed04f5a2e0b", size = 2103576, upload-time = "2026-10-22T03:24:35.93Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/11/3c/8740f5b4e1bd57333e4f84265b9b6363da4f7cf70f5622dd1e2fde7a0bd5/alembic-1.20.1-py3-none-any.whl", hash = "sha256:9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598", size = 270355, upload-time = "2026-10-22T03:24:37.667Z" },
-]
-
-[[package]]
-name = "anyio"
-version = "4.16.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "idna" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz", hash = "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb", size = 310971, upload-time = "2026-11-01T11:20:07.282Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl", hash = "sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026", size = 134521, upload-time = "2026-11-01T11:20:05.59Z" },
-]
-
-[[package]]
-name = "beautifulsoup4"
-version = "4.15.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "soupsieve" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz", hash = "sha256:288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7", size = 632571, upload-time = "2026-06-07T16:44:20.453Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/88/c6/92fcd42f1ba33e1184263f25bfabf3d27c383410470f169e4b8163bf9c17/beautifulsoup4-4.15.0-py3-none-any.whl", hash = "sha256:d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9", size = 109924, upload-time = "2026-06-07T16:44:21.566Z" },
-]
-
-[[package]]
-name = "certifi"
-version = "2026.11.20"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz", hash = "sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e", size = 128901, upload-time = "2026-11-20T23:37:49.522Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl", hash = "sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f", size = 127913, upload-time = "2026-11-20T23:37:48.117Z" },
-]
-
-[[package]]
-name = "colorama"
-version = "0.4.6"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44", size = 27697, upload-time = "2022-10-25T02:36:22.414Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6", size = 25335, upload-time = "2022-10-25T02:36:20.889Z" },
-]
-
-[[package]]
-name = "et-xmlfile"
-version = "2.0.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d3/38/af70d7ab1ae9d4da450eeec1fa3918940a5fafb9055e934af8d6eb0c2313/et_xmlfile-2.0.0.tar.gz", hash = "sha256:dab3f4764309081ce75662649be815c4c9081e88f0837825f90fd28317d4da54", size = 17234, upload-time = "2024-10-25T17:25:40.039Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl", hash = "sha256:7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa", size = 18059, upload-time = "2024-10-25T17:25:39.051Z" },
-]
-
-[[package]]
-name = "h11"
-version = "0.16.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/01/ee/02a2c011bdab74c6fb3c75474d40b3052059d95df7e73351460c8588d963/h11-0.16.0.tar.gz", hash = "sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1", size = 101250, upload-time = "2025-04-24T03:35:25.427Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl", hash = "sha256:63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86", size = 37515, upload-time = "2025-04-24T03:35:24.344Z" },
-]
-
-[[package]]
-name = "housing-hunter"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "alembic" },
-    { name = "beautifulsoup4" },
-    { name = "httpx" },
-    { name = "openpyxl" },
-    { name = "platformdirs" },
-    { name = "pyside6" },
-    { name = "sqlalchemy" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "pytest-qt" },
-    { name = "ruff" },
-    { name = "types-beautifulsoup4" },
-    { name = "types-openpyxl" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "alembic", specifier = ">=1.14,<2" },
-    { name = "beautifulsoup4", specifier = ">=4.12,<5" },
-    { name = "httpx", specifier = ">=0.28,<1" },
-    { name = "openpyxl", specifier = ">=3.1,<4" },
-    { name = "platformdirs", specifier = ">=4.3,<5" },
-    { name = "pyside6", specifier = ">=6.8,<7" },
-    { name = "sqlalchemy", specifier = ">=2.0.36,<3" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "mypy", specifier = ">=1.13,<2" },
-    { name = "pytest", specifier = ">=8.3,<9" },
-    { name = "pytest-asyncio", specifier = ">=0.24,<2" },
-    { name = "pytest-qt", specifier = ">=4.4,<5" },
-    { name = "ruff", specifier = ">=0.8,<1" },
-    { name = "types-beautifulsoup4", specifier = ">=4.12,<5" },
-    { name = "types-openpyxl", specifier = ">=3.1,<4" },
-]
-
-[[package]]
-name = "httpcore"
-version = "1.0.9"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "certifi" },
-    { name = "h11" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/06/94/82699a10bca87a5556c9c59b5963f2d039dbd239f25bc2a63907a05a14cb/httpcore-1.0.9.tar.gz", hash = "sha256:6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8", size = 85484, upload-time = "2025-04-24T22:06:22.219Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl", hash = "sha256:2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55", size = 78784, upload-time = "2025-04-24T22:06:20.566Z" },
-]
-
-[[package]]
-name = "httpx"
-version = "0.29.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "anyio" },
-    { name = "certifi" },
-    { name = "httpcore" },
-    { name = "idna" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz", hash = "sha256:700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593", size = 141642, upload-time = "2026-11-26T15:58:37.028Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl", hash = "sha256:6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1", size = 73532, upload-time = "2026-11-26T15:58:35.703Z" },
-]
-
-[[package]]
-name = "idna"
-version = "3.21"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz", hash = "sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb", size = 225738, upload-time = "2026-12-04T01:41:56.416Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl", hash = "sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7", size = 69750, upload-time = "2026-12-04T01:41:55.252Z" },
-]
-
-[[package]]
-name = "iniconfig"
-version = "2.3.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2ff1cd706c7f3eeb9b62144bf60f77c9fb9ff2fb26bd3/iniconfig-2.3.1.tar.gz", hash = "sha256:67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960", size = 21209, upload-time = "2026-10-06T22:48:38.076Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7", size = 7552, upload-time = "2026-10-06T22:48:36.959Z" },
-]
-
-[[package]]
-name = "librt"
-version = "0.17.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "mypy-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ed/82/9b31a8cd0fe33fde43132f43d2dab766976afc0d3d0763ea6082c4385b22/librt-0.17.0.tar.gz", hash = "sha256:fd18d1f708f78577556a7d76505048b9e3ad6ff61b8d9c91616a5a3f1e6c770b", size = 240190, upload-time = "2026-11-19T14:10:49.327Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/6e/23/7f40d7dd063cd08f9851f785838cdb5e996cef631909aa519f7788a78bd4/librt-0.17.0-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:9938482372790c93c15d6962a5216312be2baac6bbb0deff8b2ae308ef358829", size = 176621, upload-time = "2026-11-19T14:08:46.767Z" },
-    { url = "https://files.pythonhosted.org/packages/1f/d3/64490c89bb0cbccba16a5c13118a8970f60e8dba86a0fd6f2ccb4a7c01e1/librt-0.17.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:766b874a93f499ad64b33f0d75c993e218cc113c74f651bb9867f275c92b4059", size = 178458, upload-time = "2026-11-19T14:08:48.051Z" },
-    { url = "https://files.pythonhosted.org/packages/c8/48/0febcc7e15999caa97a3af1f51a5f1a13b485738150491eb620f54ef3eb7/librt-0.17.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3e8ab915c48e949dfcb0a2b299af96a6707d561fa7079a21169a4bb2aafc45e0", size = 590405, upload-time = "2026-11-19T14:08:49.216Z" },
-    { url = "https://files.pythonhosted.org/packages/08/25/ffb635dbb677925d64fbb81b8a5cc94f532662d4a1bc9fef534dc6695270/librt-0.17.0-cp312-cp312-manylinux2014_i686.manylinux_2_17_i686.manylinux_2_28_i686.whl", hash = "sha256:198560588a78f95bcd726711bee28c61dafd65622a0f2056e826d062f064eab1", size = 583127, upload-time = "2026-11-19T14:08:50.878Z" },
-    { url = "https://files.pythonhosted.org/packages/62/53/45b4ee63e3092ab25bbec64ecd379f09770490c0376021e1be3a2a005d96/librt-0.17.0-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:6f64afeb41ba5c78e768a16a55a7380ae9cac8eb34043f2d25a1597ce814ffbb", size = 599966, upload-time = "2026-11-19T14:08:52.132Z" },
-    { url = "https://files.pythonhosted.org/packages/12/7d/cc942cf3088e1544053ec36bd3a8266a755251eeb2c3cb5329eab54c80a3/librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:afa8a6a1916f155e6f35c48d6cb547849af79e07060e36b6aaec1d1c63dc3c7e", size = 623563, upload-time = "2026-11-19T14:08:53.32Z" },
-    { url = "https://files.pythonhosted.org/packages/1f/fd/dc9e1107c52de433e7c800cce388a2067f7b7348b41b7f48797da18010e1/librt-0.17.0-cp312-cp312-manylinux_2_34_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:ad387ab88a78578fcce8fc871a740f27cd321d0168266eac1e0c8fa91a4abeff", size = 634322, upload-time = "2026-11-19T14:08:54.633Z" },
-    { url = "https://files.pythonhosted.org/packages/b3/ca/91172e4c888c0bdb7c2976d2220913675c0f8df7154ea566a90aa08a9d54/librt-0.17.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:477051a5c98895a0a6ea67cf33b84618adc10dac28f348efc287e170913097cf", size = 640205, upload-time = "2026-11-19T14:08:55.869Z" },
-    { url = "https://files.pythonhosted.org/packages/a1/33/89f0e64bed24fe7348c7107de1e65dd9ff85fa984997efbda1063b67a547/librt-0.17.0-cp312-cp312-musllinux_1_2_i686.whl", hash = "sha256:eaef1bcf036ffbaa0a8ed5eea8c5b3810248b80bd4c135eba8d82ca88acf8640", size = 642688, upload-time = "2026-11-19T14:08:57.142Z" },
-    { url = "https://files.pythonhosted.org/packages/88/57/8e25907e4d46dffef28ea24c9fd00d45f1e466098492c8b6e108b6b9c1f9/librt-0.17.0-cp312-cp312-musllinux_1_2_ppc64le.whl", hash = "sha256:484f2a702f38474ef71deca7cef41051dccf4bc95b930b3f5fdbe86bec31cb72", size = 648731, upload-time = "2026-11-19T14:08:58.33Z" },
-    { url = "https://files.pythonhosted.org/packages/17/86/b0a391bd0e63411351a312e185bd7fdcb51914cd7a9d8de526b4827abe80/librt-0.17.0-cp312-cp312-musllinux_1_2_riscv64.whl", hash = "sha256:66e4c15d8be0925f309c0d2b73e8dcc10a943c839e3ac4fa2b120ba6c6b3ea93", size = 632601, upload-time = "2026-11-19T14:08:59.489Z" },
-    { url = "https://files.pythonhosted.org/packages/e3/5e/2d33a4e2bea5f5a30c641c7628770045a39850db4129ecd529015e00222f/librt-0.17.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:d5ce86ceb3adedb4f26d8e39de1f96483f4c348c32874deee7622314157f7dcd", size = 671611, upload-time = "2026-11-19T14:09:00.786Z" },
-    { url = "https://files.pythonhosted.org/packages/10/4b/ba3a6cab4e5e89b3b9b5df31ca2846012e159cb8f15b323cfc7d54fe16fc/librt-0.17.0-cp312-cp312-win32.whl", hash = "sha256:141397d9905db1ed882c34fdd77be46738ceedbbfbc1a2a18286bb76037fa1b4", size = 115647, upload-time = "2026-11-19T14:09:02.15Z" },
-    { url = "https://files.pythonhosted.org/packages/a9/63/9c82f531f34dcbf9573b7f0d0b2e07e7ef82dc9e1078f708b129ac990e49/librt-0.17.0-cp312-cp312-win_amd64.whl", hash = "sha256:1c172aef403e2f26d0ea7c68201e8137cc0f349773202bea6bfbe82777bcdb91", size = 139474, upload-time = "2026-11-19T14:09:03.288Z" },
-    { url = "https://files.pythonhosted.org/packages/6e/c2/74d86aaa6ff0e9566256e243a828954534f38c6e7367bdfd8f0ba3f66436/librt-0.17.0-cp312-cp312-win_arm64.whl", hash = "sha256:e88bc3bdae31338b1c6b6d7a850d03b4cb0a7376a184179ccc1270f1c3f0a870", size = 120765, upload-time = "2026-11-19T14:09:04.323Z" },
-]
-
-[[package]]
-name = "mako"
-version = "1.4.3"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "markupsafe" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/5a/09/e07c4b5579a79f4b16f8d4f29f6c54514ac787c4ad506b8c4f28a0e6b0bf/mako-1.4.3.tar.gz", hash = "sha256:cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a", size = 412799, upload-time = "2026-09-22T20:54:31.509Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl", hash = "sha256:723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f", size = 80164, upload-time = "2026-09-22T20:54:33.128Z" },
-]
-
-[[package]]
-name = "markupsafe"
-version = "3.0.4"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz", hash = "sha256:2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6", size = 153777, upload-time = "2026-10-02T23:07:22.29Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/81/09/4c59d56b8461ae8eb0d8ba34bb25b7e618547044679d58a82ef9b2479fc1/markupsafe-3.0.4-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:61631e08084be9e21a8967ec3139c7616ed7c5e9368e05c86d1b39562c8a57b6", size = 11658, upload-time = "2026-10-02T23:04:51.876Z" },
-    { url = "https://files.pythonhosted.org/packages/a2/f0/d6613774d86fbf6d145751d43c59875e47a6f9f17daee0aef173bd36d90e/markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:0930db9bdc62d22944e10b066448bb65dc9abe9112880c7cab8da54db4284d5f", size = 12050, upload-time = "2026-10-02T23:04:52.931Z" },
-    { url = "https://files.pythonhosted.org/packages/0d/f2/8f18e0b806eb13c1f8d07d917a720831ead54253a6dec011fbc78098a6f8/markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:6a45c3d514f2436064db00d7fc8778d888f0236ebfed649b53d13a59e69ad51b", size = 24363, upload-time = "2026-10-02T23:04:53.895Z" },
-    { url = "https://files.pythonhosted.org/packages/60/ce/fa07dbe8a5675558fa36dea033e19995bc783de2dec5f540ccb9030b06aa/markupsafe-3.0.4-cp312-cp312-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:1e1451fab512d1bcc3dc26988ec1edb0b82c2db909132872cd9356070a6b63df", size = 28525, upload-time = "2026-10-02T23:04:54.905Z" },
-    { url = "https://files.pythonhosted.org/packages/85/40/be87c01f3868ec217f8a2015089d71c22c8c5a75324822e5ed1cdd87210d/markupsafe-3.0.4-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:bd3ce56ae2cbae3ba82b683bc425cd7e48d2ed8b10f3e818186b6f5646d9271c", size = 24733, upload-time = "2026-10-02T23:04:56.229Z" },
-    { url = "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581", size = 22985, upload-time = "2026-10-02T23:04:57.521Z" },
-    { url = "https://files.pythonhosted.org/packages/c3/fc/e91352bb08c6a59da3ef0909d457bf95a5f5908fbf151b30a06d9dbcfbb4/markupsafe-3.0.4-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:c02e8f18bdedba082cef725942ac823b9b60656db07f7e265cb31618dfd00d77", size = 22001, upload-time = "2026-10-02T23:04:58.597Z" },
-    { url = "https://files.pythonhosted.org/packages/5d/f8/bffee5e7d2a3deb59748a797650a48af7e672025cf641a79344a771ad106/markupsafe-3.0.4-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:9f098115c247e11d138ab83a28fa0323c77015007ea2df73ba5fd714dfefd67c", size = 23793, upload-time = "2026-10-02T23:04:59.686Z" },
-    { url = "https://files.pythonhosted.org/packages/ed/59/b853d6628ecb4d658e1d637224846d5e9bb4adf4f8df97f3be9f29dce2ec/markupsafe-3.0.4-cp312-cp312-musllinux_1_2_armv7l.whl", hash = "sha256:d5f93ebbeb8032d47e349328ec8662d973d9b05a70b3c35df1f91fe419b84749", size = 22640, upload-time = "2026-10-02T23:05:00.768Z" },
-    { url = "https://files.pythonhosted.org/packages/09/b2/1506df394f0f075797c418d0301498f49e43be194e3ffcb49e6fe6ccf022/markupsafe-3.0.4-cp312-cp312-musllinux_1_2_ppc64le.whl", hash = "sha256:64511c54db4e4987aef4c41923235927428729e8174c5dba488429be70a998ed", size = 24074, upload-time = "2026-10-02T23:05:01.813Z" },
-    { url = "https://files.pythonhosted.org/packages/c7/81/5ed69cda630ac69ef60d06c09ba5a7f84ff66a2e28cf986fd5614ab3c6e6/markupsafe-3.0.4-cp312-cp312-musllinux_1_2_riscv64.whl", hash = "sha256:e1a622f13970d81f95d0c72f9dc090dce9085fccfa4c9f2174377ee32bd15786", size = 21563, upload-time = "2026-10-02T23:05:03.239Z" },
-    { url = "https://files.pythonhosted.org/packages/0c/fe/fb1e79be0fea60aa32602ebefc9c35a82bb42b4df157285ab7dfec12341a/markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:c9a7f43c0b202b334cc9184af09bb8f21d3a209e038efaf106936fb69e6b026e", size = 23048, upload-time = "2026-10-02T23:05:04.479Z" },
-    { url = "https://files.pythonhosted.org/packages/c8/52/7632a53360671a9b750cdbabaf9cdd89f18b42248b8e4cb42c0b0296e459/markupsafe-3.0.4-cp312-cp312-win32.whl", hash = "sha256:f0ec3b750b59375eab5b0fb2b9254810c00a3375be6d789899f1055a1d556237", size = 14108, upload-time = "2026-10-02T23:05:05.513Z" },
-    { url = "https://files.pythonhosted.org/packages/3f/bf/62495e180b7000aaf30000fff849e933f74264638057176cf46852500adc/markupsafe-3.0.4-cp312-cp312-win_amd64.whl", hash = "sha256:11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7", size = 14303, upload-time = "2026-10-02T23:05:06.538Z" },
-    { url = "https://files.pythonhosted.org/packages/c5/8e/4c24208776a65878d656996945aacfbfe010d3720d1a98fc0eb8491fc03b/markupsafe-3.0.4-cp312-cp312-win_arm64.whl", hash = "sha256:a4bbd2d87dd233b9fc5812160c3d0ffbe42edc22a26ce0469f58479ede633fe9", size = 14174, upload-time = "2026-10-02T23:05:07.617Z" },
-]
-
-[[package]]
-name = "mypy"
-version = "1.20.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "librt", marker = "platform_python_implementation != 'PyPy'" },
-    { name = "mypy-extensions" },
-    { name = "pathspec" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/04/af/e3d4b3e9ec91a0ff9aabfdb38692952acf49bbb899c2e4c29acb3a6da3ae/mypy-1.20.2.tar.gz", hash = "sha256:e8222c26daaafd9e8626dec58ae36029f82585890589576f769a650dd20fd665", size = 3817349, upload-time = "2026-04-21T17:12:28.473Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/71/4e/7560e4528db9e9b147e4c0f22660466bf30a0a1fe3d63d1b9d3b0fd354ee/mypy-1.20.2-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:4dbfcf869f6b0517f70cf0030ba6ea1d6645e132337a7d5204a18d8d5636c02b", size = 14539393, upload-time = "2026-04-21T17:07:12.52Z" },
-    { url = "https://files.pythonhosted.org/packages/32/d9/34a5efed8124f5a9234f55ac6a4ced4201e2c5b81e1109c49ad23190ec8c/mypy-1.20.2-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:4b6481b228d072315b053210b01ac320e1be243dc17f9e5887ef167f23f5fae4", size = 13361642, upload-time = "2026-04-21T17:06:53.742Z" },
-    { url = "https://files.pythonhosted.org/packages/d1/14/eb377acf78c03c92d566a1510cda8137348215b5335085ef662ab82ecd3a/mypy-1.20.2-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:34397cdced6b90b836e38182076049fdb41424322e0b0728c946b0939ebdf9f6", size = 13740347, upload-time = "2026-04-21T17:12:04.73Z" },
-    { url = "https://files.pythonhosted.org/packages/b9/94/7e4634a32b641aa1c112422eed1bbece61ee16205f674190e8b536f884de/mypy-1.20.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a5da6976f20cae27059ea8d0c86e7cef3de720e04c4bb9ee18e3690fdb792066", size = 14734042, upload-time = "2026-04-21T17:07:43.16Z" },
-    { url = "https://files.pythonhosted.org/packages/7a/f3/f7e62395cb7f434541b4491a01149a4439e28ace4c0c632bbf5431e92d1f/mypy-1.20.2-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:56908d7e08318d39f85b1f0c6cfd47b0cac1a130da677630dac0de3e0623e102", size = 14964958, upload-time = "2026-04-21T17:11:00.665Z" },
-    { url = "https://files.pythonhosted.org/packages/3e/0d/47e3c3a0ec2a876e35aeac365df3cac7776c36bbd4ed18cc521e1b9d255b/mypy-1.20.2-cp312-cp312-win_amd64.whl", hash = "sha256:d52ad8d78522da1d308789df651ee5379088e77c76cb1994858d40a426b343b9", size = 10911340, upload-time = "2026-04-21T17:10:49.179Z" },
-    { url = "https://files.pythonhosted.org/packages/d6/b2/6c852d72e0ea8b01f49da817fb52539993cde327e7d010e0103dc12d0dac/mypy-1.20.2-cp312-cp312-win_arm64.whl", hash = "sha256:785b08db19c9f214dc37d65f7c165d19a30fcecb48abfa30f31b01b5acaabb58", size = 9833947, upload-time = "2026-04-21T17:09:05.267Z" },
-    { url = "https://files.pythonhosted.org/packages/28/9a/f23c163e25b11074188251b0b5a0342625fc1cdb6af604757174fa9acc9b/mypy-1.20.2-py3-none-any.whl", hash = "sha256:a94c5a76ab46c5e6257c7972b6c8cff0574201ca7dc05647e33e795d78680563", size = 2637314, upload-time = "2026-04-21T17:05:54.5Z" },
-]
-
-[[package]]
-name = "mypy-extensions"
-version = "1.2.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d0/6f/43edf3be2748d0e40974a5ee046a8bb4c9961a4bdd3e7d5c6dcbf32d1af6/mypy_extensions-1.2.0.tar.gz", hash = "sha256:c6e275a07f1c2fc096b62940452d0eaa3f3af7de45d704787866240a7c6d5a51", size = 6566, upload-time = "2026-11-03T16:26:33.692Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b5/99/7b1adac7e97ce7bbda34792dc6e9b2f5cc5cffd1875883f78a818b2a2687/mypy_extensions-1.2.0-py3-none-any.whl", hash = "sha256:993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768", size = 5114, upload-time = "2026-11-03T16:26:32.731Z" },
-]
-
-[[package]]
-name = "openpyxl"
-version = "3.1.5"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "et-xmlfile" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/3d/f9/88d94a75de065ea32619465d2f77b29a0469500e99012523b91cc4141cd1/openpyxl-3.1.5.tar.gz", hash = "sha256:cf0e3cf56142039133628b5acffe8ef0c12bc902d2aadd3e0fe5878dc08d1050", size = 186464, upload-time = "2024-06-28T14:03:44.161Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl", hash = "sha256:5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2", size = 250910, upload-time = "2024-06-28T14:03:41.161Z" },
-]
-
-[[package]]
-name = "packaging"
-version = "26.4"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz", hash = "sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a", size = 355877, upload-time = "2026-11-23T21:44:11.152Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl", hash = "sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2", size = 140049, upload-time = "2026-11-23T21:44:09.531Z" },
-]
-
-[[package]]
-name = "pathspec"
-version = "1.1.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/5a/82/42f767fc1c1143d6fd36efb827202a2d997a375e160a71eb2888a925aac1/pathspec-1.1.1.tar.gz", hash = "sha256:17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a", size = 135180, upload-time = "2026-04-27T01:46:08.907Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/f1/d9/7fb5aa316bc299258e68c73ba3bddbc499654a07f151cba08f6153988714/pathspec-1.1.1-py3-none-any.whl", hash = "sha256:a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189", size = 57328, upload-time = "2026-04-27T01:46:07.06Z" },
-]
-
-[[package]]
-name = "platformdirs"
-version = "4.14.9"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz", hash = "sha256:c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d", size = 87729, upload-time = "2026-11-27T20:53:44.721Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3b/e7/fc53dfd2f9469cce9be9c58385bdcdb5087e790c135c9dadd4cc8401bb3d/platformdirs-4.14.9-py3-none-any.whl", hash = "sha256:d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea", size = 94272, upload-time = "2026-11-27T20:53:43.511Z" },
-]
-
-[[package]]
-name = "pluggy"
-version = "1.7.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz", hash = "sha256:d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8", size = 123304, upload-time = "2026-10-15T09:50:58.343Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl", hash = "sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec", size = 27082, upload-time = "2026-10-15T09:50:56.808Z" },
-]
-
-[[package]]
-name = "pygments"
-version = "2.21.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz", hash = "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c", size = 5005329, upload-time = "2026-08-17T08:02:48.824Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9", size = 1250147, upload-time = "2026-08-17T08:02:44.912Z" },
-]
-
-[[package]]
-name = "pyside6"
-version = "6.12.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pyside6-addons" },
-    { name = "pyside6-essentials" },
-    { name = "pyside6-pdf" },
-    { name = "pyside6-webengine" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d0/41/2b11d793a9047e193f7bab061af0c59227930a104486243115b0523e396f/pyside6-6.12.1-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:19ece99d33e4094434288013abaaa6ddd64ee1ad26eea30b5ee095e86086228c", size = 3064, upload-time = "2026-12-01T07:47:27.644Z" },
-    { url = "https://files.pythonhosted.org/packages/e8/1e/a4b27457219f540bf251de2ff51d5e13b613d0a66b278172700f60045101/pyside6-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:f118b4e8867da9213c8a802e32db86ffd4a282059d853f04729c43c78620add9", size = 3066, upload-time = "2026-12-01T07:47:28.736Z" },
-    { url = "https://files.pythonhosted.org/packages/bd/6f/a01e4ffb460fd9e2255b755612ceed80b3f8eae2a6cc5fe6019fa73238de/pyside6-6.12.1-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:104cc9277345d1006763d4402b689864c7713083ab1832e6a2073d86f676a252", size = 3065, upload-time = "2026-12-01T07:47:29.606Z" },
-    { url = "https://files.pythonhosted.org/packages/82/1f/fba083bb3863b45492da1a639313bf2c50136fab08e7cfdc9597fa48fc3d/pyside6-6.12.1-cp310-abi3-win_amd64.whl", hash = "sha256:16e83d63c1d859e028c0073459119afeed041fd37d6d3bd04915460e1bdfedc6", size = 3641, upload-time = "2026-12-01T07:47:30.487Z" },
-    { url = "https://files.pythonhosted.org/packages/42/fd/129468d3388ed0a56161cfecbb9ce1de887bde09bdab0dd5b2809ddb33ab/pyside6-6.12.1-cp310-abi3-win_arm64.whl", hash = "sha256:33a31cc9c329853bc9321426c2f35b9b659e53449368a9ffef6b6025414696e8", size = 3641, upload-time = "2026-12-01T07:47:31.354Z" },
-]
-
-[[package]]
-name = "pyside6-addons"
-version = "6.12.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pyside6-essentials" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e5/15/63e78771d28f34a36652be0289a4969dd2f9172d51fe46e3527242393e62/pyside6_addons-6.12.1-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:347dced5ab927f49c2411570d05e96beb0b6f1a8877dc0e2e1f304169a70ef75", size = 90738389, upload-time = "2026-12-01T07:43:19.322Z" },
-    { url = "https://files.pythonhosted.org/packages/dc/de/e479c2f6debdb365029c5e7270636732900d12fcecbe0d6ffb9b1cb0e511/pyside6_addons-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:c6a0f5f9a0b20ee3e90f0213ad91502d42d7537e462aa4f60b5ea4cd0c71acd3", size = 59355089, upload-time = "2026-12-01T07:43:29.748Z" },
-    { url = "https://files.pythonhosted.org/packages/19/fc/17d4c2c1e839ba4178ff2dcf110c6347a97d9467caaba1691109f2ffce70/pyside6_addons-6.12.1-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:ef4a007254f95fb880a08f68cfe954a9aeb189e0c3483f0f5f0cd6fbea509369", size = 63854034, upload-time = "2026-12-01T07:43:37.065Z" },
-    { url = "https://files.pythonhosted.org/packages/0a/26/fcf4afdbba5c9594b3dab24891363561ef1aafbcbd966914ab834923315e/pyside6_addons-6.12.1-cp310-abi3-win_amd64.whl", hash = "sha256:14c5264550e47d0a0647cee989bb1568021c37c8cec976c39a492a14e9ca2bb7", size = 40544147, upload-time = "2026-12-01T07:43:43.13Z" },
-    { url = "https://files.pythonhosted.org/packages/00/e8/70cb2826b0dbf920c0e2a30b8b972356e36fd99026f6ee38572f262a190e/pyside6_addons-6.12.1-cp310-abi3-win_arm64.whl", hash = "sha256:dc18518ab46ee42508df1e4ac708897c7e4e72f7408d5bca0d4328826f980963", size = 36026978, upload-time = "2026-12-01T07:43:49.014Z" },
-]
-
-[[package]]
-name = "pyside6-essentials"
-version = "6.12.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "shiboken6" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/5b/3e/1ed44e5d0a6eb2b075b18cd66095f735989310d4c566909c3a5f8b5a2f82/pyside6_essentials-6.12.1-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:57145211a3d42fef0e03053e2e95558e9f46e719a7144533b04d50820666c66c", size = 116204328, upload-time = "2026-12-01T07:44:13.292Z" },
-    { url = "https://files.pythonhosted.org/packages/84/58/7ecca315073e1ef37bacc1d5afcf005cb91a9ca1c98224d17cfd7bb252f4/pyside6_essentials-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:a00502f8690532b30eb5a40fc2b9268cb43448c668030812f29b542c09f5cec2", size = 84588205, upload-time = "2026-12-01T07:44:21.52Z" },
-    { url = "https://files.pythonhosted.org/packages/39/0d/1c7559f3bd46a3b2edbf721e55a0bf573a0b6d2e1a111ff6f82594f8ac31/pyside6_essentials-6.12.1-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:4974e608791e40f5280a5f6f001151705be0a3f5624c789b953a54ca56939b55", size = 83999011, upload-time = "2026-12-01T07:44:30.036Z" },
-    { url = "https://files.pythonhosted.org/packages/6f/f0/8db372b4730d9a847edd7c1007f23a468e5ee529a322a2e7d26fc788186f/pyside6_essentials-6.12.1-cp310-abi3-win_amd64.whl", hash = "sha256:b5b31abbf2d5c64e8b756d81b198744ef62b0a3c47f0e33ca87523fdd369a9ea", size = 81906382, upload-time = "2026-12-01T07:44:40.414Z" },
-    { url = "https://files.pythonhosted.org/packages/fd/e8/6c62f41a10d826ee23f54200359f1388d4eb5f09f035427a71a5345a075a/pyside6_essentials-6.12.1-cp310-abi3-win_arm64.whl", hash = "sha256:5a7896a4778b44305181a25770edd324d6177ca89a984ec8d2327285b8e2cbcd", size = 61959001, upload-time = "2026-12-01T07:44:49.465Z" },
-]
-
-[[package]]
-name = "pyside6-pdf"
-version = "6.12.1.140"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pyside6-essentials" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/8d/89/8dc10d8887a1bd8af03f48349c7622fe8363ede5d822049723bb84fda7aa/pyside6_pdf-6.12.1.140-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:14f3b9a39dcc99a46915eb49d145d134b056700031604c52af67e1a0f0a7ff37", size = 8655916, upload-time = "2026-12-01T07:41:47.019Z" },
-    { url = "https://files.pythonhosted.org/packages/89/a7/2336ce055db186452223548fbaa9a4f753bef36fb65fba8abbe102775f80/pyside6_pdf-6.12.1.140-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:e20fb5f050e7e9d18cbbf5bbd067d18d161085f84866d9103b911e08ca45296d", size = 2852138, upload-time = "2026-12-01T07:41:49.781Z" },
-    { url = "https://files.pythonhosted.org/packages/7c/3f/78710f943e2f42bb64b265b62b44f19c045df630a1765d9ca14e36bab24f/pyside6_pdf-6.12.1.140-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:5a209b55a32887f79d32b1144554f1331df9cf7edc3fe969da47ccaf253e2278", size = 2846953, upload-time = "2026-12-01T07:41:51.434Z" },
-    { url = "https://files.pythonhosted.org/packages/b3/f1/51187623a8d9d226e720f44577cca2319a02dbee69677275c863185b7dde/pyside6_pdf-6.12.1.140-cp310-abi3-win_amd64.whl", hash = "sha256:e52e2bdac52639e09ad5067ef7b1e91f3a1dc992107658e1f500ff2b35bd4f75", size = 2988697, upload-time = "2026-12-01T07:41:53.096Z" },
-    { url = "https://files.pythonhosted.org/packages/3a/36/73de471f5a1f50b80661735260a078b523f73ff7cb26ba9a9b3eb2034930/pyside6_pdf-6.12.1.140-cp310-abi3-win_arm64.whl", hash = "sha256:b0950f50c5a92d58e101f48cdd2bc88de067e943e3c9a4104c9f185571432884", size = 2764514, upload-time = "2026-12-01T07:41:54.782Z" },
-]
-
-[[package]]
-name = "pyside6-webengine"
-version = "6.12.1.140"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pyside6-addons" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/38/e04012bbbca28bf3ca133557f6ad73bb60cef0341ee6a5abb845e8fe165b/pyside6_webengine-6.12.1.140-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:6489c00197a56cac45544c4cb42c0ccc6acf5b9fc3aa10522b37e4d78c0635ca", size = 250540740, upload-time = "2026-12-01T07:39:16.764Z" },
-    { url = "https://files.pythonhosted.org/packages/e0/7b/73f8ff53d41a89348ab63a83699662bda365810c3fe975f8169e4a255cfb/pyside6_webengine-6.12.1.140-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:f45705ea632c2d54fab512cb158b98e33a6fa7c682c31b5680191c3d67507572", size = 117038031, upload-time = "2026-12-01T07:39:53.951Z" },
-    { url = "https://files.pythonhosted.org/packages/e7/64/a9b3a597f5b608699ca33a9248b6cc4732ba87a332b7f9fd1da99881185c/pyside6_webengine-6.12.1.140-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:f6e6b33617dfb28612bba2a24c78c5126748599dbdfd385b2fe8efa9d2bfc733", size = 114342851, upload-time = "2026-12-01T07:40:40.332Z" },
-    { url = "https://files.pythonhosted.org/packages/ee/09/342258fc4f1aa13ac3e7052a83d5ad92fdc2bbbceca6a7f47963efee08f8/pyside6_webengine-6.12.1.140-cp310-abi3-win_amd64.whl", hash = "sha256:53e48784eb270d75e2f6551bcb7285a9774f2a645c75d9be1f001d45caea65b6", size = 131976157, upload-time = "2026-12-01T07:41:24.912Z" },
-    { url = "https://files.pythonhosted.org/packages/cf/09/1a11464cfc62fb89109e9fc8ddc8d85255d198b234af6bf7b17449045a9a/pyside6_webengine-6.12.1.140-cp310-abi3-win_arm64.whl", hash = "sha256:2c8d369b7cbb5e8edca61d68460746e5496cf07ff874b3c54f9abc5f6f08aacd", size = 72929, upload-time = "2026-12-01T07:41:28.18Z" },
-]
-
-[[package]]
-name = "pytest"
-version = "8.4.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "iniconfig" },
-    { name = "packaging" },
-    { name = "pluggy" },
-    { name = "pygments" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/a3/5c/00a0e072241553e1a7496d638deababa67c5058571567b92a7eaa258397c/pytest-8.4.2.tar.gz", hash = "sha256:86c0d0b93306b961d58d62a4db4879f27fe25513d4b969df351abdddb3c30e01", size = 1519618, upload-time = "2025-09-04T14:34:22.711Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a8/a4/20da314d277121d6534b3a980b29035dcd51e6744bd79075a6ce8fa4eb8d/pytest-8.4.2-py3-none-any.whl", hash = "sha256:872f880de3fc3a5bdc88a11b39c9710c3497a547cfa9320bc3c5e62fbf272e79", size = 365750, upload-time = "2025-09-04T14:34:20.226Z" },
-]
-
-[[package]]
-name = "pytest-asyncio"
-version = "1.5.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pytest" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/2c/de/80724f9b5b9eca1a654179cae6edc51aaa0a355a9834a736e2a188b91780/pytest_asyncio-1.5.0.tar.gz", hash = "sha256:92c8fa83ca419fd0d4bd6a34df6520dae435841d3733c319343249492adf37f7", size = 146227, upload-time = "2026-11-12T16:35:49.845Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/27/2d/e600d8f47597a803641704aba367c7266cd621f86561ec36da9888f160ec/pytest_asyncio-1.5.0-py3-none-any.whl", hash = "sha256:557f255ee03cc84f84a8d5f438bc9c6e0f714bf86970ae743c7ecb5a38d7e07d", size = 17215, upload-time = "2026-11-12T16:35:48.446Z" },
-]
-
-[[package]]
-name = "pytest-qt"
-version = "4.5.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pluggy" },
-    { name = "pytest" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/d3/61/8bdec02663c18bf5016709b909411dce04a868710477dc9b9844ffcf8dd2/pytest_qt-4.5.0.tar.gz", hash = "sha256:51620e01c488f065d2036425cbc1cbcf8a6972295105fd285321eb47e66a319f", size = 128702, upload-time = "2025-07-01T17:24:39.889Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/cc/d0/8339b888ad64a3d4e508fed8245a402b503846e1972c10ad60955883dcbb/pytest_qt-4.5.0-py3-none-any.whl", hash = "sha256:ed21ea9b861247f7d18090a26bfbda8fb51d7a8a7b6f776157426ff2ccf26eff", size = 37214, upload-time = "2025-07-01T17:24:38.226Z" },
-]
-
-[[package]]
-name = "ruff"
-version = "0.17.6"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/df/8e/6929d337aa5380aafc7355f3149f3ccfe55cba5fdd34a045697ebaceb5a0/ruff-0.17.6.tar.gz", hash = "sha256:2b04276561331300325040bdca21460770029ec574d4c479099e39e8ad1ed43c", size = 5374388, upload-time = "2026-11-19T15:56:27.106Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/12/5d/38ef6310c22cacb094e9ae0ff7964062e04ffeecb45ee296894c2b1acc54/ruff-0.17.6-py3-none-linux_armv6l.whl", hash = "sha256:084d9c8f5ec718e7eba007dba339e7cb4f7571d2f267558ae080bf428fb6a69b", size = 10174693, upload-time = "2026-11-19T15:55:52.414Z" },
-    { url = "https://files.pythonhosted.org/packages/a2/ed/fd35261049920a4888ef7c787a5c27089502077a4910f6ca8f1213157d6d/ruff-0.17.6-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:9d44ef2140402043fd6f689ef541858b80883a8b0a02e38539ef0614ebe57d0c", size = 10221650, upload-time = "2026-11-19T15:55:54.962Z" },
-    { url = "https://files.pythonhosted.org/packages/ba/d4/c31391b36c729cd9fafa65b7a52a58850b99afb2b65da6be4263a53302f2/ruff-0.17.6-py3-none-macosx_11_0_arm64.whl", hash = "sha256:9fbddc08577592e283c265d865e0182de6e33db185494db7b06290d989d888e5", size = 9580986, upload-time = "2026-11-19T15:55:57.391Z" },
-    { url = "https://files.pythonhosted.org/packages/eb/11/f3032684dcb3a676d7924545153d76fb56f76753e038f2ea650b99c71bdf/ruff-0.17.6-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:435241c61af5909a022f76219d3d1bf24730dc1bf0acabb5ddf4b569ab3cbb30", size = 10271368, upload-time = "2026-11-19T15:55:59.654Z" },
-    { url = "https://files.pythonhosted.org/packages/08/30/c1e024eeb5bae99ae78c6b896ed108f64c9c845a03b56eaeff098e99b6e6/ruff-0.17.6-py3-none-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:d006bbb2945edb17b0ce6a0c1b5f5a8d81ba11dbac294a0a925effa22ce34feb", size = 9981564, upload-time = "2026-11-19T15:56:01.807Z" },
-    { url = "https://files.pythonhosted.org/packages/7d/a5/da3e0c2d4bf02b3ca6c1d7fa4bb04d0081e340b1dd03c4f83b1bec3e15c1/ruff-0.17.6-py3-none-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:fd661702202a89c00a4c9d0339008805fa5876bfa1c57e165495c2e62230dfbf", size = 10641991, upload-time = "2026-11-19T15:56:03.981Z" },
-    { url = "https://files.pythonhosted.org/packages/4d/c1/6d7f981e86201c9db457cca99fd2c09b77574ebab37dff3e9239b218603c/ruff-0.17.6-py3-none-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:6a12c50a33936dc00db2be21ba25fb168a8b95c55eda2a3ac85005af69885e4b", size = 11403484, upload-time = "2026-11-19T15:56:05.778Z" },
-    { url = "https://files.pythonhosted.org/packages/c3/92/8182f07b94998541d5f8f38f53da465aa28062afce24ecc398f45bfc62f1/ruff-0.17.6-py3-none-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:b5aba93b3db4b70c5697e4fee6e0d5b9c8452a9a3a03679611cadc25915a2173", size = 10892316, upload-time = "2026-11-19T15:56:08.016Z" },
-    { url = "https://files.pythonhosted.org/packages/be/48/3df7d81249fd69ee6a49519b149fb5d11e13118fd7d0e8d65329a237087b/ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4", size = 10645279, upload-time = "2026-11-19T15:56:09.785Z" },
-    { url = "https://files.pythonhosted.org/packages/71/80/4d232281544345d7beb98d1d32c24dae804ed360780a6f7753738b81225e/ruff-0.17.6-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:0692088e6b33455572fb18465e891b443f196e98dc1986825685c77ff6f4c5ac", size = 10534501, upload-time = "2026-11-19T15:56:11.718Z" },
-    { url = "https://files.pythonhosted.org/packages/98/0a/b477f075a4a94eb541bf1c759a3e72b2a3d6390af7a13a5be0887229f67c/ruff-0.17.6-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:fb589e032806bb942e4fb526f30b80a1a64112147ed9f1d38cc3de2e255b6f45", size = 10136036, upload-time = "2026-11-19T15:56:13.779Z" },
-    { url = "https://files.pythonhosted.org/packages/f1/d8/cf32fbfeb1fcda1470fb5c3bee50c69ee6bca257d487ec1eb17a0387edb4/ruff-0.17.6-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:1939b3d701c7b6981b7cf93473de5bf88b129b9ba84efaed5154cc517c44634d", size = 9969640, upload-time = "2026-11-19T15:56:15.738Z" },
-    { url = "https://files.pythonhosted.org/packages/a7/22/bb9f9752f7fcdfdc8b9c51576cc142bb377ade745290e35085173963c7be/ruff-0.17.6-py3-none-musllinux_1_2_i686.whl", hash = "sha256:1a0bea6aa1216e0ec4cd35d3dbccec0d772a7c2aad28ec9c6e82571dff2c20b0", size = 10389427, upload-time = "2026-11-19T15:56:17.617Z" },
-    { url = "https://files.pythonhosted.org/packages/81/c7/e09d220818ab146b736d62e0676dad215215d7de0884bbdad9fa075dc7d2/ruff-0.17.6-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:3db61f5015600543a581b07fa7f6f64afa0eeedefe16034cadd88c4074087582", size = 10760296, upload-time = "2026-11-19T15:56:19.463Z" },
-    { url = "https://files.pythonhosted.org/packages/2e/09/28329441dfa2c463e2d377a69d4ebbe4d51665e9dbd49fb421f3bc80d775/ruff-0.17.6-py3-none-win32.whl", hash = "sha256:c2f4af6670b7a0501904e881bb3f1f24bd0d964dec1eedbd85f0eb73786e1128", size = 9966266, upload-time = "2026-11-19T15:56:21.581Z" },
-    { url = "https://files.pythonhosted.org/packages/4b/9d/18ba9730addfc7554c70d6f171fb8dc2c08e774d9fb2b98e7946ef845c59/ruff-0.17.6-py3-none-win_amd64.whl", hash = "sha256:9cd2fd9923e9806b8b6b67a3469e2258e84bd4d21e45d5a1a690afdfb9c8e57d", size = 10365847, upload-time = "2026-11-19T15:56:23.582Z" },
-    { url = "https://files.pythonhosted.org/packages/70/8a/59c33e2a64a4f9672f7f842a0dc522915cfbbaffd13d37d0cec57d1c5c5d/ruff-0.17.6-py3-none-win_arm64.whl", hash = "sha256:d8b14e1473dc86ab9069cf7a2ba5041dc012f59110201844ed04cfddf07055a0", size = 9926224, upload-time = "2026-11-19T15:56:25.269Z" },
-]
-
-[[package]]
-name = "shiboken6"
-version = "6.12.1"
-source = { registry = "https://pypi.org/simple" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d2/b6/f9ae48ca4831a5c22527453da80348537ef86b418dd6febac4e29d0a317d/shiboken6-6.12.1-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:65674daaf4722d392c7d01859bf26a38e878a7a7d9d49ae2a8eba49ff70df084", size = 498476, upload-time = "2026-12-01T07:45:07.508Z" },
-    { url = "https://files.pythonhosted.org/packages/09/5d/9312919bf4b9697d55eab81345e7e549e0d45f0414452ef7624782f5721e/shiboken6-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:d03e14ac31e1c14929ac3962120000165a14d87ffef518c6b06457786c1b6f03", size = 296599, upload-time = "2026-12-01T07:45:09.341Z" },
-    { url = "https://files.pythonhosted.org/packages/bf/0f/bc297bc07a0bd424ea5e098c348536b8c9b40dba7afc3edca3780840894a/shiboken6-6.12.1-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:dfaa78c84515c0ca6c960092e0482e92792073020afaa986e6ac5d4e35fb4cab", size = 293860, upload-time = "2026-12-01T07:45:11.027Z" },
-    { url = "https://files.pythonhosted.org/packages/d7/6e/afda9ab9c5a148af65ac154815b1a857407e35c3b9a629bf08bceb308ff2/shiboken6-6.12.1-cp310-abi3-win_amd64.whl", hash = "sha256:2f1946526681a6b18c5cb9bc3dd40c30d1eb1e074d5ae092ab05ecdd9b50b8ff", size = 1284082, upload-time = "2026-12-01T07:45:13.553Z" },
-    { url = "https://files.pythonhosted.org/packages/38/a2/99252fc9148b24e223a6ae62ed7ff0f08a89d92e96ffec43635c47d87775/shiboken6-6.12.1-cp310-abi3-win_arm64.whl", hash = "sha256:91d3cc78364fb9c0c493d1d1bf5ea7815d74ddeac7241f714538006c9ff911d0", size = 1857319, upload-time = "2026-12-01T07:45:16.232Z" },
-]
-
-[[package]]
-name = "soupsieve"
-version = "4.1.4"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz", hash = "sha256:9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f", size = 189763, upload-time = "2026-12-01T16:02:51.365Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/50/3ff53ec2d16bac3a7b21def7c2773a32a5aebe45d01c6adf96b685cb6504/soupsieve-4.1.4-py3-none-any.whl", hash = "sha256:03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef", size = 62119, upload-time = "2026-12-01T16:02:49.801Z" },
-]
-
-[[package]]
-name = "sqlalchemy"
-version = "2.1.10"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz", hash = "sha256:fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182", size = 10685308, upload-time = "2026-12-04T21:41:31.408Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/63/8a/d364e896ba0ae63f43cd560da9277027fa588e732b98ba7751c4c63b5df2/sqlalchemy-2.1.10-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:6db111e4c7493793a60293b8cb13040837f04a64d474b72d1f29d17712f4e5b9", size = 2490054, upload-time = "2026-12-04T22:14:08.192Z" },
-    { url = "https://files.pythonhosted.org/packages/bb/01/c155e546f0a8dad28027baebbde1158634a288bc4a95c29d5cb7c943cf13/sqlalchemy-2.1.10-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:97b14ad9637814642fd6ec0d3be2a789a60c282f4a0d56ef2b8aab280f1859ef", size = 4705168, upload-time = "2026-12-04T22:20:47.096Z" },
-    { url = "https://files.pythonhosted.org/packages/50/1a/5f305bd94576eefcfaafbe584cb408291170338c6fa480e9e45590e21b26/sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e2a8b2602a100a9c57ce82e9f346360f26348f4da1ec288f7c72b1b08c4e3ca0", size = 4753797, upload-time = "2026-12-04T22:25:48.391Z" },
-    { url = "https://files.pythonhosted.org/packages/53/b4/d3c51874a70ad9bb9d2409b7737420896fe394ba48697f1e708b2c690f31/sqlalchemy-2.1.10-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:de5d512b81599d3f7be954b37445b67805844d23d7be93f5701685594540e4f3", size = 4399995, upload-time = "2026-12-04T22:41:30.515Z" },
-    { url = "https://files.pythonhosted.org/packages/af/2d/bf453245798316bc0b082f539ab6965eb81370156eba3fb376d7d7ddff32/sqlalchemy-2.1.10-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:e27283ca568e70197dca4f44e25be3d74c6825f34b9fa5e87fe748ac507891f2", size = 4631114, upload-time = "2026-12-04T22:20:48.728Z" },
-    { url = "https://files.pythonhosted.org/packages/eb/a3/a900e3d3fc6e760cdd27d6d92f06effddc266110c99fc782684f974ec1a0/sqlalchemy-2.1.10-cp312-cp312-musllinux_1_2_riscv64.whl", hash = "sha256:633ec32b196c928c0c84c44d01d3e559a330f470205a7c821dee067b8e6bb6f5", size = 4392001, upload-time = "2026-12-04T22:41:32.362Z" },
-    { url = "https://files.pythonhosted.org/packages/a0/bf/710a0d3e76ba862fb77c51d8071d34ca71e16895f65a8c55762f2a11fc84/sqlalchemy-2.1.10-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:7f2d271f9dd2d35746bf80a2d860d07969d51f6e2d804aee4bbdb2d1f9c6ba1c", size = 4701507, upload-time = "2026-12-04T22:25:49.955Z" },
-    { url = "https://files.pythonhosted.org/packages/e4/76/79d8a6f14e09d0e8e3267ffb4b8e27de443d43c4f5a42df5312838e74488/sqlalchemy-2.1.10-cp312-cp312-win32.whl", hash = "sha256:eff05b72c21dbf54598249e30f92d1bd9918294eacdade473bdb0cb51a58c73e", size = 2400184, upload-time = "2026-12-04T22:32:52.365Z" },
-    { url = "https://files.pythonhosted.org/packages/29/ac/555f1b086d0ad64292e7f92f5747fb1a456eee91b77ad798410e2a868308/sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl", hash = "sha256:2faf5052c3b926878e292fca21d02b440f1df1d354235be3460bd0991f59600e", size = 2453145, upload-time = "2026-12-04T22:32:57.311Z" },
-    { url = "https://files.pythonhosted.org/packages/31/18/d2a2fbb0de3fa41626e150371f31a9f8ac7a1e78ac82ba8858f400aca815/sqlalchemy-2.1.10-cp312-cp312-win_arm64.whl", hash = "sha256:63558b9c3b59c633d65dd27c482dd8c8028b63ca3b330cbc5152c72396a8a543", size = 2417598, upload-time = "2026-12-04T23:16:09.394Z" },
-    { url = "https://files.pythonhosted.org/packages/1d/b2/f7d6a749946b0e032f322f2fa8088084717b5a1aa75432bd9496f2f58518/sqlalchemy-2.1.10-py3-none-any.whl", hash = "sha256:36e0fa81c6913ea27d3d7785a9ee93e3d136563cb70b24b87286de3cd37cf12c", size = 2077325, upload-time = "2026-12-04T22:30:00.48Z" },
-]
-
-[[package]]
-name = "types-beautifulsoup4"
-version = "4.12.0.20250516"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "types-html5lib" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/6d/d1/32b410f6d65eda94d3dfb0b3d0ca151f12cb1dc4cef731dcf7cbfd8716ff/types_beautifulsoup4-4.12.0.20250516.tar.gz", hash = "sha256:aa19dd73b33b70d6296adf92da8ab8a0c945c507e6fb7d5db553415cc77b417e", size = 16628, upload-time = "2025-05-16T03:09:09.93Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/7c/79/d84de200a80085b32f12c5820d4fd0addcbe7ba6dce8c1c9d8605e833c8e/types_beautifulsoup4-4.12.0.20250516-py3-none-any.whl", hash = "sha256:5923399d4a1ba9cc8f0096fe334cc732e130269541d66261bb42ab039c0376ee", size = 16879, upload-time = "2025-05-16T03:09:09.051Z" },
-]
-
-[[package]]
-name = "types-html5lib"
-version = "1.1.11.20260518"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "types-webencodings" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/b8/5a/0c708d1b0d35ad48b6a223c77c4a882fd016b40c25becb082a92e02a9c00/types_html5lib-1.1.11.20260518.tar.gz", hash = "sha256:4f33c087cb1119d65c4c80eca4323c2b501f9eaf8af9616b8b732ed4d8eae8fa", size = 18420, upload-time = "2026-05-18T06:07:23.662Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/4d/d0/b088b9f11eb69637d6826843f06caaff60247156735a25512922d3dc2c13/types_html5lib-1.1.11.20260518-py3-none-any.whl", hash = "sha256:9baa7912224ebb37027c5ccb7e3768e43ea47b1dfdd977e7ddc4b0a4a550584d", size = 24339, upload-time = "2026-05-18T06:07:22.876Z" },
-]
-
-[[package]]
-name = "types-openpyxl"
-version = "3.1.5.20261204"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/1d/aa/8c343b5712a76f89ac4384d8407ddeb3d737a7f35de0dd580c517e218bd3/types_openpyxl-3.1.5.20261204.tar.gz", hash = "sha256:bbfeee95a1bf41b3a6264f6a3ad8a1746f5094452e9cf0be7edb120a902d104d", size = 102352, upload-time = "2026-12-04T02:38:21.621Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/93/12/25f5ae886d9c372783bbe1234ac0f8326d17038d2093f6ebc2f84462f7da/types_openpyxl-3.1.5.20261204-py3-none-any.whl", hash = "sha256:abad76f2b02bcef41d978cf148d3d09c9c20311a7a9dc8aaf49c0b2da1b58a8d", size = 166037, upload-time = "2026-12-04T02:38:20.507Z" },
-]
-
-[[package]]
-name = "types-webencodings"
-version = "0.6.0.20261104"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/63/b8/722e153333019ac643dfac24be7c8d2fa21cbea791c94c39a1c58f413211/types_webencodings-0.6.0.20261104.tar.gz", hash = "sha256:3021d7ea7011a4a51a43b2dc4c0e4856c8d9b1bb1a1a3d2500ab177224225b08", size = 7818, upload-time = "2026-11-04T08:13:58.651Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/cb/3b/93a20758bf4b0a388a97672c7bd8212856bf744f6894fdaa8d2f877815cd/types_webencodings-0.6.0.20261104-py3-none-any.whl", hash = "sha256:a719903a309f35d43a99461e801df94af2def074dec2694423c7a2601ddcc45d", size = 8577, upload-time = "2026-11-04T08:13:57.726Z" },
-]
-
-[[package]]
-name = "typing-extensions"
-version = "4.16.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz", hash = "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5", size = 113555, upload-time = "2026-07-02T08:40:05.92Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl", hash = "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8", size = 45571, upload-time = "2026-07-02T08:40:04.659Z" },
-]
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×Îüé:-jZ.¶›­–)Þ³WfW'6–öâÒ§&Wf—6–öâÒP§&WV—&W2×—F†öâÒ#ÓÓ2ã"â¢  ¥µ·6¶vUÕÐ¦æÖRÒ&ÆVÖ&–2 §fW'6–öâÒ#ã#ã §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð¦FWVæFVæ6–W2Ò°¢²æÖRÒ&Ö¶ò"ÒÀ¢²æÖRÒ'7ÆÆ6†V×’"ÒÀ¢²æÖRÒ'G—–ærÖW‡FVç6–öç2"ÒÀ¥Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ó“2ó2ó“–Sf&V&C##C“ffF6#CF6S“ƒƒCccƒS–VSC3ƒv&#VfVcƒsCröÆVÖ&–2Óã#ãçF"æw¢"Â†6‚Ò'6†#Sc£ƒ3C“FVccs#3C6F#S“cS“csc–3S#SCCƒV&S“3ƒC“sƒ†VCFcV&S""Â6—¦RÒ#3SsbÂWÆöB×F–ÖRÒ###bÓÓ#%C3£#C£3Rã“5¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óó62óƒsCcV#FS&CSs336SFcƒC#cV#–#c3c6FFcv6cscSc#&FCS&fFSv&CRöÆVÖ&–2Óã#ã×“2ÖæöæRÖç’çv†Â"Â†6‚Ò'6†#Sc£““ss&6f#ƒV#f3ƒcS†C3s†V#†cffc“CfSV&#CsC“v3cCf6cS“‚"Â6—¦RÒ#s3SRÂWÆöB×F–ÖRÒ###bÓÓ#%C3£#C£3rãccu¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&ç––ò §fW'6–öâÒ#Bãbã §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð¦FWVæFVæ6–W2Ò°¢²æÖRÒ&–Fæ"ÒÀ¢²æÖRÒ'G—–ærÖW‡FVç6–öç2"ÒÀ¥Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2öó“‚óvSCSv6#C“scƒƒvSSc“SV3#sfSSvS&CfS#v#s†V6Vc&VcƒS†c"öç––òÓBãbãçF"æw¢"Â†6‚Ò'6†#Sc£S–&#3#S“s“ƒ6Cc6C#v33ƒvFF#S“3#“–V#c6F6F&3sƒ“–Ff#&ff""Â6—¦RÒ3“sÂWÆöB×F–ÖRÒ###bÓÓC£#£rã#ƒ%¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ö’óbóssSvf#ƒF3ƒ–663vCvS–cS#“##cSF&#ƒc#vVSCc“–SvC3VVc#CSvöç––òÓBãbã×“2ÖæöæRÖç’çv†Â"Â†6‚Ò'6†#Sc¦3cfSc3FS#ƒ##ƒ3“f#ƒsC&V#3#“C3#fCF#c&cv&&CC3Ff#S†3#“#b"Â6—¦RÒ3CS#ÂWÆöB×F–ÖRÒ###bÓÓC£#£RãS•¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&&VWF–gVÇ6÷WB §fW'6–öâÒ#BãRã §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð¦FWVæFVæ6–W2Ò°¢²æÖRÒ'6÷W6–WfR"ÒÀ¢²æÖRÒ'G—–ærÖW‡FVç6–öç2"ÒÀ¥Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óC2ócRó3ƒ3#6c“†F&VSCVCC&FfccC†cCsƒ&3fc##c†“c†6fC3VCf&SVbö&VWF–gVÇ6÷WBÓBãRãçF"æw¢"Â†6‚Ò'6†#Sc£#ƒ†S66vCSF#fc&3““s&3#sV3“3–6#CfCCS##SV&ccs†#F3v#Fcr"Â6—¦RÒc3#SsÂWÆöB×F–ÖRÒ###bÓbÓuCc£CC£#ãCS5¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óƒ‚ö3bó“&f6CC&c&36SƒC#c6c#V&f&c6C#v33ƒ3CCscc–SF#ƒc6&c–3rö&VWF–gVÇ6÷WBÓBãRã×“2ÖæöæRÖç’çv†Â"Â†6‚Ò'6†#Sc¦Cfcƒ†FSc&SCFS3†V6#svV#“s#F6CVfc#–C&†6fCS–#–S“6cv6c’"Â6—¦RÒ““#BÂWÆöB×F–ÖRÒ###bÓbÓuCc£CC£#ãSce¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&6W'F–f’ §fW'6–öâÒ###bãã# §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óSó32óF6C#sc3“S&cƒF&6Vcv#3c3“FCc3sC3““3C6SS3c3fcfSSö6W'F–f’Ó##bãã#çF"æw¢"Â†6‚Ò'6†#Sc¦c6##Cƒ36cVS#cƒF63#Sƒ33–Cvc&fC&CFS#ƒ#c“†fcV6cSSƒ†3FR"Â6—¦RÒ#ƒ“ÂWÆöB×F–ÖRÒ###bÓÓ#C#3£3s£C’ãS#%¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ófBó3’óVVV33#“cƒc#“F3#&#†VCƒss#V#ƒ†cfFf#6c3C6FcS“&fC“sVcVcƒbö6W'F–f’Ó##bãã#×“2ÖæöæRÖç’çv†Â"Â†6‚Ò'6†#Sc£sC#&Fc#S#C3scv#“ƒss3##C†6#FC–FF3–&VVSƒCfcF6Vc6CV3““CCƒ†b"Â6—¦RÒ#s“2ÂWÆöB×F–ÖRÒ###bÓÓ#C#3£3s£C‚ãu¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&6öÆ÷&Ö §fW'6–öâÒ#ãBãb §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2öC‚óS2ófcCC63–Fƒ3S†“6cs“&S&6ff#–C–CV6#V6fCƒƒ#cCF#v#3–&SBö6öÆ÷&ÖÓãBãbçF"æw¢"Â†6‚Ò'6†#Sc£ƒc“VcV6#vVCfSS3#Ss#c“s#“s#s63Cv#†6SVc6ff3fCfVCV3#&SfSCB"Â6—¦RÒ#sc“rÂWÆöB×F–ÖRÒ###"ÓÓ#UC#£3c£#"ãCE¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2öCöCbó3“cVVCF3c3C&SCv6#f6SfVCc63Sƒv#fc–6VVC†3Sf3##ö6öÆ÷&ÖÓãBãb×“"ç“2ÖæöæRÖç’çv†Â"Â†6‚Ò'6†#Sc£FcC“““cV636–c–CCC3c##svc–Cf#33s6SS3f&cSvf##ƒVf3b"Â6—¦RÒ#S33RÂWÆöB×F–ÖRÒ###"ÓÓ#UC#£3c£#ãƒƒ•¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&WB×†ÖÆf–ÆR §fW'6–öâÒ#"ãã §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2öC2ó3‚öcsCv#S–CFFCSVVV3f3“ƒ“CVff#“SVS“3Fc†CfV#3#32öWE÷†ÖÆf–ÆRÓ"ããçF"æw¢"Â†6‚Ò'6†#Sc¦F#6cCscC3“ƒ6SsScc#cC–&SƒV3F3“ƒSƒ†cƒ3sƒ#Vc“fC#ƒ3vCFFSB"Â6—¦RÒs#3BÂWÆöB×F–ÖRÒ###BÓÓ#UCs£#S£Cã3•¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ö3ó†"óVfS&63fVSCƒ“ƒs#s#ƒ–3C#6Scs–3c6#SsVV#†CƒS&S66&&föWE÷†ÖÆf–ÆRÓ"ãã×“2ÖæöæRÖç’çv†Â"Â†6‚Ò'6†#Sc£v“s#&3sScƒC3S&36#sSF3sv#†fSCC#v3ƒV3S3vCƒS3vccS3cS#&6"Â6—¦RÒƒS’ÂWÆöB×F–ÖRÒ###BÓÓ#UCs£#S£3’ãS¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&ƒ §fW'6–öâÒ#ãbã §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óöVRó&&3&F#sF3ff#63sSCsFCC#3S#S–C“VFcvSs33SCc3ƒSƒ†C“c2öƒÓãbãçF"æw¢"Â†6‚Ò'6†#Sc£FS3V#“Sf6cCSs“&SF6SƒƒVSc–f&&F&3ffff&f#3SSC–##†VSVfc"Â6—¦RÒ#SÂWÆöB×F–ÖRÒ###RÓBÓ#EC3£3S£#RãC#u¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óBóF"ó#–63CFC“†CCF&cVcfC33““Scv#ƒVCF###CcsV6ƒfc3ƒFSƒvfcöƒÓãbã×“2ÖæöæRÖç’çv†Â"Â†6‚Ò'6†#Sc£c66c†&&SsS#&FS6&ccS“3&fFC–3#ss#cFff#6FSc&CSS“3&FSF#36#f3ƒb"Â6—¦RÒ3sSRÂWÆöB×F–ÖRÒ###RÓBÓ#EC3£3S£#Bã3CE¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&†÷W6–ærÖ‡VçFW" §fW'6–öâÒ#ãã §6÷W&6RÒ²VF—F&ÆRÒ"â"Ð¦FWVæFVæ6–W2Ò°¢²æÖRÒ&ÆVÖ&–2"ÒÀ¢²æÖRÒ&&VWF–gVÇ6÷WB"ÒÀ¢²æÖRÒ&‡GG‚"ÒÀ¢²æÖRÒ&÷Vç—†Â"ÒÀ¢²æÖRÒ'ÆFf÷&ÖF—'2"ÒÀ¢²æÖRÒ'—6–FSb"ÒÀ¢²æÖRÒ'7ÆÆ6†V×’"ÒÀ¥Ð ¥·6¶vRæFWbÖFWVæFVæ6–W5Ð¦FWbÒ°¢²æÖRÒ&×—’"ÒÀ¢²æÖRÒ'—FW7B"ÒÀ¢²æÖRÒ'—FW7BÖ7–æ6–ò"ÒÀ¢²æÖRÒ'—FW7B×B"ÒÀ¢²æÖRÒ''Vfb"ÒÀ¢²æÖRÒ'G—W2Ö&VWF–gVÇ6÷WB"ÒÀ¢²æÖRÒ'G—W2Ö÷Vç—†Â"ÒÀ¥Ð ¥·6¶vRæÖWFFFÐ§&WV—&W2ÖF—7BÒ°¢²æÖRÒ&ÆVÖ&–2"Â7V6–f–W"Ò#ãÓãBÃÃ""ÒÀ¢²æÖRÒ&&VWF–gVÇ6÷WB"Â7V6–f–W"Ò#ãÓBã"ÃÃR"ÒÀ¢²æÖRÒ&‡GG‚"Â7V6–f–W"Ò#ãÓã#‚ÃÃ"ÒÀ¢²æÖRÒ&÷Vç—†Â"Â7V6–f–W"Ò#ãÓ2ãÃÃB"ÒÀ¢²æÖRÒ'ÆFf÷&ÖF—'2"Â7V6–f–W"Ò#ãÓBã2ÃÃR"ÒÀ¢²æÖRÒ'—6–FSb"Â7V6–f–W"Ò#ãÓbã‚ÃÃr"ÒÀ¢²æÖRÒ'7ÆÆ6†V×’"Â7V6–f–W"Ò#ãÓ"ãã3bÃÃ2"ÒÀ¥Ð ¥·6¶vRæÖWFFFç&WV—&W2ÖFWeÐ¦FWbÒ°¢²æÖRÒ&×—’"Â7V6–f–W"Ò#ãÓã2ÃÃ""ÒÀ¢²æÖRÒ'—FW7B"Â7V6–f–W"Ò#ãÓ’ãã2ÃÃ"ÒÀ¢²æÖRÒ'—FW7BÖ7–æ6–ò"Â7V6–f–W"Ò#ãÓã#BÃÃ""ÒÀ¢²æÖRÒ'—FW7B×B"Â7V6–f–W"Ò#ãÓBãBÃÃR"ÒÀ¢²æÖRÒ''Vfb"Â7V6–f–W"Ò#ãÓã‚ÃÃ"ÒÀ¢²æÖRÒ'G—W2Ö&VWF–gVÇ6÷WB"Â7V6–f–W"Ò#ãÓBã"ÃÃR"ÒÀ¢²æÖRÒ'G—W2Ö÷Vç—†Â"Â7V6–f–W"Ò#ãÓ2ãÃÃB"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&‡GG6÷&R §fW'6–öâÒ#ãã’ §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð¦FWVæFVæ6–W2Ò°¢²æÖRÒ&6W'F–f’"ÒÀ¢²æÖRÒ&ƒ"ÒÀ¥Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óbó“Bóƒ#c“–&6ƒvSSSf3–3S–#S“c6c&C3–F&C#3–c#V&3&c3“vVF6"ö‡GG6÷&RÓãã’çF"æw¢"Â†6‚Ò'6†#Sc£fS3CCc6cS6fC&#VCƒvc3“––#CVV336Ff##sfcV&36cffcfSsfS‚"Â6—¦RÒƒSCƒBÂWÆöB×F–ÖRÒ###RÓBÓ#EC##£c£#"ã#•¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óvRöcRöcccƒ&“C&CC“VF#SSVFCcS6““cCfCcF3“&6SVfCsCc–C33FBö‡GG6÷&RÓãã’×“2ÖæöæRÖç’çv†Â"Â†6‚Ò'6†#Sc£&CCsCfCcc†f3–FV3“ƒ#3“s&#C#CCƒF#cC†33†fCcSF#F3v&cSR"Â6—¦RÒsƒsƒBÂWÆöB×F–ÖRÒ###RÓBÓ#EC##£c£#ãSce¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&‡GG‚ §fW'6–öâÒ#ã#’ã §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð¦FWVæFVæ6–W2Ò°¢²æÖRÒ&ç––ò"ÒÀ¢²æÖRÒ&6W'F–f’"ÒÀ¢²æÖRÒ&‡GG6÷&R"ÒÀ¢²æÖRÒ&–Fæ"ÒÀ¥Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ó–öCRö#FC&3FC3“v#v3###c3V6Cc““†c#3&f#V6&3ccsC–Ssv#33–S#c6#S&2ö‡GG‚Óã#’ãçF"æw¢"Â†6‚Ò'6†#Sc£s“#†VSf3cC#3s“VScv3CvV&†cƒSS3c3“c–fVƒ““–csCcSFS3†VF3S“2"Â6—¦RÒCcC"ÂWÆöB×F–ÖRÒ###bÓÓ#eCS£Sƒ£3rã#…¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óƒ"ö3böFFF&S#CcC†F#33CVSCCfScC3S3CsFS–SCC#&F&sS&C3FSv3FSSrö‡GG‚Óã#’ã×“2ÖæöæRÖç’çv†Â"Â†6‚Ò'6†#Sc£cs3FF6csC&6VCfSƒ†SCVC6c–css#ƒ“sV#f#6SƒV#Fc6S&3Scc–CƒS†&C"Â6—¦RÒs3S3"ÂWÆöB×F–ÖRÒ###bÓÓ#eCS£Sƒ£3Rãs5¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&–Fæ §fW'6–öâÒ#2ã# §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óv"öc"óC–FS†6CcV6#SsCcc#3VsFc“CCf6ccCCcFSƒv#–C†&FSs3f&“Vc"ö–FæÓ2ã#çF"æw¢"Â†6‚Ò'6†#Sc£63†#CƒS63V333fV#S#fc33“ƒvS–3†f6C†fsV&FCsCƒV3“Fc“–6""Â6—¦RÒ##Ss3‚ÂWÆöB×F–ÖRÒ###bÓ"ÓEC£C£SbãCe¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óö#"ó6#c6S†3&c–FS3C#&SC3cC“Cc#C†V#scs“v6V6#Ff3–C“cVcRö–FæÓ2ã#×“2ÖæöæRÖç’çv†Â"Â†6‚Ò'6†#Sc£3ƒv#&&VVSv“fVV##FV#v&C#C&633#vfS“cs3“3““C&&3–Ss#Cr"Â6—¦RÒc“sSÂWÆöB×F–ÖRÒ###bÓ"ÓEC£C£SRã#S%¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&–æ–6öæf–r §fW'6–öâÒ#"ã2ã §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óöSó#c“#“#C63“#f&fc6Csf3vc6VV#–#c#CF&cccsv3–f#–fc&f##f&C2ö–æ–6öæf–rÓ"ã2ãçF"æw¢"Â†6‚Ò'6†#Sc£cvcF#–3SFFVFcS&c3C–SssC–ƒ“SvS3““s“#“f36&#6Sƒsƒ“c"Â6—¦RÒ##’ÂWÆöB×F–ÖRÒ###bÓÓeC##£Cƒ£3‚ãse¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óSbóC2óF6–SC–C#vf6cf&V6SfcfV3VCf&#“#Cƒ–#“6CF#cƒ†f#CSCSv&F"ö–æ–6öæf–rÓ"ã2ã×“2ÖæöæRÖç’çv†Â"Â†6‚Ò'6†#Sc£“#S&3fF#3SS#3#C“V&S3“F3†FfSƒv663&CVFVSCS“Cv#s†Sc†cC““s“Cvr"Â6—¦RÒsSS"ÂWÆöB×F–ÖRÒ###bÓÓeC##£Cƒ£3bã“S•¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&Æ–''B §fW'6–öâÒ#ãrã §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð¦FWVæFVæ6–W2Ò°¢²æÖRÒ&×—’ÖW‡FVç6–öç2"ÒÀ¥Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2öVBóƒ"ó–#3†6CfS36fFSC33&cC6C&F#scc“sff3C6Csc6Vcƒ&3C3ƒV##"öÆ–''BÓãrãçF"æw¢"Â†6‚Ò'6†#Sc¦fC†Ccs†csƒSssSSfvCscSSC†#–S6Cffcc#†C–3“cfV6cSf3ss""Â6—¦RÒ#C“ÂWÆöB×F–ÖRÒ###bÓÓ•CC££C’ã3#u¢"Ð§v†VVÇ2Ò°¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ófRó#2óvcCCvFCc66C†c“ƒScsƒSƒ3†6F#VS““f6Vcc3“–S–cssƒ†s†&CBöÆ–''BÓãrãÖ73"Ö73"ÖÖ6÷7…óó5÷ƒƒeócBçv†Â"Â†6‚Ò'6†#Sc£““3ƒCƒ#3s#s“3“63VCc“c&S#c3&&S&&3f&&#FVfc†#&S3†Vc3Sƒƒ#’"Â6—¦RÒscc#ÂWÆöB×F–ÖRÒ###bÓÓ•CC£ƒ£Cbãscu¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óböC2ócCC“3ƒ–&#6&66&fV33†ƒ“sccS†F&ƒffCfc&66#Fv3SöÆ–''BÓãrãÖ73"Ö73"ÖÖ6÷7…óóö&ÓcBçv†Â"Â†6‚Ò'6†#Sc£scf#ƒsF“6cC“–CcF#36cCsV3““6S#†6363sFccS&#“ƒcvc#sV3“&#CS’"Â6—¦RÒsƒCS‚ÂWÆöB×F–ÖRÒ###bÓÓ•CC£ƒ£C‚ãS¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ö3‚óC‚ófV&63vSS““–6“v6ccSVc6#CƒSs3ƒSC“V#c#cSFVc6V#röÆ–''BÓãrãÖ73"Ö73"ÖÖç–Æ–çWƒ#Eö&6ƒcBæÖç–Æ–çW…ó%óuö&6ƒcBæÖç–Æ–çW…ó%ó#…ö&6ƒcBçv†Â"Â†6‚Ò'6†#Sc£6S†#“V3C†S“C–Ff6#&##“–c“fcsvCScfss–#c–F&#&f3CVS"Â6—¦RÒS“CRÂWÆöB×F–ÖRÒ###bÓÓ•CC£ƒ£C’ã#e¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ó‚ó#Röff#c3VF&#css“#VCcFf&#ƒ#†V63“FcS3#cc&CF&3–fVcS3FF3cc“S#söÆ–''BÓãrãÖ73"Ö73"ÖÖç–Æ–çWƒ#Eö“cƒbæÖç–Æ–çW…ó%óuö“cƒbæÖç–Æ–çW…ó%ó#…ö“cƒbçv†Â"Â†6‚Ò'6†#Sc£“ƒScSƒ†s†c“V&6Cs#cs&VS#†3cFfCcSc#&c#SfSƒ#fCc&ccFV#"Â6—¦RÒSƒ3#rÂWÆöB×F–ÖRÒ###bÓÓ•CC£ƒ£Sãƒs…¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óc"óS2óCV#FVSc6S3“&##V&&V3cFV6C3s–c“ssC“33sc#S&S6&VC“böÆ–''BÓãrãÖ73"Ö73"ÖÖç–Æ–çWƒ#E÷3cFÆRæÖç–Æ–çW…ó%óu÷3cFÆRæÖç–Æ–çW…ó%ó#…÷3cFÆRçv†Â"Â†6‚Ò'6†#Sc£fccFfV#C&V3s†Ssc†fSVs3ƒS–63†V#3CC6c&C#VS“v6SƒFff&""Â6—¦RÒS“““cbÂWÆöB×F–ÖRÒ###bÓÓ•CC£ƒ£S"ã3%¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ó"óvBö63“C&6c3ƒ†SSCCS6V33f&C6ƒ#cfsSS#SVV#&366#S3#–V#SF3ƒ2öÆ–''BÓãrãÖ73"Ö73"ÖÖç–Æ–çWƒ#E÷ƒƒeócBæÖç–Æ–çW…ó%óu÷ƒƒeócBæÖç–Æ–çW…ó%ó#…÷ƒƒeócBçv†Â"Â†6‚Ò'6†#Sc¦f†f“fcSVSfc3V3C†Cf6#SCsƒC–cs–SscS3f#fV3C3c6F363vR"Â6—¦RÒc#3Sc2ÂWÆöB×F–ÖRÒ###bÓÓ•CC£ƒ£S2ã3%¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óböfBöF3–Sv3S&FSC36Sv3ƒ66S3ƒ†#cvcv#s3C†#C#vcCƒs“vFƒSöÆ–''BÓãrãÖ73"Ö73"ÖÖç–Æ–çW…ó%ó3E÷&—67ccBæÖç–Æ–çW…ó%ó3•÷&—67ccBçv†Â"Â†6‚Ò'6†#Sc¦C3ƒv#ƒ†sƒSs†f66S†f3ƒssCc#v6C3#Ccƒ#cfV3S3†f“F&Vfb"Â6—¦RÒc3C3#"ÂWÆöB×F–ÖRÒ###bÓÓ•CC£ƒ£SBãc35¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ö#2ö6ó“s&SF3ƒƒ†3&F#v3#“sfC###“3csV3c†FcsSFVScf“†–CSBöÆ–''BÓãrãÖ73"Ö73"Ö×W6ÆÆ–çW…óó%ö&6ƒcBçv†Â"Â†6‚Ò'6†#Sc£CssSV3“ƒƒ“VfVcv6c36#ƒCc†F3F3#†c3C†Vf3#ƒvSs“3“v6b"Â6—¦RÒcC#RÂWÆöB×F–ÖRÒ###bÓÓ•CC£ƒ£SRãƒc•¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2öó32óƒ–cScF&VC#FfSs3C†3svFSScVFC–fcƒVf“ƒC““vVf&Fc6#cvSCröÆ–''BÓãrãÖ73"Ö73"Ö×W6ÆÆ–çW…óó%ö“cƒbçv†Â"Â†6‚Ò'6†#Sc¦VVc&6c3fff&†VCVVV†3V#3ƒ#C†#ƒ&CF33VV&†Cƒ&6ƒ†6cƒcC"Â6—¦RÒcC#cƒ‚ÂWÆöB×F–ÖRÒ###bÓÓ•CC£ƒ£SrãC%¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óƒ‚óSró†S#S“vSFCCfFffVc#†V#F3–fCCCVcSCcc“ƒC“&3†#fS†#f#–3c’öÆ–''BÓãrãÖ73"Ö73"Ö×W6ÆÆ–çW…óó%÷3cFÆRçv†Â"Â†6‚Ò'6†#Sc£CƒFc&s&c3ƒCsFVcsFV6v6VcCSF66cF&3“V#“3#6cVfF&Sƒf&V336#s""Â6—¦RÒcCƒs3ÂWÆöB×F–ÖRÒ###bÓÓ•CC£ƒ£S‚ã35¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óróƒbö#3“&CSc3C3S3&SƒV&CvfF6#S“F6Cv–C†FSS#f#Cƒ#v&SƒöÆ–''BÓãrãÖ73"Ö73"Ö×W6ÆÆ–çW…óó%÷&—67ccBçv†Â"Â†6‚Ò'6†#Sc£cfSF3VC†&S“#Vc3–3C&#s6S†F63“C63ƒ3–S63Ff&##&f3f#6V“2"Â6—¦RÒc3#cÂWÆöB×F–ÖRÒ###bÓÓ•CC£ƒ£S’ãCƒ•¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2öS2óVRó&C36FS&&VVcV33cC3sc#ƒssCV3“ƒSF#C#–V6CS#“VS##&böÆ–''BÓãrãÖ73"Ö73"Ö×W6ÆÆ–çW…óó%÷ƒƒeócBçv†Â"Â†6‚Ò'6†#Sc¦CV6Sƒf6V#6FVF#Fc#fC†S3–FSc“cCƒ6cF33C†33#ƒsFFVVSsc##3CSvcvF6B"Â6—¦RÒcscÂWÆöB×F–ÖRÒ###bÓÓ•CC£“£ãsƒe¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2óóF"ö&6f6#FSVSƒ–#6#–#VFc36#ƒCc&SS–6#†cV#3#66f3vCSFfSff2öÆ–''BÓãrãÖ73"Ö73"×v–ã3"çv†Â"Â†6‚Ò'6†#Sc£C3“vC““VF#VCƒƒ&33FfFCsv&SCcs3†6VVF&&f&3&ƒ#ƒf&#sc3vf#B"Â6—¦RÒScCrÂWÆöB×F–ÖRÒ###bÓÓ•CC£“£"ãU¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ö’óc2ó–3ƒ&cS3c3FF6&c“Ss6#vcC#&SvSvVcƒ&F3–Ss†cs†##–3““SC’öÆ–''BÓãrãÖ73"Ö73"×v–åöÖCcBçv†Â"Â†6‚Ò'6†#Sc£3s&VcC6S&c#fCVv3cƒ#Sƒ3v63c3C“ss3#&&Vf&f&Sƒ#ssv&6F#“"Â6—¦RÒ3“CsBÂWÆöB×F–ÖRÒ###bÓÓ•CC£“£2ã#ƒ…¢"ÒÀ¢²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öæ†÷7FVBæ÷&r÷6¶vW2ófRö3"ósFCƒfffcS“Scc#SfS#C6ƒ#ƒ“SCS3Fc3†3fSs3cv&FfC†c&6cccC3böÆ–''BÓãrãÖ73"Ö73"×v–åö&ÓcBçv†Â"Â†6‚Ò'6†#Sc¦Sƒ†&36&FS333†#3f#fCvƒSC6#F6#s3sfƒCs–663#sc36cƒs"Â6—¦RÒ#scRÂWÆöB×F–ÖRÒ###bÓÓ•CC£“£Bã3#5¢"ÒÀ¥Ð ¥µ·6¶vUÕÐ¦æÖRÒ&Ö¶ò §fW'6–öâÒ#ãBã2 §6÷W&6RÒ²&Vv—7G'’Ò&‡GG3¢ò÷—’æ÷&r÷6–×ÆR"Ð¦FWVæFVæ6–W2Ò°¢²æÖRÒ&Ö&·W6fR"ÒÀ¥Ð§6F—7BÒ²W&ÂÒ&‡GG3¢òöf–ÆW2ç—F†öï;ó«h‘éì¶»§q«^wLNUMNMNMŽMŒ–ˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËØ˜KÙØÌÌLÎLXŒÍ˜ÍÌŽXÙY˜Y˜MXØML˜MNLŽNXY˜Œ˜YM˜™MŒØMLÌÌ™Œ‹ÜY™‹LŒMË‹\LË[›Û™K[XXÛÜÞÌLWÌØ\›MÚ‹\ÚHœÚLMŽŽY˜™ÌMÍÍNL™LŽØÌYYLN™M™LÌÙŒNMMØŒŒŽLNYMH‹Ú^™HHMNN‹\ØY][YHHŒŒ‹LLKLNUMNMNMËŒÎLVˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÙX‹ÌLKÙŒÌÌŽØŒØMÍ™ÎLMLMLÙÍ™˜M™ÍÍLÙLÎŒ™XMLŽNXÍÌX™‹ÜY™‹LŒMË‹\LË[›Û™K[X[ž[[^Ì—ÌM×ØX\˜Ú›X[ž[[^ŒMØX\˜ÚÚ‹\ÚHœÚLMŽÍLXÍŒXYNLXLŒ™ÍŒŒNYÙX™ŒÌÌÌX™ŒXØX˜YMŽXXŒØØ˜ŒÌ‹Ú^™HHLÌLÍŽ\ØY][YHHŒŒ‹LLKLNUMNMNNKMˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÌÌÌØÌYLYXX˜YNNXYMÎÍ˜ŽM™YLÎXÎXLØM™XYY™ŒNNNX™M‹ÜY™‹LŒMË‹\LË[›Û™K[X[ž[[^Ì—ÌM×Ø\›]Û›X[ž[[^ŒMØ\›]ÛÚ‹\ÚHœÚLMŽ™˜˜˜ŒŽMYYŒMØŒÙM˜LÌXYXNX˜LLY˜XÌŽMLNLYY™˜LŒ˜ÙLÍ™Xˆ‹Ú^™HHNNMM\ØY][YHHŒŒ‹LLKLNUMNMŽŒKŽÖˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍÙØMKÙLÙLÌ™™Œ˜ŒØØM˜ÌYÙ˜M˜ŒYLÍŒYØÍŽØŒX™XÌÙLMXÌKÜY™‹LŒMË‹\LË[›Û™K[X[ž[[^Ì—ÌM×ÚMŽ‹›X[ž[[^ŒMÚMŽ‹Ú‹\ÚHœÚLMŽ™™ŒMÌŒŒ˜NXÌMÎYÌÎLY˜MNÍ˜™˜LXÍMÙLMMMXÌ™MŒŒŒÌ˜™ˆ‹Ú^™HHLNNLK\ØY][YHHŒŒ‹LLKLNUMNMŽŒËŽNVˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍØÌKÍ™ÙŽNYNŒŒXÎYMØØØNNY™˜ÌXÍÍMÍX˜XŒÍÙ™ŒÙNLŒÎXŒŒNŒØËÜY™‹LŒMË‹\LË[›Û™K[X[ž[[^Ì—ÌM×ÜÍK›X[ž[[^ŒMÜÍKÚ‹\ÚHœÚLMŽ˜LL˜ÍLLÌÎLÍ™ÌŒ˜™LŒX˜LY˜ŒMŽNŽMXÍMYYL˜LØXÎLXYŽNYMˆ‹Ú^™HHLMÍ\ØY][YHHŒŒ‹LLKLNUMNMŽŒKÍÎˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËØÌËÎL‹ÎN™ŒØŽMNNMYYŽŒÎLÙMXXLŽŒ˜Y˜ÙLXØÌÎNX™˜ÍŒ™ŒKÜY™‹LŒMË‹\LË[›Û™K[X[ž[[^Ì—ÌM×ÜÌÎL›X[ž[[^ŒMÜÌÎLÚ‹\ÚHœÚLMŽ˜XX˜NLØŒÙÌÍMŽMÙM™YM™LXŽXÎL˜NXLØLÍÎMŒLXØYÌNLMXLŒMÌÈ‹Ú^™HHLLŒÌM‹\ØY][YHHŒŒ‹LLKLNUMNMŽŒŒM–ˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËØ™KÍÌÙÙLY™ŽYYM˜MMLNXŒMY˜YLYLLÌLN™ÙNLÌŽXLŒÍÌØ‹ÜY™‹LŒMË‹\LË[›Û™K[X[ž[[^Ì—ÌM×Þ—Í›X[ž[[^ŒMÞ—ÍÚ‹\ÚHœÚLMŽ˜XLØŒMMÌÌ˜XØ˜LŽLLXLML˜ÍØÍMÌÌÙÌÍ˜ŽXØÍ˜ÙNŒ™ŽÌ™MYM‹Ú^™HHLLÎK\ØY][YHHŒŒ‹LLKLNUMNMŽŒKÎVˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍÌKÎÍŒÌŒŽMMÍYØ™XŽNYÌ˜ÌYNYÍŒÎM™ÍÍLÍÌÎŽLŒYKÜY™‹LŒMË‹\LË[›Û™K[X[ž[[^Ì—ÌÌWÜš\ØÝÚ‹\ÚHœÚLMŽŒŽLŒM˜ŒÌÍMMMÌ™˜ŒNYNLXÙŒNM™NNÌNNŽMŽXÍÍÙ™™ÍXXÈ‹Ú^™HHLLÍLK\ØY][YHHŒŒ‹LLKLNUMNMŽŒLKÌNˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÎNÌKØÍÙŒÍXMNMXMX™ŒXÍÍNXLÙMÌ˜Œ˜LÙŒÎLYØLLØMX™LÌŒŽYØËÜY™‹LŒMË‹\LË[›Û™K[]\Û[^ÌWÌ—ØX\˜ÚÚ‹\ÚHœÚLMŽ™˜NYLÌŽ˜˜ŽM™M˜L™ŒÌŽLXMLLŒMÙYYŒYÎØÌÙL™LMX™H‹Ú^™HHLLÍŒÍ‹\ØY][YHHŒŒ‹LLKLNUMNMŽŒLËÍÎVˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÙŒKÙØÙŒÌ™˜™™XŒY˜ÙLMÌ˜XÌØ™YMLÍŽYYM˜˜ØLMÙÙXÌYXŒMØLÎÙYÜY™‹LŒMË‹\LË[›Û™K[]\Û[^ÌWÌ—Ø\›]ÛÚ‹\ÚHœÚLMŽŒNLÎXŒÙÌXÍØŽNXØÙŽLÍÌÙMX™ŽŒLŽXŽX˜NY˜YYLMMØÍLMØÍŒÍ‹Ú^™HHNMŽM\ØY][YHHŒŒ‹LLKLNUMNMŽŒMKÌÎˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËØMËÌŒ‹Ø˜ŽYŽMÍL™Ù˜Ù™ÎŽXÍLMMÍ˜ØÌM˜˜ŒÍÍØYMÍLŽLLÍLLMÌÎMŒØÍØ™KÜY™‹LŒMË‹\LË[›Û™K[]\Û[^ÌWÌ—ÚMŽ‹Ú‹\ÚHœÚLMŽŒXL™XM˜XLLŒM™LXÍÙÍYÙ˜ØÙXÌÍÌ˜MØÌ˜XYŽXÎXÍ™NMÌY™Œ˜ÌŒŒ‹Ú^™HHLÎMË\ØY][YHHŒŒ‹LLKLNUMNMŽŒMËŒMÖˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÎKØÍËÙLYŒŒNXŒM˜ÌÍ™Œ™LÍ™YŒMLŒMYÙL˜™YY˜LÍYÍÙ‹ÜY™‹LŒMË‹\LË[›Û™K[]\Û[^ÌWÌ—Þ—ÍÚ‹\ÚHœÚLMŽŒÙŒYLMMŒMØMNXŒÙ˜MÙ™Y˜LYYYY™LMŒÍØYÍÍÍNˆ‹Ú^™HHLÍŒŽM‹\ØY][YHHŒŒ‹LLKLNUMNMŽŒNKŒÖˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÌ™KÌKÌŽÌŽMY˜L˜ÍŒÙL™ÍÍØMŽYX˜™MLMYNY™Y˜ŒYŒØ˜ÎÍÍKÜY™‹LŒMË‹\LË[›Û™K]Ú[ŒÌ‹Ú‹\ÚHœÚLMŽ˜Ì™YÌØLLNLNX˜ŒÙŒYŒ™MXÌYYY™YŒXÌÍÎ™LLLŽ‹Ú^™HHNMŒ‹\ØY][YHHŒŒ‹LLKLNUMNMŽŒŒKNVˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍ‹ÎYÌN˜NMÌÌY˜ÍÍMMÍÌ™ŒMÌY˜ŽÌ˜ÌMÍÍY˜Œ˜ŽNMÎM™YŽXÍNKÜY™‹LŒMË‹\LË[›Û™K]Ú[—Ø[YÚ‹\ÚHœÚLMŽŽXÙ™™NLŒÙNN˜Ž˜ØLÍŽYLŒNN™ŒYMYXLXMŽLY™˜ŽXÎMMÙ‹Ú^™HHLÍNË\ØY][YHHŒŒ‹LLKLNUMNMŽŒŒËN–ˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍÌÎKÍNXÌÌÙL˜MMŽMÌ™ÙŽ˜LÍLŒŽLMXÙ˜˜˜Y™™LÙÍÙÙXÍMÙXÍXÍYÜY™‹LŒMË‹\LË[›Û™K]Ú[—Ø\›MÚ‹\ÚHœÚLMŽ™ŒMLMÌÙÎ˜XŽLŽXÙØL˜˜MLYÌL™NLLLŒNYÙ™ŒÌMXL‹Ú^™HHNLŒŒ\ØY][YHHŒŒ‹LLKLNUMNMŽŒKŒŽVˆˆK—B‚–ÖÜXÚØYÙWWB›˜[YHHœÚX›ÚÙ[ˆ‚™\œÚ[ÛˆH‹ŒL‹ŒH‚œÛÝ\˜ÙHHÈ™YÚ\ÝžHHšÎ‹ËÜ\K›Ü™ËÜÚ[\HˆBÚY[ÈHÂˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÙ‹Ø‹ÙŽXYMØMÌXMXÌŒLÍLÙNÍLÍÙYŽ˜N™™X˜XÍLŽYLÌMÙÜÚX›ÚÙ[‹M‹ŒL‹ŒKXÜÌLXXšLË[XXÛÜÞÌMÌÝ[š]™\œØ[‹Ú‹\ÚHœÚLMŽMÍXYÌŒ™ÎL˜ÍÙNNX™Œ˜LÎNÎMØMÙYXYL˜NX˜MY™ÌŒ‹Ú^™HHNÍ‹\ØY][YHHŒŒ‹LL‹LUÎNŒËLˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÌKÍYÎLÌLŽLNX™ŽMŽMÙMYXXŽLÍYMÙMMYLYŒML™YÍŒÎ™MÌŒYKÜÚX›ÚÙ[‹M‹ŒL‹ŒKXÜÌLXXšLË[X[ž[[^Ì—ÌÍÞ—ÍÚ‹\ÚHœÚLMŽ™ÙLMXÌÌYLXÌMLŽXXÌÎMŒŒLŒMXLMÙ™™YLNÍ˜ŒMÍÎ˜ÌX™ŒÈ‹Ú^™HHŽMNNK\ØY][YHHŒŒ‹LL‹LUÎNŒKŒÍVˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËØ™‹Ì‹Ø˜ÌŽMØ˜ÌØL™XMYLNÌÍLÍ˜ŽÎX˜MØY˜ÌÙYØLÍÎMKÜÚX›ÚÙ[‹M‹ŒL‹ŒKXÜÌLXXšLË[X[ž[[^Ì—ÌÎWØX\˜ÚÚ‹\ÚHœÚLMŽ™˜XMÎÎLMXÌØM˜ÎMŒL™L™NLÎLŒÌÌŒY˜XNN™M˜XÍYLÍY˜ØXˆ‹Ú^™HHŽLÎŒ\ØY][YHHŒŒ‹LL‹LUÎNŒLKŒÖˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÙËÍ™KØY™NXXŽXÍXLMYXXÌMMMXŒXNMÍÙLÍXÌØŽXMŒŽX™Œ˜ÙXŒÌ™Œ‹ÜÚX›ÚÙ[‹M‹ŒL‹ŒKXÜÌLXXšLË]Ú[—Ø[YÚ‹\ÚHœÚLMŽŒ™ŒNMLŽXM˜ŒNÍXØŽX˜ÌÙÌÌYXŒYLÍXYLL˜XŒYXÙXLŽ™ˆ‹Ú^™HHLŽ‹\ØY][YHHŒŒ‹LL‹LUÎNŒLËMLÖˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÌÎØL‹ÎNLL™˜ÎLMŒLŒŒØM˜YMŒ™YÙ™ŒŒNYL™NM™™™XÍÍŒÍXÍÙÍÍÍKÜÚX›ÚÙ[‹M‹ŒL‹ŒKXÜÌLXXšLË]Ú[—Ø\›MÚ‹\ÚHœÚLMŽŽLYØØÍÎÍ˜ŽXÌÍLÙYX™YXMÎMYÍXXÍÌYÌMLÎ˜ÎY™ŽLLY‹Ú^™HHNMÌÌNK\ØY][YHHŒŒ‹LL‹LUÎNŒM‹ŒŒÌ–ˆˆK—B‚–ÖÜXÚØYÙWWB›˜[YHHœÛÝ\ÚY]™H‚™\œÚ[ÛˆHŒK‚œÛÝ\˜ÙHHÈ™YÚ\ÝžHHšÎ‹ËÜ\K›Ü™ËÜÚ[\HˆBœÙ\ÝHÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÌËÍŽÙXMÍÌXYMÍÙMLMÍÎÍMMMY™ØNX™NÍ™M™™YY˜XÌYŒÜÛÝ\ÚY]™KMŒK\‹™Þˆ‹\ÚHœÚLMŽŽYŒL˜ØŽY˜X™YŒØ˜™NYXLÍLÎMLLLŽMŒ™LŒÌŒÎÍŒØÍX™MÌYXYXMLŒ™ˆ‹Ú^™HHNMÍŒË\ØY][YHHŒŒ‹LL‹LUMŽŒŽLKŒÍVˆˆBÚY[ÈHÂˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÙM‹ÍLÌÙ™LÙXÌ™M˜˜XÌØMØŒŒYYØÌÍÌØLÌ˜MXYX™MYXÍ˜YŽM˜ŽXØLÜÛÝ\ÚY]™KMŒK\LË[›Û™KX[žKÚ‹\ÚHœÚLMŽŒØ˜˜ŒMŽLMXÌYLLØMÍ™™ÎNMÙMNNNNXYLÌŒLMŒØ™˜ÍÎ˜X˜LYYˆ‹Ú^™HHŒŒLNK\ØY][YHHŒŒ‹LL‹LUMŽŒŽKŽVˆˆK—B‚–ÖÜXÚØYÙWWB›˜[YHHœÜ[[Ú[^H‚™\œÚ[ÛˆHŒ‹ŒKŒL‚œÛÝ\˜ÙHHÈ™YÚ\ÝžHHšÎ‹ËÜ\K›Ü™ËÜÚ[\HˆB™\[™[˜ÚY\ÈHÂˆÈ˜[YHH\[™ËY^[œÚ[ÛœÈˆK—BœÙ\ÝHÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËØL‹Ø˜‹ÍMÍÎXNXNXNMMÍMØMLMÌŽ˜ØÍ˜ÌMY˜ÍY™™ŽYY™™YMÌŒLYŒMÜÜ[[Ú[^KL‹ŒKŒL\‹™Þˆ‹\ÚHœÚLMŽ™™XMMÍÌŒŒÌØ™NXÙXNX˜ŒNL˜LLLŒ™ØNÙXŒYXLLNLMMÍXŒNˆ‹Ú^™HHLŽLÌ\ØY][YHHŒŒ‹LL‹LŒNNŒÌKˆˆBÚY[ÈHÂˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍŒËÎKÙÍNM˜˜LYMŒÙØÙMŒNLÍÌÙ˜MNMÌÌ˜ŽN˜MÍÍLXÍÍŒØYŒ‹ÜÜ[[Ú[^KL‹ŒKŒLXÜÌL‹XÜÌL‹[XXÛÜÞÌLWÌØ\›MÚ‹\ÚHœÚLMŽ™ŒLLYMÍÍLÍÎLØMŒŽLØŽØŒLÌÍÙŒMÍÌ™YŒŽYMÍÌL™MXŽH‹Ú^™HHLM\ØY][YHHŒŒ‹LL‹LŒŽŒMŒŒNL–ˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËØ˜‹ÌKØÌMMYMM™ŒNYŽØ˜YX˜™LLMNŒÍLŽ˜ÍNMXÌŽYXØØÎMØÙŒLËÜÜ[[Ú[^KL‹ŒKŒLXÜÌL‹XÜÌL‹[X[ž[[^ŒMØX\˜Ú›X[ž[[^Ì—ÌM×ØX\˜Ú›X[ž[[^Ì—ÌŽØX\˜ÚÚ‹\ÚHœÚLMŽŽMØŒMYMŒÍÎM™™™XÌØ™L˜MÎXMŒÌŽ™LM™YŒ˜ŽXXŒŽŒNNYYˆ‹Ú^™HHÌLMŽ\ØY][YHHŒŒ‹LL‹LŒŽŒŒËŒM–ˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍLÌXKÍYŒÌX™MMÍ™YY˜Ù˜XY˜™MNØŽLLMÌÌÎÍ™˜MNYMMNLLŒXŒ‹ÜÜ[[Ú[^KL‹ŒKŒLXÜÌL‹XÜÌL‹[X[ž[[^ŒMÞ—Í›X[ž[[^Ì—ÌM×Þ—Í›X[ž[[^Ì—ÌŽÞ—ÍÚ‹\ÚHœÚLMŽ™L˜NŒŒ˜LLNXÍMØÙN™NYŒÍŒÍŒŒŒÍLYXÌŽØÍÌ˜ŒXŒÍLØØL‹Ú^™HHÍLÍÎMË\ØY][YHHŒŒ‹LL‹LŒŽŒNŒÎLVˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍLËØÙØÍLNÍMÌYX˜ŽYXÍÌÍÍŒM™™LÎM˜MŽMÙŒYMÌŒ˜ÍŽLŒÌKÜÜ[[Ú[^KL‹ŒKŒLXÜÌL‹XÜÌL‹[X[ž[[^Ì—ÌÌWÜš\ØÝ›X[ž[[^Ì—ÌÎWÜš\ØÝÚ‹\ÚHœÚLMŽ™MYLL˜ŽMNNYÙØ™NMMŒÍÍXÎNŒÙØ™NLÙMÌMŽMNMMMŒÈ‹Ú^™HHÎNNNMK\ØY][YHHŒŒ‹LL‹LŒŽNŒÌLMVˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËØY‹Ì™Ø™LÌMÎNÌM˜˜ÌŒ™LÎXXŽMYXŽLÍÌMM™X˜LÙ˜ŒÍÍ™ÙÙ™ŒÌ‹ÜÜ[[Ú[^KL‹ŒKŒLXÜÌL‹XÜÌL‹[]\Û[^ÌWÌ—ØX\˜ÚÚ‹\ÚHœÚLMŽ™LÌŽØØMMŽMÌNMÙØMLX™LÙÍÍŽYŒÍŽY˜MYNÙ™MÍXÍLÎLYŒˆ‹Ú^™HHŒÌLLM\ØY][YHHŒŒ‹LL‹LŒŽŒŒÌŽˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÙX‹ØLËØNLLÙÙ˜Í™MÍŒÙÙ™L™Œ™Y™™ÌŒLLÎNY˜ÍÎŽŽMÍXÌXLÜÜ[[Ú[^KL‹ŒKŒLXÜÌL‹XÜÌL‹[]\Û[^ÌWÌ—Üš\ØÝÚ‹\ÚHœÚLMŽŒÌÙXÌÌ˜ŒNM˜ÎLŽÌÎÍYÙMMNXLÌÌÌŒXMØÎŒYYLØŽM˜˜™H‹Ú^™HHÎLŒK\ØY][YHHŒŒ‹LL‹LŒŽNŒÌ‹ŒÍŒ–ˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËØLØ™‹ÍÌLLÙMÍ˜˜NŒ™˜ÍØÍLYÌYÍØMÌYLMŽMYXNÍMMÍŒ™Œ˜LLY˜ÎÜÜ[[Ú[^KL‹ŒKŒLXÜÌL‹XÜÌL‹[]\Û[^ÌWÌ—Þ—ÍÚ‹\ÚHœÚLMŽÙŒ™ÌYŽY™ÍMÍ˜™ŽL™ŒÎMŽYLY™L™YYM˜™Œ™YŽXÍ˜˜LXÈ‹Ú^™HHÌMLË\ØY][YHHŒŒ‹LL‹LŒŽŒNKŽMMVˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÙMÍÍ‹ÍÎYM™ŒMLYNLÌÙ™˜ŽLÙMÙØÍXM™LÌLŽÎMÍÜÜ[[Ú[^KL‹ŒKŒLXÜÌL‹XÜÌL‹]Ú[ŒÌ‹Ú‹\ÚHœÚLMŽ™Y™ŒXÌ˜ÌŒY™MNNYLÌŽL™X™NLNŽMXXÙYMÌØ™ŒØLXMNÍÌÙH‹Ú^™HHN\ØY][YHHŒŒ‹LL‹LŒŽŒÌŽL‹ŒÍVˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÌŽKØXËÍMMYŒXŒ™YŽL™MÙŽL™MÍÙ˜ŒXMM™YYNLXÍØYÎNLL˜NŽÌÜÜ[[Ú[^KL‹ŒKŒLXÜÌL‹XÜÌL‹]Ú[—Ø[YÚ‹\ÚHœÚLMŽŒ™˜YLL˜ÌØŽLŽÎLŽL™˜ØLŒY˜ŒYŒYÍMŒÍX™LÍŒ™NLYNMŒH‹Ú^™HHLÌMK\ØY][YHHŒŒ‹LL‹LŒŽŒÌŽMËŒÌLVˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÌÌKÌNÙ˜L™˜˜ŒLÙ˜MMŒ™LMLÍÌYŒÌXNYŽXÍØLYMÎXÎ˜˜NNXØNMKÜÜ[[Ú[^KL‹ŒKŒLXÜÌL‹XÜÌL‹]Ú[—Ø\›MÚ‹\ÚHœÚLMŽŒÍMNŽXÌØNXÍŒÌÙYØÍ™ÎŽŒØØLØŒÌÌØ˜ÍLML˜ÍÌŒÎM˜NMMÈ‹Ú^™HHMÍNN\ØY][YHHŒŒ‹LL‹LŒÎŒMŽŒKŒÎMˆˆKˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÌYØŒ‹ÙÙ˜MÍNM˜ŒLÌ™ŒÌŒ™Œ™˜NÌMØXLXXMÍMÌ˜™MM™Œ™NLNÜÜ[[Ú[^KL‹ŒKŒL\LË[›Û™KX[žKÚ‹\ÚHœÚLMŽŒÍ™L˜NXÍŽLLÙXLÙÙÍÎXNYYNLÙLÙLÍMŒØØÌŒŽÌŽ™LØÙÍØÙŒL˜È‹Ú^™HHŒÍÌÌK\ØY][YHHŒŒ‹LL‹LŒŽŒÌŒˆˆK—B‚–ÖÜXÚØYÙWWB›˜[YHH\\ËX™X]]Y[ÛÝ\‚™\œÚ[ÛˆHŒL‹ŒŒŒLLMˆ‚œÛÝ\˜ÙHHÈ™YÚ\ÝžHHšÎ‹ËÜ\K›Ü™ËÜÚ[\HˆB™\[™[˜ÚY\ÈHÂˆÈ˜[YHH\\ËZ[[XˆˆK—BœÙ\ÝHÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍ™ÙKÌÌ˜L™YYNMÙ˜ŒŒÙØLMLYŒL˜ØŒYÍÙYÌÌYÙØØ™™ÌM™™‹Ý\\×Ø™X]]Y[ÛÝ\MŒL‹ŒŒŒLLM‹\‹™Þˆ‹\ÚHœÚLMŽ˜XLNYÌØŒÌØÌŒŽM˜YŽL™NXŽLÎMXÍLÙM™˜ÙYMLÍMXØÍÍØMÙH‹Ú^™HHMŒŽ\ØY][YHHŒŒKLKLM•ÎŒNŒKŽLÖˆˆBÚY[ÈHÂˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍØËÍÎKÙLŒNXŒÌ™ŒL˜ÍNŒ™YØ™MØ˜M™ÙNÌXÎYŒYNÌØÎKÝ\\×Ø™X]]Y[ÛÝ\MŒL‹ŒŒŒLLM‹\LË[›Û™KX[žKÚ‹\ÚHœÚLMŽNLŒÌÎNYLX˜NXØÎŒM™™LÌÍØÍÌÌ™LLÌŽMMYŒŒX˜˜XŒÎXÌÍÍ™YH‹Ú^™HHMŽÎK\ØY][YHHŒŒKLKLM•ÎŒNŒKŒLVˆˆK—B‚–ÖÜXÚØYÙWWB›˜[YHH\\ËZ[[Xˆ‚™\œÚ[ÛˆHŒKŒKŒLKŒŒŒLN‚œÛÝ\˜ÙHHÈ™YÚ\ÝžHHšÎ‹ËÜ\K›Ü™ËÜÚ[\HˆB™\[™[˜ÚY\ÈHÂˆÈ˜[YHH\\Ë]ÙX™[˜ÛÙ[™ÜÈˆK—BœÙ\ÝHÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËØŽÍXKÌÍÌXŒÍXY˜LŒŒØÍÍØÍN™™M˜ÌX™XØŒ˜NL™L˜NXÌÝ\\×Ú[[X‹LKŒKŒLKŒŒŒLN\‹™Þˆ‹\ÚHœÚLMŽŒÌØÌØØŒLLNYXÍÎXØMÌŒØÌ˜LYŽYXYŽYŽMŒM˜ŽÌÌ™YXYN˜H‹Ú^™HHNŒ\ØY][YHHŒŒ‹LKLNŽŒÎŒŒËŒ–ˆˆBÚY[ÈHÂˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍÙØŒŽYŒLYXŽMŒÍÙŽŽÙŒ˜ØXY™ŒÌMMÌÍXLMLLŽLŒ™ÙÌ˜ÌLËÝ\\×Ú[[X‹LKŒKŒLKŒŒŒLN\LË[›Û™KX[žKÚ‹\ÚHœÚLMŽŽX˜XMÎLLŒŒX˜ŒÍÌØÍXØØÙLÍÍŽMÙXMØŒY™MÍÙMÙÍŒMMMLN‹Ú^™HHÌÎK\ØY][YHHŒŒ‹LKLNŽŒÎŒŒ‹ŽÍ–ˆˆK—B‚–ÖÜXÚØYÙWWB›˜[YHH\\Ë[Ü[œ^‚™\œÚ[ÛˆHŒËŒKKŒŒŒLŒ‚œÛÝ\˜ÙHHÈ™YÚ\ÝžHHšÎ‹ËÜ\K›Ü™ËÜÚ[\HˆBœÙ\ÝHÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÌYØXKÎÌÍØMÌL˜MÍ™ŽXXÍÎÙXŒÙÌÍØMÙŒÍYLNÍLMÙLŒN™ËÝ\\×ÛÜ[œ^LËŒKKŒŒŒLŒ\‹™Þˆ‹\ÚHœÚLMŽ˜˜™™YYNMXLX™XŒØMŒ˜LØYLMÍ™LML™NXÙŒ™MÙYŒLŒNL™L‹Ú^™HHLŒÍL‹\ØY][YHHŒŒ‹LL‹LŽŒÎŒŒKŒŒVˆˆBÚY[ÈHÂˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÎLËÌL‹ÌYXYN™XÌÍÌÎØ˜™LLŒÍXÌŽÌ™MÌÎŒLÙ™X˜Ì™ŽŒ™ÙKÝ\\×ÛÜ[œ^LËŒKKŒŒŒLŒ\LË[›Û™KX[žKÚ‹\ÚHœÚLMŽ˜X˜YÍ™Œ˜Œ˜˜ÙYYMÎÙŒMÙXÎXÌŒÌLXMØNYÎXYXÌŒ™LXNN‹Ú^™HHMŒÍË\ØY][YHHŒŒ‹LL‹LŽŒÎŒŒLÖˆˆK—B‚–ÖÜXÚØYÙWWB›˜[YHH\\Ë]ÙX™[˜ÛÙ[™ÜÈ‚™\œÚ[ÛˆHŒ‹ŒŒŒŒLL‚œÛÝ\˜ÙHHÈ™YÚ\ÝžHHšÎ‹ËÜ\K›Ü™ËÜÚ[\HˆBœÙ\ÝHÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍŒËØŽÍÌŒ™LMLÌÌÌÌNXXÍÙ˜XÌ™MØÎ™˜LŒXØ™XMÎLXÎMÌÎXLXÍNLÌŒLKÝ\\×ÝÙX™[˜ÛÙ[™ÜËL‹ŒŒŒŒLL\‹™Þˆ‹\ÚHœÚLMŽŒÌŒYÙXMÌLXMMLXMØŒ™ÍÌMM˜ÎXŒX˜ŒXLXLÙLXŒMÍÌŒŒXŒ‹Ú^™HHÎN\ØY][YHHŒŒ‹LLKLŒLÎNLVˆˆBÚY[ÈHÂˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËØØ‹ÌØ‹ÎLØLŒÍN™ŒLÎNMÍÌ˜ÍØ™ŒLŽM˜™ÍŽM™XN™ŽÍÎMXÙÝ\\×ÝÙX™[˜ÛÙ[™ÜËL‹ŒŒŒŒLL\LË[›Û™KX[žKÚ‹\ÚHœÚLMŽ˜MÌNNLØLÌYŒÍYØNNMŒYNYŽMYŒ™YŒÍXÌŽMŒØÍØLŒYØÍY‹Ú^™HHMÍË\ØY][YHHŒŒ‹LLKLŒLÎMËÌ–ˆˆK—B‚–ÖÜXÚØYÙWWB›˜[YHH\[™ËY^[œÚ[ÛœÈ‚™\œÚ[ÛˆHŒM‹Œ‚œÛÝ\˜ÙHHÈ™YÚ\ÝžHHšÎ‹ËÜ\K›Ü™ËÜÚ[\HˆBœÙ\ÝHÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÙ‹ØØËÍŒLÌLÌØX˜ŒLÎ˜ÌÌÌ˜ÙX™˜™L˜ÍLŒMYÍ˜X™L˜ÍÌMXØÍLŽ˜Y‹Ý\[™×Ù^[œÚ[ÛœËMŒM‹Œ\‹™Þˆ‹\ÚHœÚLMŽ™ÎNÙNXMLXÎM˜MÌŒ™YM˜X™ÌÎMØÌXNYLØÍÙNLÙX™ŒXMÙMH‹Ú^™HHLLÍMMK\ØY][YHHŒŒ‹LËL•ŒKŽL–ˆˆBÚY[ÈHÂˆÈ\›HšÎ‹ËÙš[\Ëœ]ÛšÜÝY›Ü™ËÜXÚØYÙ\ËÍKÙËØŽXNŒMLY˜ÌŒŒÙŒÎLÌÍÍXÍYXLLÎ™XÍÌÙMMÌ™˜ÎÝ\[™×Ù^[œÚ[ÛœËMŒM‹Œ\LË[›Û™KX[žKÚ‹\ÚHœÚLMŽXØXMLÍÍNLØÌXŒMÍ˜YLMNMÙŒYØMLÎXÙNXÙ™XŒÙŒÍLÎŒÍÌÌ™N‹Ú^™HHMMÌK\ØY][YHHŒŒ‹LËL•ŒNVˆˆK—B

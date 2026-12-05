@@ -31,8 +31,8 @@ The MVP consists of Phases 1–7 and 10 (with discovery and source support limit
 - **Phase 8 — complete:** local contact/referral/off-market CRUD, follow-ups, Swedish draft templates, and privacy deletion. Full verification: 48 tests passed; Ruff, mypy, lock check, and build passed. See `docs/PHASE8_IMPLEMENTATION.md`.
 - **Phase 9 — complete:** Swedish application drafts, Windows DPAPI profile protection, and exact-recipient/message approval gate. Full verification: 50 tests passed; Ruff, mypy, lock check, and build passed. See `docs/PHASE9_IMPLEMENTATION.md`.
 - **Phase 10 — complete:** app-lifetime timer, startup catch-up, run/event persistence, deduplicated adapter-gap notifications, and monitoring UI. Full verification: 53 tests passed; Ruff, mypy, lock check, and build passed. No source-specific adapters are active. See `docs/PHASE10_IMPLEMENTATION.md`.
-- **Phase 11 — implementation in progress:** privacy/security review, dependency and failure-recovery checks.
-- Phase 12 remains under the user's instruction to continue without phase approval pauses.
+- **Phase 11 — complete:** privacy/security review, imported-candidate deletion cleanup, and pytest upgrade from vulnerable 8.4.2 to 9.2.0. Full verification: 54 tests passed; Ruff, mypy, lock check, package build, and `pip-audit` passed with no known dependency vulnerabilities. See `docs/SECURITY_REVIEW.md` for limits and remaining privacy decisions.
+- **Phase 12 — implementation in progress:** Windows packaging and user documentation.
 
 ## Cross-phase acceptance rules
 

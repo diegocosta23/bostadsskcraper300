@@ -21,11 +21,14 @@ from housing_hunter.config.settings import AppSettings, SettingsStore
 from housing_hunter.discovery.repository import DiscoveryRepository
 from housing_hunter.listings.repository import ListingRepository
 from housing_hunter.network.repository import NetworkRepository
+from housing_hunter.scans.repository import MonitoringRepository
+from housing_hunter.scans.scheduler import ScanScheduler
 from housing_hunter.sources.registry import SourceRegistry
 from housing_hunter.ui.views.applications_page import ApplicationsPage
 from housing_hunter.ui.views.dashboard_page import DashboardPage
 from housing_hunter.ui.views.discovery_page import DiscoveryPage
 from housing_hunter.ui.views.listings_page import ListingsPage
+from housing_hunter.ui.views.monitoring_page import MonitoringPage
 from housing_hunter.ui.views.network_page import NetworkPage
 from housing_hunter.ui.views.placeholder_page import PlaceholderPage
 from housing_hunter.ui.views.settings_page import SettingsPage
@@ -59,6 +62,8 @@ class MainWindow(QMainWindow):
         source_registry: SourceRegistry | None = None,
         network_repository: NetworkRepository | None = None,
         application_repository: ApplicationRepository | None = None,
+        monitoring_repository: MonitoringRepository | None = None,
+        scan_scheduler: ScanScheduler | None = None,
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
@@ -69,6 +74,8 @@ class MainWindow(QMainWindow):
         self.source_registry = source_registry
         self.network_repository = network_repository
         self.application_repository = application_repository
+        self.monitoring_repository = monitoring_repository
+        self.scan_scheduler = scan_scheduler
         self.listings_page: ListingsPage | None = None
         self.setObjectName("HousingHunterMainWindow")
         self.setWindowTitle("Housing Hunter")
@@ -149,6 +156,14 @@ class MainWindow(QMainWindow):
                 self.pages.addWidget(SourcesPage(self.source_registry))
             elif label == "Ansökningar" and self.application_repository is not None:
                 self.pages.addWidget(ApplicationsPage(self.application_repository))
+            elif (
+                label == "Händelselogg"
+                and self.monitoring_repository is not None
+                and self.scan_scheduler is not None
+            ):
+                self.pages.addWidget(
+                    MonitoringPage(self.monitoring_repository, self.scan_scheduler)
+                )
             elif (
                 label in {"Nätverk", "Kontakter", "Referenser"}
                 and self.network_repository is not None

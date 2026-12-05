@@ -10,10 +10,14 @@ from housing_hunter.config.settings import AppSettings, SettingsStore
 from housing_hunter.database.engine import create_database_engine
 from housing_hunter.discovery.repository import DiscoveryRepository
 from housing_hunter.network.repository import NetworkRepository
+from housing_hunter.scans.repository import MonitoringRepository
+from housing_hunter.scans.scheduler import ScanScheduler
+from housing_hunter.scans.service import ScanCoordinator
 from housing_hunter.sources.registry import SourceRegistry
 from housing_hunter.ui.main_window import NAVIGATION_ITEMS, MainWindow
 from housing_hunter.ui.views.applications_page import ApplicationsPage
 from housing_hunter.ui.views.discovery_page import DiscoveryPage
+from housing_hunter.ui.views.monitoring_page import MonitoringPage
 from housing_hunter.ui.views.network_page import NetworkPage
 from housing_hunter.ui.views.sources_page import SourcesPage
 
@@ -102,6 +106,8 @@ def test_discovery_and_source_registry_pages_use_real_empty_database(qtbot, tmp_
             source_registry=SourceRegistry(engine),
             network_repository=NetworkRepository(engine),
             application_repository=ApplicationRepository(engine),
+            monitoring_repository=MonitoringRepository(engine),
+            scan_scheduler=ScanScheduler(ScanCoordinator(engine, SourceRegistry(engine))),
         )
         qtbot.addWidget(window)
         window.navigation.setCurrentRow(3)
@@ -112,6 +118,8 @@ def test_discovery_and_source_registry_pages_use_real_empty_database(qtbot, tmp_
         assert network_page.tabs.count() == 3
         window.navigation.setCurrentRow(8)
         assert isinstance(window.pages.currentWidget(), ApplicationsPage)
+        window.navigation.setCurrentRow(10)
+        assert isinstance(window.pages.currentWidget(), MonitoringPage)
         window.navigation.setCurrentRow(9)
         source_page = window.pages.currentWidget()
         assert isinstance(source_page, SourcesPage)

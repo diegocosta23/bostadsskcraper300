@@ -29,8 +29,10 @@ The MVP consists of Phases 1–7 and 10 (with discovery and source support limit
 - **Phase 6 — complete:** manual-only source discovery inbox, user-provided URL/text capture, candidate classification, original URL provenance, local deletion, and a source registry review view. No search provider or real source is configured. See `docs/PHASE6_IMPLEMENTATION.md`.
 - **Phase 7 — complete:** local Swedish parsing/evaluation, provenance-aware manual import, score explanations, conservative duplicate links, and stale downgrading. `46` tests passed; Ruff, mypy, lock check, package build, and diff checks passed. See `docs/PHASE7_IMPLEMENTATION.md`.
 - **Phase 8 — complete:** local contact/referral/off-market CRUD, follow-ups, Swedish draft templates, and privacy deletion. Full verification: 48 tests passed; Ruff, mypy, lock check, and build passed. See `docs/PHASE8_IMPLEMENTATION.md`.
-- **Phase 9 — implementation in progress:** Swedish application drafts, Windows DPAPI profile protection, and exact-recipient/message approval gate are wired in. Full verification and commit are underway.
-- Phases 10–12 remain to be implemented under the user's instruction to continue without phase approval pauses.
+- **Phase 9 — complete:** Swedish application drafts, Windows DPAPI profile protection, and exact-recipient/message approval gate. Full verification: 50 tests passed; Ruff, mypy, lock check, and build passed. See `docs/PHASE9_IMPLEMENTATION.md`.
+- **Phase 10 — complete:** app-lifetime timer, startup catch-up, run/event persistence, deduplicated adapter-gap notifications, and monitoring UI. Full verification: 53 tests passed; Ruff, mypy, lock check, and build passed. No source-specific adapters are active. See `docs/PHASE10_IMPLEMENTATION.md`.
+- **Phase 11 — implementation in progress:** privacy/security review, dependency and failure-recovery checks.
+- Phase 12 remains under the user's instruction to continue without phase approval pauses.
 
 ## Cross-phase acceptance rules
 

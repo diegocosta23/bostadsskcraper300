@@ -17,6 +17,9 @@ from housing_hunter.database.paths import AppPaths
 from housing_hunter.discovery.repository import DiscoveryRepository
 from housing_hunter.listings.repository import ListingRepository
 from housing_hunter.network.repository import NetworkRepository
+from housing_hunter.scans.repository import MonitoringRepository
+from housing_hunter.scans.scheduler import ScanScheduler
+from housing_hunter.scans.service import ScanCoordinator
 from housing_hunter.sources.registry import SourceRegistry
 from housing_hunter.ui.main_window import MainWindow
 from housing_hunter.ui.theme import dark_blue_stylesheet
@@ -44,19 +47,27 @@ def main(argv: list[str] | None = None) -> int:
     application.setApplicationName("Housing Hunter")
     application.setStyle("Fusion")
     application.setStyleSheet(dark_blue_stylesheet())
+    source_registry = SourceRegistry(engine)
+    scan_scheduler = ScanScheduler(
+        ScanCoordinator(engine, source_registry), interval_hours=settings.scan_interval_hours
+    )
     window = MainWindow(
         settings_store=settings_store,
         settings=settings,
         listing_repository=ListingRepository(engine),
         discovery_repository=DiscoveryRepository(engine),
-        source_registry=SourceRegistry(engine),
+        source_registry=source_registry,
         network_repository=NetworkRepository(engine),
         application_repository=ApplicationRepository(engine),
+        monitoring_repository=MonitoringRepository(engine),
+        scan_scheduler=scan_scheduler,
     )
+    scan_scheduler.start()
     window.show()
     try:
         return application.exec()
     finally:
+        scan_scheduler.stop()
         engine.dispose()
 
 

@@ -19,10 +19,12 @@ from PySide6.QtWidgets import (
 from housing_hunter.config.settings import AppSettings, SettingsStore
 from housing_hunter.discovery.repository import DiscoveryRepository
 from housing_hunter.listings.repository import ListingRepository
+from housing_hunter.network.repository import NetworkRepository
 from housing_hunter.sources.registry import SourceRegistry
 from housing_hunter.ui.views.dashboard_page import DashboardPage
 from housing_hunter.ui.views.discovery_page import DiscoveryPage
 from housing_hunter.ui.views.listings_page import ListingsPage
+from housing_hunter.ui.views.network_page import NetworkPage
 from housing_hunter.ui.views.placeholder_page import PlaceholderPage
 from housing_hunter.ui.views.settings_page import SettingsPage
 from housing_hunter.ui.views.sources_page import SourcesPage
@@ -32,10 +34,10 @@ NAVIGATION_ITEMS: tuple[tuple[str, str], ...] = (
     ("Alla annonser", "Sök, filtrera och granska sparade annonser."),
     ("Nya möjligheter", "Nya annonser och källor visas här när de blir tillgängliga."),
     ("Upptäcktsmotor", "Lägg till manuella källtips för senare granskning."),
-    ("Nätverk", "Kontakter och tips är inte tillgängliga här ännu."),
+    ("Nätverk", "Kontakter, hänvisningar, uppföljningar och off-market-tips."),
     ("Hyresvärdar", "Hyresvärdsregistret är inte tillgängligt här ännu."),
-    ("Kontakter", "Kontaktregistret är inte tillgängligt här ännu."),
-    ("Referenser", "Hänvisningar och uppföljningar är inte tillgängliga här ännu."),
+    ("Kontakter", "Lokalt kontaktregister med uppföljningsdatum."),
+    ("Referenser", "Hänvisningar och uppföljningshistorik."),
     ("Ansökningar", "Ansökningsutkast och granskningsflöde är inte tillgängliga ännu."),
     ("Källor", "Granska källornas åtkomstmetod, villkor och robots-status."),
     ("Händelselogg", "Här visas verkliga händelser från bevakningen."),
@@ -53,6 +55,7 @@ class MainWindow(QMainWindow):
         listing_repository: ListingRepository | None = None,
         discovery_repository: DiscoveryRepository | None = None,
         source_registry: SourceRegistry | None = None,
+        network_repository: NetworkRepository | None = None,
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
@@ -61,6 +64,7 @@ class MainWindow(QMainWindow):
         self.listing_repository = listing_repository
         self.discovery_repository = discovery_repository
         self.source_registry = source_registry
+        self.network_repository = network_repository
         self.listings_page: ListingsPage | None = None
         self.setObjectName("HousingHunterMainWindow")
         self.setWindowTitle("Housing Hunter")
@@ -139,6 +143,11 @@ class MainWindow(QMainWindow):
                 self.pages.addWidget(DiscoveryPage(self.discovery_repository))
             elif label == "Källor" and self.source_registry is not None:
                 self.pages.addWidget(SourcesPage(self.source_registry))
+            elif (
+                label in {"Nätverk", "Kontakter", "Referenser"}
+                and self.network_repository is not None
+            ):
+                self.pages.addWidget(NetworkPage(self.network_repository))
             elif label == "Inställningar":
                 self.settings_page = SettingsPage(
                     settings_store=self.settings_store,

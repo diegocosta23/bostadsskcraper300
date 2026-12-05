@@ -27,8 +27,9 @@ The MVP consists of Phases 1–7 and 10 (with discovery and source support limit
 - **Phase 4 — complete:** async database-backed listing table, fourteen columns, server-side search/filter/sort/pagination, details and provenance, favorites, and CSV/Excel export. Test data is generated only in disposable databases and labelled `DEMO`. Verification evidence and limitations are in `docs/PHASE4_IMPLEMENTATION.md`.
 - **Phase 5 — complete:** explicit source registry review and approval, guarded adapter interface, same-origin HTTP transport, robots enforcement, per-source rate limiting, bounded retry/backoff, response-size limits, and bounded cache with validators. No live sources are configured. Verification evidence and limits are in `docs/PHASE5_IMPLEMENTATION.md`.
 - **Phase 6 — complete:** manual-only source discovery inbox, user-provided URL/text capture, candidate classification, original URL provenance, local deletion, and a source registry review view. No search provider or real source is configured. See `docs/PHASE6_IMPLEMENTATION.md`.
-- **Phase 7 — implementation in progress:** local parsing/evaluation, provenance-aware manual import, score explanations, conservative duplicate links, and stale downgrading are in place. See `docs/PHASE7_IMPLEMENTATION.md`; verification and integration are being completed before continuing.
-- Phases 8–12 remain to be implemented under the user's instruction to continue without phase approval pauses.
+- **Phase 7 — complete:** local Swedish parsing/evaluation, provenance-aware manual import, score explanations, conservative duplicate links, and stale downgrading. `46` tests passed; Ruff, mypy, lock check, package build, and diff checks passed. See `docs/PHASE7_IMPLEMENTATION.md`.
+- **Phase 8 — implementation in progress:** local contact/referral/off-market workflows and Swedish draft templates are wired into the UI; full verification and phase commit are underway.
+- Phases 9–12 remain to be implemented under the user's instruction to continue without phase approval pauses.
 
 ## Cross-phase acceptance rules
 

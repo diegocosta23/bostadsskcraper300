@@ -15,6 +15,7 @@ from housing_hunter.database.engine import create_database_engine
 from housing_hunter.database.paths import AppPaths
 from housing_hunter.discovery.repository import DiscoveryRepository
 from housing_hunter.listings.repository import ListingRepository
+from housing_hunter.network.repository import NetworkRepository
 from housing_hunter.sources.registry import SourceRegistry
 from housing_hunter.ui.main_window import MainWindow
 from housing_hunter.ui.theme import dark_blue_stylesheet
@@ -48,6 +49,7 @@ def main(argv: list[str] | None = None) -> int:
         listing_repository=ListingRepository(engine),
         discovery_repository=DiscoveryRepository(engine),
         source_registry=SourceRegistry(engine),
+        network_repository=NetworkRepository(engine),
     )
     window.show()
     try:

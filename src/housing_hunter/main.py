@@ -9,6 +9,7 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QApplication
 
+from housing_hunter.applications.repository import ApplicationRepository
 from housing_hunter.config.settings import SettingsStore
 from housing_hunter.database.bootstrap import initialize_user_database
 from housing_hunter.database.engine import create_database_engine
@@ -50,6 +51,7 @@ def main(argv: list[str] | None = None) -> int:
         discovery_repository=DiscoveryRepository(engine),
         source_registry=SourceRegistry(engine),
         network_repository=NetworkRepository(engine),
+        application_repository=ApplicationRepository(engine),
     )
     window.show()
     try:

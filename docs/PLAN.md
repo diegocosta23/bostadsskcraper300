@@ -28,8 +28,9 @@ The MVP consists of Phases 1–7 and 10 (with discovery and source support limit
 - **Phase 5 — complete:** explicit source registry review and approval, guarded adapter interface, same-origin HTTP transport, robots enforcement, per-source rate limiting, bounded retry/backoff, response-size limits, and bounded cache with validators. No live sources are configured. Verification evidence and limits are in `docs/PHASE5_IMPLEMENTATION.md`.
 - **Phase 6 — complete:** manual-only source discovery inbox, user-provided URL/text capture, candidate classification, original URL provenance, local deletion, and a source registry review view. No search provider or real source is configured. See `docs/PHASE6_IMPLEMENTATION.md`.
 - **Phase 7 — complete:** local Swedish parsing/evaluation, provenance-aware manual import, score explanations, conservative duplicate links, and stale downgrading. `46` tests passed; Ruff, mypy, lock check, package build, and diff checks passed. See `docs/PHASE7_IMPLEMENTATION.md`.
-- **Phase 8 — implementation in progress:** local contact/referral/off-market workflows and Swedish draft templates are wired into the UI; full verification and phase commit are underway.
-- Phases 9–12 remain to be implemented under the user's instruction to continue without phase approval pauses.
+- **Phase 8 — complete:** local contact/referral/off-market CRUD, follow-ups, Swedish draft templates, and privacy deletion. Full verification: 48 tests passed; Ruff, mypy, lock check, and build passed. See `docs/PHASE8_IMPLEMENTATION.md`.
+- **Phase 9 — implementation in progress:** Swedish application drafts, Windows DPAPI profile protection, and exact-recipient/message approval gate are wired in. Full verification and commit are underway.
+- Phases 10–12 remain to be implemented under the user's instruction to continue without phase approval pauses.
 
 ## Cross-phase acceptance rules
 

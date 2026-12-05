@@ -16,11 +16,13 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from housing_hunter.applications.repository import ApplicationRepository
 from housing_hunter.config.settings import AppSettings, SettingsStore
 from housing_hunter.discovery.repository import DiscoveryRepository
 from housing_hunter.listings.repository import ListingRepository
 from housing_hunter.network.repository import NetworkRepository
 from housing_hunter.sources.registry import SourceRegistry
+from housing_hunter.ui.views.applications_page import ApplicationsPage
 from housing_hunter.ui.views.dashboard_page import DashboardPage
 from housing_hunter.ui.views.discovery_page import DiscoveryPage
 from housing_hunter.ui.views.listings_page import ListingsPage
@@ -56,6 +58,7 @@ class MainWindow(QMainWindow):
         discovery_repository: DiscoveryRepository | None = None,
         source_registry: SourceRegistry | None = None,
         network_repository: NetworkRepository | None = None,
+        application_repository: ApplicationRepository | None = None,
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
@@ -65,6 +68,7 @@ class MainWindow(QMainWindow):
         self.discovery_repository = discovery_repository
         self.source_registry = source_registry
         self.network_repository = network_repository
+        self.application_repository = application_repository
         self.listings_page: ListingsPage | None = None
         self.setObjectName("HousingHunterMainWindow")
         self.setWindowTitle("Housing Hunter")
@@ -143,6 +147,8 @@ class MainWindow(QMainWindow):
                 self.pages.addWidget(DiscoveryPage(self.discovery_repository))
             elif label == "Källor" and self.source_registry is not None:
                 self.pages.addWidget(SourcesPage(self.source_registry))
+            elif label == "Ansökningar" and self.application_repository is not None:
+                self.pages.addWidget(ApplicationsPage(self.application_repository))
             elif (
                 label in {"Nätverk", "Kontakter", "Referenser"}
                 and self.network_repository is not None

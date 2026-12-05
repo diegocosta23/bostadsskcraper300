@@ -25,4 +25,3 @@ User data is stored outside the install directory under `%APPDATA%/HousingHunter
 ## Project documents
 
 See `docs/PLAN.md` for phase gates and `docs/ARCHITECTURE.md` for module boundaries. Source candidates remain unverified and disabled until reviewed and approved.
-

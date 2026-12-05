@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "housing-hunter"
+version = "0.1.0"
+description = "Windows desktop application for verified rental housing discovery"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+dependencies = [
+  "alembic>=1.14,<2",
+  "platformdirs>=4.3,<5",
+  "PySide6>=6.8,<7",
+  "SQLAlchemy>=2.0.36,<3",
+]
+
+[dependency-groups]
+dev = [
+  "mypy>=1.13,<2",
+  "pytest>=8.3,<9",
+  "pytest-qt>=4.4,<5",
+  "ruff>=0.8,<1",
+]
+
+[project.scripts]
+housing-hunter = "housing_hunter.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/housing_hunter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+qt_api = "pyside6"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+strict = true
+files = ["src"]
+exclude = ["migrations"]
+
+[[tool.mypy.overrides]]
+module = ["housing_hunter.core.*", "housing_hunter.intelligence.*", "housing_hunter.database.*"]
+strict = true

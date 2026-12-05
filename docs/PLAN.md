@@ -1,0 +1,39 @@
+# Housing Hunter Phased Plan
+
+This plan follows the product specification and `AGENTS.md`. Work proceeds one phase at a time. At each phase boundary: run that phase's relevant tests, run Ruff and mypy, fix failures, review changed files, update docs, report completion and limitations, and stop for user approval before the next phase. Create a Git commit only after verification; Git was unavailable during Phase 1 inspection.
+
+The MVP consists of Phases 1–7 and 10 (with discovery and source support limited to permitted, approved sources), plus minimal Swedish draft messages. Later phases expand network workflows and distribution polish. No demo records may enter production paths; any performance fixture data must be labelled `DEMO`.
+
+| # | Phase | Definition of Done |
+|---|---|---|
+| 1 | Analysis and architecture | Documentation only; no feature/implementation code. `docs/ARCHITECTURE.md`, `RISKS.md`, `DB_MODELS.md`, `UI_STRUCTURE.md`, `OPEN_QUESTIONS.md`, `SOURCE_REGISTRY_PROPOSAL.md`, and `REPO_INSPECTION.md` exist; this phased plan is recorded; repository status and constraints reported. Stop for approval. |
+| 2 | Skeleton, config, database | Project builds; SQLAlchemy schema and Alembic migration create all required tables; settings load/save; backup works; DB/config tests pass. |
+| 3 | UI foundation | App starts; 12-item Swedish navigation; dark blue-accent theme; empty views; settings view edits config; offscreen UI test passes. |
+| 4 | Listing model and table | 10,000 explicitly labelled `DEMO` rows sort under 200 ms without UI freeze; all 14 columns; search/filters/context menu; CSV and Excel exports verified. Demo data cannot enter production paths. |
+| 5 | Scraping framework | Adapter interface, access method and approval enforcement, rate limiting, timeout/retries/backoff, cache, robots check, source registry; mocked HTTP/HTML fixture tests. No real-site tests. |
+| 6 | Sources and discovery | Written per-source legal/technical review before adapter; only approved permitted access methods implemented; source discovery stores unapproved candidates with original URL; manual paste URL/text workflow works. |
+| 7 | Listing intelligence | Price/room/contract/queue parsers; tri-state criteria with evidence; scoring and JSON explanations; conservative dedup with uncertain-link handling; Swedish parser fixtures pass; stale default after 7 days is Unverified. |
+| 8 | Network intelligence | Contacts, referrals, off-market CRUD, follow-up dates, Swedish templates, draft-only messages, privacy deletion workflow. |
+| 9 | Applications | Procedure capture, encrypted minimal applicant profile, Swedish draft generation, exact-recipient/message approval gate tested; no submission without it. |
+| 10 | Scheduler, monitoring, notifications | 3-hour Europe/Stockholm schedule only while app runs; startup catch-up if last scan >3h; no overlap; safe shutdown during scan; real event terminal; deduplicated notifications. |
+| 11 | QA and security | Full test pass; GDPR/privacy review, dependency audit, performance profile, DB/scan failure recovery, shutdown and deletion verification. |
+| 12 | Packaging and docs | PyInstaller one-folder build runs on clean Windows 10/11 x64; Inno Setup installer/uninstaller; user data under `%APPDATA%/HousingHunter`; user guide. |
+
+## Phase delivery status
+
+- **Phase 1 — complete:** architecture, data model, UI structure, source registry proposal, risk register, open questions, and repository inspection are documented under `docs/`.
+- **Phase 2 — complete:** project configuration, settings persistence, SQLite models, initial Alembic migration, pre-migration backup, and tests are implemented and verified.
+- Later phases remain unstarted and require approval at each phase boundary.
+
+## Cross-phase acceptance rules
+
+- Never fabricate listings, landlords, contact information, contract facts, or availability.
+- Tri-state hard filters: fail -> Excluded; unknown without fail -> Unverified; all pass -> Verified.
+- Income, employment, and credit requirements display for user review but never automatically disqualify.
+- All visible listing fields trace to source URL or user entry.
+- Never bypass authentication, CAPTCHA, BankID, paywalls, or anti-bot controls; no private Facebook group scraping.
+- Automated source collection requires a registered allowed method, current policy notes, and explicit user approval.
+- No automatic message sending or application submission without explicit approval of exact content and recipient.
+- Unknown total recurring cost cannot pass the budget filter.
+- Uncertain duplicates are linked, not merged; all original source records remain.
+- User data is stored outside installation directory; credentials are not stored.

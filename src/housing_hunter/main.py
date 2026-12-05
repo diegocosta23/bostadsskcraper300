@@ -1,25 +1,30 @@
-"""Current command-line bootstrap; the PySide6 window arrives in Phase 3."""
+"""Start the Housing Hunter PySide6 desktop application."""
 
 from __future__ import annotations
 
 import argparse
 import logging
+import sys
 from pathlib import Path
+
+from PySide6.QtWidgets import QApplication
 
 from housing_hunter.config.settings import SettingsStore
 from housing_hunter.database.bootstrap import initialize_user_database
 from housing_hunter.database.paths import AppPaths
+from housing_hunter.ui.main_window import MainWindow
+from housing_hunter.ui.theme import dark_blue_stylesheet
 
 
-def main() -> int:
-    """Initialize settings and schema, then report their local paths."""
+def main(argv: list[str] | None = None) -> int:
+    """Initialize local data, show the main window, and run the Qt event loop."""
     parser = argparse.ArgumentParser(description="Initialize Housing Hunter's local data store.")
     parser.add_argument(
         "--data-dir",
         type=Path,
         help="Override the user data directory (useful for isolated setup and support).",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     paths = AppPaths(args.data_dir) if args.data_dir else AppPaths.default()
     settings_store = SettingsStore(paths.settings)
@@ -27,7 +32,14 @@ def main() -> int:
     settings_store.save(settings)
     database_path = initialize_user_database(paths)
     logging.info("Housing Hunter local database is ready: %s", database_path)
-    return 0
+
+    application = QApplication([sys.argv[0]])
+    application.setApplicationName("Housing Hunter")
+    application.setStyle("Fusion")
+    application.setStyleSheet(dark_blue_stylesheet())
+    window = MainWindow(settings_store=settings_store, settings=settings)
+    window.show()
+    return application.exec()
 
 
 if __name__ == "__main__":

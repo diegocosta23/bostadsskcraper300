@@ -14,13 +14,13 @@ uv run ruff format --check .
 uv run mypy src
 ```
 
-Initialize the local database and settings:
+Start the desktop application:
 
 ```powershell
-uv run python -m housing_hunter.main
+uv run housing-hunter
 ```
 
-User data is stored outside the install directory under `%APPDATA%/HousingHunter`. The application currently contains the Phase 2 project foundation, configuration, and database layer; the desktop interface and source integrations are later phases.
+User data is stored outside the install directory under `%APPDATA%/HousingHunter`. Pass `--data-dir <path>` to use an isolated data directory. The current desktop foundation includes navigation, the overview, and editable settings; listing data and source monitoring are not available yet.
 
 ## Project documents
 

@@ -1,0 +1,140 @@
+"""Main window, navigation, and honest page states."""
+
+from __future__ import annotations
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QListWidget,
+    QListWidgetItem,
+    QMainWindow,
+    QSizePolicy,
+    QStackedWidget,
+    QVBoxLayout,
+    QWidget,
+)
+
+from housing_hunter.config.settings import AppSettings, SettingsStore
+from housing_hunter.ui.views.dashboard_page import DashboardPage
+from housing_hunter.ui.views.placeholder_page import PlaceholderPage
+from housing_hunter.ui.views.settings_page import SettingsPage
+
+NAVIGATION_ITEMS: tuple[tuple[str, str], ...] = (
+    ("Översikt", "Aktuell bevakningsstatus och dina viktigaste sökinställningar."),
+    ("Alla annonser", "Annonsregister och annonsdetaljer är inte tillgängliga ännu."),
+    ("Nya möjligheter", "Nya annonser och källor visas här när de blir tillgängliga."),
+    ("Upptäcktsmotor", "Källor läggs till efter granskning och ditt godkännande."),
+    ("Nätverk", "Kontakter och tips är inte tillgängliga här ännu."),
+    ("Hyresvärdar", "Hyresvärdsregistret är inte tillgängligt här ännu."),
+    ("Kontakter", "Kontaktregistret är inte tillgängligt här ännu."),
+    ("Referenser", "Hänvisningar och uppföljningar är inte tillgängliga här ännu."),
+    ("Ansökningar", "Ansökningsutkast och granskningsflöde är inte tillgängliga ännu."),
+    ("Källor", "Källor bevakas först efter granskning och ditt godkännande."),
+    ("Händelselogg", "Här visas verkliga händelser från bevakningen."),
+    ("Inställningar", "Ändra sökområde, krav och bevakningsintervall."),
+)
+
+
+class MainWindow(QMainWindow):
+    """Dark monitoring-dashboard shell with 12 Swedish navigation destinations."""
+
+    def __init__(
+        self,
+        settings_store: SettingsStore,
+        settings: AppSettings,
+        parent: QWidget | None = None,
+    ) -> None:
+        super().__init__(parent)
+        self.settings_store = settings_store
+        self.settings = settings
+        self.setObjectName("HousingHunterMainWindow")
+        self.setWindowTitle("Housing Hunter")
+        self.setMinimumSize(980, 650)
+        self.resize(1280, 820)
+        self._build_shell()
+
+    def _build_shell(self) -> None:
+        root = QWidget()
+        root_layout = QHBoxLayout(root)
+        root_layout.setContentsMargins(0, 0, 0, 0)
+        root_layout.setSpacing(0)
+        self.setCentralWidget(root)
+
+        sidebar = QFrame()
+        sidebar.setObjectName("Sidebar")
+        sidebar.setFixedWidth(238)
+        sidebar_layout = QVBoxLayout(sidebar)
+        sidebar_layout.setContentsMargins(16, 20, 14, 16)
+        sidebar_layout.setSpacing(14)
+
+        brand = QLabel("HOUSING HUNTER")
+        brand.setObjectName("Brand")
+        subtitle = QLabel("BOSTADSÖVERVAKNING")
+        subtitle.setObjectName("Eyebrow")
+        sidebar_layout.addWidget(brand)
+        sidebar_layout.addWidget(subtitle)
+
+        self.navigation = QListWidget()
+        self.navigation.setObjectName("Navigation")
+        self.navigation.setAccessibleName("Huvudnavigation")
+        self.navigation.setSpacing(1)
+        for label, _description in NAVIGATION_ITEMS:
+            item = QListWidgetItem(label)
+            item.setData(Qt.ItemDataRole.UserRole, label)
+            self.navigation.addItem(item)
+        sidebar_layout.addWidget(self.navigation, 1)
+
+        version = QLabel("DATA LAGRAS LOKALT")
+        version.setObjectName("Muted")
+        sidebar_layout.addWidget(version)
+        root_layout.addWidget(sidebar)
+
+        content = QWidget()
+        content_layout = QVBoxLayout(content)
+        content_layout.setContentsMargins(24, 20, 24, 20)
+        content_layout.setSpacing(18)
+
+        header = QFrame()
+        header.setObjectName("Header")
+        header_layout = QHBoxLayout(header)
+        header_layout.setContentsMargins(18, 12, 18, 12)
+        header_layout.setSpacing(12)
+        header_label = QLabel("SOLNA  /  SUNDBYBERG")
+        header_label.setObjectName("Eyebrow")
+        header_label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        self.status_label = QLabel("Bevakning inaktiv")
+        self.status_label.setObjectName("StatusPill")
+        self.status_label.setAccessibleName("Bevakningsstatus: inaktiv")
+        header_layout.addWidget(header_label)
+        header_layout.addWidget(self.status_label, 0, Qt.AlignmentFlag.AlignRight)
+        content_layout.addWidget(header)
+
+        self.pages = QStackedWidget()
+        self.pages.setObjectName("ContentPages")
+        self.settings_page: SettingsPage | None = None
+        self.dashboard_page: DashboardPage | None = None
+        for label, description in NAVIGATION_ITEMS:
+            if label == "Översikt":
+                self.dashboard_page = DashboardPage(self.settings)
+                self.pages.addWidget(self.dashboard_page)
+            elif label == "Inställningar":
+                self.settings_page = SettingsPage(
+                    settings_store=self.settings_store,
+                    settings=self.settings,
+                    on_saved=self._on_settings_saved,
+                )
+                self.pages.addWidget(self.settings_page)
+            else:
+                self.pages.addWidget(PlaceholderPage(label, description))
+        content_layout.addWidget(self.pages, 1)
+        root_layout.addWidget(content, 1)
+
+        self.navigation.currentRowChanged.connect(self.pages.setCurrentIndex)
+        self.navigation.setCurrentRow(0)
+
+    def _on_settings_saved(self, settings: AppSettings) -> None:
+        self.settings = settings
+        if self.dashboard_page is not None:
+            self.dashboard_page.set_settings(settings)
